@@ -52,11 +52,11 @@ Structured record of key engineering questions, pushbacks, and design decisions 
 - **Design Resolution:**
   - Opening `R5` (`5'-5" × 12'-0"`) into `R8` Middle Hall + widening `D5` to `4'-0"` gives step-free indoor circulation on `G0` (and keeps `R6` Almirah on `IW2` clear of `D7`).
   - `R9` Stair starts facing `D9` (living room door), climbs West parallel to `W4` window with `LPG Bay` / cabinet tucked below (`20'-0" × 9'-6"` unobstructed SUV parking behind `G1`).
-  - `[F-L1]` sits directly over `R9` stairs inside the `G+1` shed, enclosing both the `R9` arrival and the stacked `MS-STAIR` (`+ 8 kW Inv/Bat Cab`) on the North side of the roof (`0%` Solar PV shading).
+  - **Inverter & Battery Safety (`INV-BAT-1F` Outside `[F-ST]`):** Located on the **exterior East wall of `[F-ST]`** (`X = 137..161"`, `Y = 120..186"`, `5'-6" W × 2'-0" D × 6'-6" H`), completely outside both the `[F-L1]` escape staircase and indoors, separated `>=8'-0"` around a solid fire wall from `LPG-1F (Out)` (`Y = 106"`), sheltered under a `2'-6"` RCC rain chhajja with perforated MS louver doors for blast venting and straight vertical `IW10` conduit drop to `G0 MDB`.
 
 ---
 
 ## 6. Electrical, Structured `Cat6A` LAN, Lightning & Earthing Maintainability
-- `MDB`, Net Meter, Solar ACDB & EV `16A` point mount on `R9` `IW10`; `8 kW Hybrid Inv + 8(+4) Bat Cab` lock inside `[F-L1]` shed.
+- `MDB`, Net Meter, Solar ACDB & EV `16A` point mount on `R9` `IW10`; `8 kW Hybrid Inv + 8(+4) Bat Cab` (`INV-BAT-1F`) mounts outdoors on `[F-ST]` East exterior wall along the same `IW10` vertical conduit spine (blast-safe, zero stairway smoke hazard).
 - Dedicated `Cat6A` low-voltage PVC conduit loops connect **`R9`/`R10`** to **`R4`, `R6`, `R8`, `R11`, `F-R7`, and `F-H1`** (separate from AC conduits).
 - Copper/GI `LA` spike on `OHT-1` crown bonds to 3 dedicated Garden earthing pits (`E1`: LA, `E2`: Solar, `E3`: Home DB) in `OW2` soil.

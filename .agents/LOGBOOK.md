@@ -790,3 +790,17 @@
 - **`Page 7` (`pdf_sync.py` & `outputs/plans/svg/page07_structural_columns_beams.svg`):**
   - Added **`TB-C4C5` (`18"×6"` flush slab band on `G-2` `C4–C5`)** + updated **`TB-L1` (`18"×6"` flush band)** + `No-POP` Cost Audit noting **`4.5"` AAC walls + flush slab bands inside `6"` RCC slab = `0"` visible drop beam without POP**.
 - **Docs (`docs/PROJECT_FAQ.md`, `docs/FUTURE_PLAN_ROADMAP.md`):** Synced `[F-ST]` specs & no-POP `TB-C4C5` audit.
+
+---
+
+## 2026-12-13 03:58 IST — Relocated `8 kW` Inverter & Battery Cabinet (`INV-BAT-1F`) Outside `[F-ST]` East Wall for Blast Safety
+
+### User Directive
+- Move inverter and batteries outside the `[F-ST]` store room (and away from indoor `[F-L1]` stair landing) so a potential battery blast/thermal runaway cannot trap exits or damage indoor storage.
+
+### Changes Applied
+- **`Page 2` (`pdf_sync.py` & `outputs/plans/svg/page02_first_floor_plan.svg`):**
+  - Removed indoor `8kW Inv + Bat Cab` from `[F-L1]` stair landing (keeps exit stair clear & smoke-free).
+  - Placed weatherproof louvered **`INV-BAT-1F (Out)`** (`5'-6" W × 2'-0" D × 6'-6" H`, `X=137..161"`, `Y=120..186"`) on `[F-ST]` exterior East wall (`IW10` vertical conduit spine to `G0 MDB`, `>=8'-0"` around fire-wall corner from `LPG-1F (Out)` on South wall, shaded by `2'-6"` RCC chhajja).
+- **`Page 3` & `Page 11` (`pdf_sync.py` + `outputs/plans/svg/`):** Updated Row 1 Solar note & Page 11 elevation table row 6.
+- **Docs & Rules:** Updated `docs/PROJECT_FAQ.md` and `.agents/project_specific/synced_mep_and_plumbing_standards.md`.

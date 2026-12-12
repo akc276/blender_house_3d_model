@@ -483,12 +483,14 @@ def _fix_page2(page: pymupdf.Page) -> None:
             page.draw_line(pymupdf.Point(xk, st_yn), pymupdf.Point(xk, st_ym), color=DARK_SLATE, width=0.45)
             page.draw_line(pymupdf.Point(xk, st_ym), pymupdf.Point(xk, st_ys), color=DARK_SLATE, width=0.45)
         page.insert_textbox(pymupdf.Rect(st_x0 + 2.0, st_yn + 14.0, st_x1 - 2.0, st_ys - 4.0), "STACKED STAIR SHAFT\nR9 Up + MS-STAIR\nTo +26' Shed Roof", fontname="hebo", fontsize=5.2, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.draw_rect(pymupdf.Rect(px2(16.0), py2(228.0), px2(78.0), py2(204.0)), color=(191 / 255, 56 / 255, 31 / 255), fill=(1.0, 240 / 255, 230 / 255), width=0.8)
-        page.insert_textbox(pymupdf.Rect(px2(17.0), py2(226.0), px2(77.0), py2(205.0)), "8kW Inv + Bat Cab", fontname="hebo", fontsize=5.0, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(px2(80.0), py2(252.0), px2(182.0), py2(230.0)), "[F-L1] Stair Lobby\n(Over R9, In Shed)", fontname="hebo", fontsize=5.4, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(30.0), py2(252.0), px2(182.0), py2(204.0)), "[F-L1] Stair Lobby\n(Over R9, Open Exit Landing)", fontname="hebo", fontsize=5.4, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        # INV-BAT-1F: Blast-Safe Weatherproof 8 kW Inverter + 8(+4) Battery Enclosure OUTSIDE [F-ST] East Wall (X=137..161", Y=120..186", >=8' from LPG-1F!)
+        page.draw_rect(pymupdf.Rect(px2(137.0), py2(186.0), px2(161.0), py2(120.0)), color=RED_DARK, fill=(1.0, 237 / 255, 213 / 255), width=1.0)
+        page.insert_textbox(pymupdf.Rect(px2(138.0), py2(184.0), px2(160.0), py2(122.0)), "INV\n+BAT\n(Out\n5.5'×\n2')", fontname="hebo", fontsize=4.8, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        _draw_pill(page, pymupdf.Rect(px2(164.0), py2(168.0), px2(236.0), py2(142.0)), "INV-BAT-1F (Out)\nBlast-Safe + Chhajja", RED_DARK, RED_DARK, fill_col=(1.0, 247 / 255, 237 / 255), fontsize=4.3)
 
         page.insert_textbox(pymupdf.Rect(216.0, 835.0, 326.0, 862.0), "(F-T1 Left: 9'-6\"×8'-6\" Clear)", fontname="helv", fontsize=5.8, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(344.0, 725.0, 440.0, 760.0), "FUTURE Study\n(FUT-R10: 7'-11\"×14')", fontname="helv", fontsize=6.0, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(374.0, 692.0, 462.0, 728.0), "FUTURE Study\n(FUT-R10: 7'-11\"×14')", fontname="helv", fontsize=6.0, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(450.0, 705.0, 598.0, 745.0), "FUTURE Master Front\n(FUT-R11: 12'×14')", fontname="helv", fontsize=6.2, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(365.0, 780.0, 480.0, 795.0), "Terrace Slope 1:80 -> RWH", fontname="hebo", fontsize=6.0, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
 
@@ -511,7 +513,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.insert_text(pymupdf.Point(330.0, 1273.0), "6'-6\"×1'-10\"×10'-0\" H", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(464.0, 1265.0, 810.0, 1288.0))
         page.insert_text(pymupdf.Point(465.8, 1280.0), "MS-STAIR Stacked in [F-L1] Shed", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
-        page.insert_text(pymupdf.Point(672.0, 1280.0), "Over R9 Shaft (+8kW Inv/Bat)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
+        page.insert_text(pymupdf.Point(672.0, 1280.0), "Over R9 (Blast-Safe Ext. Inv/Bat)", fontname="hebo", fontsize=6.8, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(464.0, 1295.0, 810.0, 1315.0))
         page.insert_text(pymupdf.Point(465.8, 1307.0), "F-D7 Wide Glass Slider (Removes w/ Zero Cuts!)", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(710.0, 1307.0), "6'-0\" W × 7'-0\" H", fontname="hebo", fontsize=7.2, color=DARK_SLATE)
@@ -583,6 +585,16 @@ def _fix_page3(page: pymupdf.Page) -> None:
         fontsize=5.8,
         color=SLATE_TEXT,
         align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    # Sync Page 3 Row 1 Solar spec to reflect blast-safe exterior INV-BAT-1F location outside [F-ST]
+    _redact_text_rect(page, pymupdf.Rect(350.0, 1061.0, 775.0, 1086.0))
+    page.insert_textbox(
+        pymupdf.Rect(352.0, 1062.0, 770.0, 1086.0),
+        "Mounted on G+1 Upper Chhat (28 deg True South (+Y) tilt for Bhiwani 28.8 deg N, zero Dec 21 noon shading) + 8 kW Inv & 8(+4) Bat Cab mounted OUTSIDE [F-ST] East wall (blast-safe, shaded hood).",
+        fontname="helv",
+        fontsize=7.2,
+        color=SLATE_TEXT,
+        align=pymupdf.TEXT_ALIGN_LEFT,
     )
 
 
@@ -916,7 +928,7 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
         ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-L1 (14'-8\" flush w/ F-R6); F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing + R9 stair cutout rain hood."),
         ("OHT-1 & SWH-1 (LEFT Rear)", "+26'-0\" to +33'-10\" Top", "OHT-1 (2,500 L curved arched RCC roof) + SWH-1 (300 LPD, 32° True South) side-by-side on LEFT."),
         ("7.7 kWp Solar PV + Front Screen", "+26'-0\" to +30'-10\" Parapet", "14×550 Wp panels at 28° True South (+Y, Bhiwani 28.8°N), cleanly screened behind 4'-10\" grooved parapet."),
-        ("MS-STAIR & Inv/Bat Cabinet", "+13'-6\" to +26'-0\" (Rear Pocket)", "2-turn open-East MS-STAIR tucked behind F-R6 (5'-5\" clear of OW1) over locked 8 kW Inv + 8(+4) Bat cab."),
+        ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-ST)", "MS-STAIR stacked over R9 shaft in [F-L1]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) outside [F-ST] East wall (blast-safe)."),
     ]
     for idx, (c1, c2, c3) in enumerate(rows):
         ry0 = tbl_y + hdr_h + idx * row_h
