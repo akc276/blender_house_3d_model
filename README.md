@@ -1,0 +1,48 @@
+# G+1 Residential House — Dimension-Accurate 3D Model (Blender MCP)
+
+100% dimension-accurate 3D architectural model of a **G+1 contemporary Indian residence** on a **60'-0" × 60'-0"** plot (`33'-3" × 60'-0"` house on the left + `26'-9" × 60'-0"` kitchen garden on the right + `15'-0"` dead-end front street), built directly from `digitalized_floor_plan_LABELED.pdf` (Pages 1–7) and project overrides via **Blender MCP**.
+
+## Project Structure
+
+```text
+├── src/house_model/
+│   ├── dimensions.py        # Exact inch/meter coordinate system (0.0% discrepancy) & overrides
+│   ├── materials.py         # 55 contemporary Indian PBR materials (Cycles + viewport diffuse_color)
+│   ├── builder.py           # Procedural Blender mesh, lighting, and camera builder
+│   ├── mep_and_furniture.py # Electrical, LAN, CCTV, plumbing, lighting, fans & room furniture
+│   ├── annotations.py       # Toggleable 3D contractor labels & dimension bars (10_Labels_And_Dimensions)
+│   ├── cad_export.py        # AutoCAD DXF & vector SVG exporters
+│   └── pdf_sync.py          # Syncs PDF floor plans, Page 11 elevation & Pages 12-14 Cycles renders
+├── docs/
+│   ├── PROJECT_FAQ.md       # Structured architectural, beam/cost, greywater & MEP FAQ
+│   └── FUTURE_PLAN_ROADMAP.md # Phase 2 expansion & maintenance roadmap (synced w/ Pages 2-3)
+├── tests/
+│   └── unit/
+├── renders/                 # Clean & contractor-labeled Cycles 3D PNG renders (Views 1-6)
+├── digitalized_floor_plan_LABELED.pdf   # 22-page synced dossier (Plans + Elev + Renders)
+├── digitalized_floor_plan_LABELED.dxf   # Editable 1:1 multi-layer AutoCAD DXF
+├── digitalized_floor_plan_page1.svg     # Editable vector SVG (Pages 1–4)
+├── digitalized_house_3d_model.blend     # Native Blender scene
+├── digitalized_house_3d_model.glb       # Universal glTF 2.0 3D model (PBR)
+├── digitalized_house_3d_model.fbx       # Universal FBX 3D model
+├── pyproject.toml
+└── .agents/                 # Global + Project-specific architectural SOPs & LOGBOOK.md
+```
+
+## Setup & Verification
+
+Run the dimensional verification test suite:
+
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install pytest
+PYTHONPATH=src ./.venv/bin/pytest -v tests
+```
+
+## Key Architectural Overrides Enforced
+
+1. **Front Gate (`G1`) & Smooth Bullnose Turning Ramps**: Single `13'-0"` wide × `7'-0"` tall pillar-free MS main gate on the far left of `OW3` (no pedestrian wicket gate, clean `X = 0"` boundary with no extending left wall), fronted by S-curved, flared bullnose ramps (`G1` & `G2`) for easy car turning.
+2. **Flat Elder-Friendly Ground Level (`+1'-0"`) & POP/HVAC Ceiling Heights**: `R9 Driveway`, `R12 Front Porch`, all Ground Floor indoor rooms (`R1–R8`, `R10`, `R11`, `R13`), and the `D8` exit into the Kitchen Garden sit on one flat, step-free `+1'-0"` (`11.5"–12"`) barrier-free level for elders. Both Ground (`+1'-0"` → `+13'-6"`) and First (`+13'-6"` → `+26'-0"`) floors provide `12'-6"` F2F (`12'-1"` slab soffit) for a `25"` POP + `12"` beam + `10"` centralized AC/heating trunk duct plenum (`10'-0"` finished ceiling).
+3. **Front Street Setback (`OW3`) — Bhiwani North-Facing (`28.8° N`)**: Center `12'-2"` front compound wall (`5'-0"` high) sits flush on `Y = 0` facing **True North** (`-Y`) in Bhiwani, Haryana (zero setback, zero plants in front); `R10 Study` and `R11 Drawing Room` are set back `7'-8"` behind `OW3`.
+4. **Front-Right Corner (`R13`) & Garden Gate (`G2`)**: `R13 Washroom` (`5'-0" × 7'-8"`, plus interior door `D14` from `R11`) sits flush on `OW3` (`Y = 0`) and `OW2` (`X = 33'-3"`). The Kitchen Garden front wall includes a matching **`13'-0"` pillar-free gate (`G2`)** (`X = 35'-3"` to `48'-3"`), in addition to indoor garden access via `D8` from `R8 Middle Hall`.
+5. **G+1 Roof, `R9` 3-Turn Stair, Open `R5`, Unblocked `R6` Almirah, Chimney/RWH & Dead-End Street**: Strictly 2 stories (Upper Chhat at `+26'-0"`, `12'-6"` F2F); main `20-riser` 3-turn staircase in rear `R9 Driveway` starting adjacent to kitchen window `W4` (`17'-8" × 9'-6"` unobstructed front SUV/car parking behind `G1` + single `D9` door to `R8` [`D13` removed] + `W5`/`MDB` on side wall + `F-T1` cutout w/ open Teak/MS railing & glass rain hood); `R5` (`5'-5" × 12'-0"`) completely open to `R8` Middle Hall (no wall/green doorway box in between) leading to a wide `4'-0"` `D5` door to `R2 Back Lobby`; `R6` (`12'-0" × 12'-0"`) retains original unblocked `D7` (`X = 248..284"`) and original `6'-6"` flush `Alm_R6` on `IW2` east of `D7` (`Bed_R6` facing South); `OHT-1` (`2,500 L`, curved arched roof) & `SWH-1` (`300 LPD`, `32°` True South) on left rear; `7.7 kWp` solar PV (`14 × 550 Wp`, `28°` True South) screened behind `4'-10"` front parapet; 2-turn `MS-STAIR` behind `F-R6` over locked `8 kW` Inverter + `8(+4)` Battery cabinet; `F-L1` (`14'-8"`) flush with `F-R6` on `TB-1/2/3`; opposite-side room exhausts + `R7`/`F-R7` `6"` kitchen chimneys (zero neighbor `OW1`/`OW4` vents); complete RWH piping; `15'-0"` front dead-end street closing at `X = 60'-0"`.

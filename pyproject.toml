@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "house_model"
+version = "0.1.0"
+description = "Dimension-accurate G+1 Indian residential house 3D model generator for Blender MCP"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

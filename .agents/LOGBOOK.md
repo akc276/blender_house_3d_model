@@ -1,0 +1,739 @@
+# Project Logbook — G+1 Residential House 3D Model (Blender MCP)
+
+---
+
+## 2026-12-12 15:11 IST — Session 1: PDF Dimension Extraction, Blender 3D Build & View 1 Render
+
+### Completed
+1. **Environment & Standards Setup:**
+   - Initialized Git repository (`git init`), `.gitignore`, `pyproject.toml`, and `.venv` with `pytest`.
+2. **PDF Parsing & Coordinate Extraction (`digitalized_floor_plan_LABELED.pdf`, Pages 1–7):**
+   - Verified 0.0% discrepancy across the `60'-0" x 60'-0"` plot (`33'-3"` House + `26'-9"` Kitchen Garden + `15'-0"` Dead-End Street) and applied all 5 Critical Overrides.
+3. **Modular Codebase & Verification (`src/house_model/`):**
+   - `dimensions.py` (exact inches/meters conversion `1 in = 0.0254 m`, `1 ft = 0.3048 m`) + `tests/unit/test_dimensions.py` (`4/4` unit tests passing).
+   - `materials.py` (33 contemporary Indian PBR materials for Cycles) and `builder.py` (682 objects across 6 collections).
+4. **Blender MCP Execution & View 1 Render:**
+   - Connected to Blender 5.3.1 via MCP (`CYCLES` on Apple M3 Pro Metal GPU).
+   - Built scene, saved `house_3d_model.blend`, and rendered `renders/view1_front_elevation.png`.
+
+---
+
+## 2026-12-12 15:15 IST — Visual Inspection & View 1 Polish Pass
+
+### Issues Found in Initial View 1 Render & Fixes Applied
+1. **Sky Overexposure (`MULTIPLE_SCATTERING` irradiance):** Initial `Strength = 0.65` and `exposure = -0.3` washed out stucco walls, asphalt, and greenery.
+   - *Resolution:* Calibrated sky `Strength = 0.09`, `exposure = -0.8`, sun elevation `32°`, azimuth `225°` (SW afternoon sun).
+2. **Coplanar Z-Fighting at Plinth & `C1/C2/C3` Columns:** Plinth slabs and `G-1` columns overlapped `OW3` and `HB1` faces, producing dark black artifacts on `R13` and column tops.
+   - *Resolution:* Inset indoor plinth slabs inside outer wall inner faces, stopped `C1/C2/C3` at `Z = 144"` under `Beam_HB1_Front`, and split `OW3` coping cleanly around `C2`.
+3. **Solar Panel Grazing Angle & Tree Smoothness:** Low camera (`7'-0"`) was edge-on to the `15°` tilted PV panels; tree icospheres looked faceted and limbs protruded from trunks.
+   - *Resolution:* Raised `Cam_View1_Front_Elevation` to `Z = 15'-0"` with `shift_y = 0.04` (keeping verticals plumb while revealing the dark-blue PV array, street, porch, terrace, and garden); upgraded tree canopies to smooth-shaded `subdivisions=3` and anchored limbs inside trunk crowns.
+4. **Horizon Slab Edge & Asphalt Specular Glare:** Extended `Site_Context_Ground` to `±6000"` and lowered asphalt/earth `Specular IOR Level` so the `15'-0"` dead-end street and solid `X = 60'-0"` end wall read clearly.
+5. **Re-Verification:** Rebuilt `house_3d_model.blend`, re-rendered `renders/view1_front_elevation.png`, visually inspected against all 5 overrides (all verified), and re-ran `pytest` (`4/4` passed). Created `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before rendering View 2 and remaining elevations.
+
+---
+
+## 2026-12-12 15:18 IST — Rooftop Solar Height & OHT-1 / SWH-1 Visibility Fix
+
+### User Feedback
+- User questioned why the `7.7 kWp` solar panels were raised on a tall `7'-6"` pergola and noted that `OHT-1` (water tank) and `SWH-1` (solar water heater) were not visible on the G+1 roof in View 1.
+
+### Root Cause & Resolution
+- **Root Cause:** Page 3 specified a `7'-6"` GI pergola, which elevated the PV array to `+31'-6"`—visually resembling a third-story steel frame and completely occluding `OHT-1` and `SWH-1` behind it. Additionally, the `1'-6"` front parapet + `1'-0"` tank base kept `OHT-1`/`SWH-1` below the street camera sightline.
+- **Resolution:**
+  - Replaced the tall `7'-6"` pergola with a sleek low-profile `15°` South-tilt GI roof-mount rail system (`14"` front rail clearance above the `+24'-0"` Upper Chhat slab).
+  - Placed `OHT-1` (`5'-6" x 5'-6" x 4'-0"`) on a `3'-0"` RCC staging frame (`+31'-0"` top) and `SWH-1` (`8'-0" x 6'-6" x 4'-6"`) on an `18"` stand (`+30'-0"` drum top) on the LEFT rear so both are unshaded and clearly visible behind the solar array in View 1.
+  - Adjusted `Cam_View1_Front_Elevation` (`Z = 18'-0"`, `shift_y = 0.01`) to keep verticals plumb while displaying the full PV array, `SWH-1` tubes/drum, and `OHT-1` tank.
+  - Rebuilt `house_3d_model.blend`, re-rendered `renders/view1_front_elevation.png`, verified visually, and passed `pytest` (`4/4`).
+
+### Remaining Backlog
+- Await user approval on updated View 1 (`renders/view1_front_elevation.png`) before moving to View 2.
+
+---
+
+## 2026-12-12 15:23 IST — Blind Boundary Walls (OW1/OW4) & Facade Aesthetic Upgrade
+
+### User Feedback
+- Neighboring plots sit behind (`OW1`) and left (`OW4`) of the house—remove windows/vents from the rear outer boundary wall while keeping G+1 interior-terrace windows (`F-W1`, `F-W2`, `F-W3`, `F-D7`).
+- Remove the plain brown rectangle on the front-right `R13` washroom wall and improve contemporary facade aesthetics.
+
+### Resolution
+- **Blind Boundary Walls (`OW1`, `OW4`):** Removed `W2` from `GF_OW1` and `F-V1` from `FF_OW1_FR1` so the rear (`Y = 60'-0"`) and left (`X = 0'-0"`) outer boundary walls have zero openings toward neighboring plots, while preserving G+1 windows (`F-W1`, `F-W2`, `F-W3`, `F-D7`) that face the house's own open terraces. Added neighboring-plot left front compound continuation (`Neighbor_Plot_Wall_Left`) and expanded `Site_Context_Ground` (`±30,000"`) to eliminate horizon gaps.
+- **Contemporary Facade Aesthetics:**
+  - Replaced `GF_R13_AccentPanel` with continuous horizontal architectural reveal grooves across `OW3` & `R13`, a travertine corner stone pier (`GF_R13_CornerStonePier`), and a minimalist charcoal up-down exterior sconce (`GF_R13_Sconce`).
+  - Refined `Beam_HB1_Front` (warm ivory stucco) below the dark slate `FF_Slab_RCC` fascia band with recessed warm soffit downlights over `R9`/`R12`.
+  - Framed `F-L1` / `F-D7` (`6'-0"` glass slider) with a clean travertine stone portal, exterior sconce, and warm teak soffit louvers under the Upper Chhat cantilever.
+- **Verification:** Rebuilt `house_3d_model.blend` (`708` objects, `35` materials), re-rendered `renders/view1_front_elevation.png`, inspected visually, and verified `pytest` (`4/4` passing).
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before rendering View 2.
+
+---
+
+## 2026-12-12 15:27 IST — Removed Wall Sconce Fixtures from Front Facade
+
+### User Feedback
+- Asked what the small rectangular black dot on the front `R13` washroom wall was.
+
+### Resolution
+- Removed `GF_R13_SconceBody`/`GF_R13_SconceGlow` (and `FL1_Sconce_Body`/`FL1_Sconce_Glow`) from `src/house_model/builder.py`—from street distance the small dark fixture read as a stray black dot.
+- Rebuilt `house_3d_model.blend` (`704` objects), re-rendered `renders/view1_front_elevation.png`, and verified `pytest` (`4/4` passing).
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before moving to View 2.
+
+---
+
+## 2026-12-12 16:07 IST — Synced Labeled View 1 Render & Adopted Dual-Render SOP
+
+### User Directive
+- Always update both clean (unlabeled) and contractor-labeled renders on every view update.
+
+### Resolution
+- Re-rendered `renders/view1_contractor_labeled.png` with `10_Labels_And_Dimensions` active so both `renders/view1_front_elevation.png` and `renders/view1_contractor_labeled.png` reflect the buried RWH First-Flush Filter and unobstructed `D8` garden path.
+- Verified `view1_contractor_labeled.png` visually via `read_file`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png` + `renders/view1_contractor_labeled.png`) before rendering both clean and labeled versions of View 2.
+
+---
+
+## 2026-12-12 16:12 IST — Rendered View 2 (South-East Garden & East Elevation, Clean + Labeled)
+
+### Completed
+- Added `Cam_View2_East_Garden` (`X=80'`, `Y=-30'`, `Z=28'-4"`, `26mm` lens) in `src/house_model/builder.py` and garden/east callouts (`Plan_Trees`, `Plan_VegBeds`, `Plan_RWP`) in `src/house_model/annotations.py`.
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend`, `.glb`, and `.fbx`.
+- Rendered both **View 2** variants:
+  - `renders/view2_east_garden.png` (clean)
+  - `renders/view2_east_garden_labeled.png` (contractor-labeled)
+- Visually verified all features in View 2: `MS-STAIR` strictly on right of `F-R6`, `OHT-1` & `SWH-1` on left rear, `7.7 kWp` Solar PV (`15°` South tilt), flush `F-R7` + `F-L1` (`F-D7` 6' slider + `LPG-1F`), `F-P3` glass railing, `OW2` (`V_R13`, `D8` flat zero-step exit, `RWP-1..3`, `IC1..4`, `CAM4`), `26'-9"×60'` Kitchen Garden (no `G2` gate, trees `≥10'` from `OW2`, 4 veg beds, pergola), and `15'` dead-end street closing solidly at `X=60'`.
+- Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 2 (`renders/view2_east_garden.png` + `renders/view2_east_garden_labeled.png`) before proceeding to View 3.
+
+---
+
+## 2026-12-12 16:17 IST — Rendered View 3 (North-East Rear & Garden Perspective, Clean + Labeled) & Fixed Rear Column Z-Fighting
+
+### Completed
+- Added `Cam_View3_Rear_NorthEast` (`X=78'-4"`, `Y=90'`, `Z=28'-4"`, `26mm` lens) in `src/house_model/builder.py` and split `10_Labels_And_Dimensions` into directional subcollections (`Anno_Front_South`, `Anno_Rear_North`, `Anno_Plan_Top`) in `src/house_model/annotations.py` so labeled rear views have zero mirrored opposite-side text.
+- **Z-Fighting Fix Caught During Inspection:** Initial View 3 render showed 4 dark vertical Z-fighting lines along rear wall `OW1` (`Y = 720"`) from `G-6` columns (`C20–C23`). Inset `G-6` columns `1"` inside `Y = 719"` in `src/house_model/builder.py`, completely eliminating the artifacts.
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend`, `.glb`, `.fbx`, passed `6/6` tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`), and rendered both **View 3** variants:
+  - `renders/view3_rear_northeast.png` (clean)
+  - `renders/view3_rear_northeast_labeled.png` (contractor-labeled)
+- Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 3 (`renders/view3_rear_northeast.png` + `renders/view3_rear_northeast_labeled.png`) before proceeding to View 4.
+
+---
+
+## 2026-12-12 16:35 IST — Removed CAM5, Added 13'-0" G2 Garden Gate, Relocated MS-STAIR Behind F-R6 & Fixed Driveway MDB/Column Alignment
+
+### User Requests & Queries
+1. Remove `CAM5_Rear` (neighboring plot behind `OW1`).
+2. Add a `13'-0"` gate (`G2`) on the front wall of the Kitchen Garden.
+3. Move external `MS-STAIR` into the open pocket behind `F-R6` Store to reclaim the right-side terrace.
+4. Clarify what the door/elements beside `D9` attached to `R10` were in the 3D model.
+
+### Changes Applied
+- **`CAM5` Removed (`mep_and_furniture.py` + PDF Page 6):** Removed `CAM5_Rear` (`5 PoE CCTVs` active) and updated Page 6.
+- **13'-0" `G2` Garden Gate (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Page 4, SVGs):** Added `G2_Garden_13ft` (`X = 423"–579"`, `13'-0" W × 6'-0" H` charcoal MS + teak horizontal slats with flat Kota stone ramp, leaving `2'-0"` solid pier next to `R13`).
+- **`MS-STAIR` Relocated Behind `F-R6` (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Pages 2 & 3, SVGs):** Stopped `Roof_Chhat_Mid_Store` at `F-R6`'s north wall (`Y = 569.5"`), removed the right-side stair landing, and placed `MS-STAIR` (`2'-6" × 10'-6"`, `X = 246"–276"`) climbing Southward from `Y = 696"` (`+13'-6"`) to `Y = 570"` (`+24'-0"`) behind `F-R6` Store—leaving the east terrace 100% unobstructed.
+- **`R9` Driveway Inspection (`D9` / `D13` / `MDB` / `G-B` Columns):**
+  - Confirmed via inside-driveway inspection render (`inspect_driveway.png`) that the door beside `D9` is `D13 (3'-0")` opening from `R9 Driveway` into `R10 Study` per Page 1.
+  - Resolved two geometry overlaps spotted during inspection: shifted `D13` to `Y = 250"–286"` and moved `R9_MDB_Box`/`R9_Solar_Inverter`/`R9_NetMeter`/`R9_EV_16A_Point` onto the clear `56"` wall pier (`Y = 200"–247"`); inset `G-B` columns (`C5, C9, C13, C17, C21`) `0.5"` inside `IW10` to eliminate the vertical Z-fighting stripe between `D13` and `D9`.
+- **Synced All Deliverables:** Rebuilt `.blend`, `.glb`, `.fbx`, `.dxf`, `.svg`, `digitalized_floor_plan_LABELED.pdf`, updated clean + labeled renders for **View 1, View 2, and View 3**, updated `README.md`, and passed **6/6** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+---
+
+## 2026-12-12 17:55 IST — 2-Turn Open-East Stair, 11'-1" POP/HVAC Ceiling Height, Bhiwani North-Facing Solar/SWH Orientation, Under-Stair Inverter/Battery Cabinet & Front Screen Parapet
+
+### User Requests & Decision Rationale
+1. **2-Turn Open-East `MS-STAIR` (`dimensions.py`, `builder.py`):** Rebuilt `MS-STAIR` behind `F-R6` as a compact 3-flight U-turn stair (`X = 243"–317"`, `Y = 570"–646"`, stopping `5'-5"` clear of `OW1`) whose bottom Flight 1 opens eastward onto the open terrace (`X = 317"`) with zero wall obstruction.
+2. **POP & Centralized AC/Heating Ceiling Height (`dimensions.py`, `mep_and_furniture.py`, `tests/`):** Verified/maintained `11'-1"` (`133"`) slab soffits on both Ground Floor (`+1'-0"` → `+12'-6"`) and First Floor (`+12'-6"` → `+24'-0"`), allowing a `13"` POP + centralized HVAC duct plenum with `10'-0"` (`120"`) finished clear ceilings.
+3. **Bhiwani, Haryana (`28.78° N`, North-Facing Front Gate) Solar & SWH (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Page 3 & Pages 1–4 North arrows):**
+   - Since Front Street (`-Y`) faces True North and Rear (`+Y`) faces True South: flipped `7.7 kWp` Solar PV (`14 × 550 Wp`, **`28.0°` True South `+Y` tilt**, zero East overhang at `X = 10"–288.8"`, `53"` Dec 21 noon shade-free pitch) and `SWH-1` (`300 LPD`, **`32.0°` True South `+Y` tilt**, shifted to `X = 102"–198"`, `Y = 554"–618"` side-by-side beside `OHT-1` so `OHT-1` never shades `SWH-1` at noon/afternoon and `SWH-1` never shades PV Row 2 on Dec 21). Calibrated sky sun azimuth to `260°` (late-afternoon Bhiwani WNW sun catching both North front facade, West garden, and South tilted solar surfaces).
+4. **Outdoor Cemented & Locked Inverter + Battery Cabinet (`dimensions.py`, `materials.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`, PDF Pages 2 & 6):**
+   - Built a waterproof `5'-6" × 2'-0" × 6'-3"` cemented enclosure (`X = 247.5"–313.5"`, `Y = 570"–594"`, `Z = 150"–225"`, clear of Landing 2 & Flight 1/2) tucked beneath `MS-STAIR`, housing the wall-mounted `8 kW` Hybrid Solar Inverter + DCDB/SPD + **8 active `12V 200Ah` Tall Tubular Batteries (`96V, 19.2 kWh` for 7 kW) + 4 open spare expansion bays** behind lockable louvered charcoal MS doors with stainless hasp and brass padlock.
+5. **Front Solar Screen Parapet (`builder.py`, `annotations.py`):**
+   - Raised `Roof_Parapet_Front` (`Y = 307"–313"`, `X = 0"–296"`) to **`4'-10"` (`Z = 288"–346.5"`)** with dual `accent_slate` horizontal architectural reveals and short stepped side returns (`Y = 313"–338"`). *Decision Rationale:* Completely conceals solar backs & aluminum struts from North street level (`View 1`) with zero South shading, while keeping `Y > 338"` side parapets low (`14"`) so West (`+X`) afternoon sun is never blocked from PV panels.
+
+### Verification & Synced Outputs
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend` (all annotation layers restored visible), exported `digitalized_house_3d_model.glb`, `digitalized_house_3d_model.fbx`, `digitalized_floor_plan_LABELED.dxf`, and `digitalized_floor_plan_page1.svg`..`page4.svg`, and updated `digitalized_floor_plan_LABELED.pdf`.
+- Rendered & visually verified **all 6 synced PNGs**:
+  - `renders/view1_front_elevation.png` + `renders/view1_contractor_labeled.png`
+  - `renders/view2_east_garden.png` + `renders/view2_east_garden_labeled.png`
+  - `renders/view3_rear_northeast.png` + `renders/view3_rear_northeast_labeled.png`
+- Passed **`6/6`** pytest checks (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+### Remaining Backlog
+- Await user feedback on whether to keep the stepped West parapet (unshaded afternoon PV generation) or wrap a taller louver/parapet along the side, and approval to proceed to **View 4**.
+
+---
+
+## 2026-12-12 18:32 IST — Aligned F-L1/F-R6 + RCC Transfer Beams, Kitchen Chimney Outlets, Full RWH Piping + Curved OHT-1 Roof, Rounded Turning Ramps & Clean Left Boundary
+
+### User Requests & Decision Rationale
+1. **Aligned `F-L1` & `F-R6` + Concealed Transfer Beams (`dimensions.py`, `builder.py`, `mep_and_furniture.py`, `cad_export.py`, `tests/`, PDF Pages 2 & 7):**
+   - Identified PDF Page 2 discrepancy (`12'-6"` vs `6'-0"` sum `24'-8"` vs `26'-5.5"` while drawn flush). Widened `F-L1` to `14'-8"` (`X_FL1_OUT == X_FR6_OUT == 317.5"`) in `4.5"` AAC, centered `F-D7` (`189"–261"`), and added/documented 3 concealed 1F RCC Transfer Beams inside the `13"` GF POP plenum: `TB-1` (`9"×17"` under `F-L1` front `G-B→G-D`), `TB-2` (`9"×17"` continuous under aligned `F-L1`/`F-R6` East wall `G-3→G-5`), and `TB-3` (`9"×15"` under `F-R6` North + Inv/Bat Cab `G-C→TB-2`). Zero mid-slab point pressure.
+2. **Kitchen Chimney Outlets & 16A Sockets (`builder.py`, `mep_and_furniture.py`, `cad_export.py`, PDF Pages 1, 2 & 6):**
+   - Avoided venting through blind neighbor wall `OW4`: added `R7` `6"` horizontal duct + louvered exterior cowl exiting `GF_R7_South` at `+8'-0"` into open `R9 Driveway` air, plus `F-R7` `6"` vertical duct exiting through Upper Chhat roof with stainless mushroom rain cap screened behind the `4'-10"` parapet (preventing facade grease stains), and `16A` chimney sockets at `7'-0"`.
+3. **Complete RWH Drainage + Curved `OHT-1` Tank Roof + Street Exhaust (`builder.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`, PDF Pages 3–5):**
+   - Added barrel-curved waterproof RCC shell (`8"` crown) + overflow drain on `OHT-1` so rainwater never ponds; added dual G+1 Upper Chhat `RWH` downspouts (`Front` & `Rear`, routed along `OW1` parapet away from `MS-STAIR`), continuous visible green `OW2` apron collector header feeding `RWH_FirstFlush_Filter` -> `4'×4'×8'D` `Garden_RWH_Cover` Pit -> `4"` monsoon water exhaust pipe exiting beside `OW2` (`X = 414"`) into the front street drain.
+4. **Removed Left Extending Context Wall & Added Rounded Bullnose Turning Ramps (`builder.py`):**
+   - Deleted `Neighbor_Plot_Wall_Left` & `Neighbor_Plot_Wall_LeftCap` (`X < 0`); replaced rectangular ramps at `G1` & `G2` with `_add_rounded_apron_ramp` smooth S-curved, flared bullnose shoulder ramps for effortless car turning.
+5. **Centralized HVAC Duct Ceiling Check:**
+   - Audited `11'-1"` clear slab soffits (`138"` F2F inside `+24'-0"` cap): while `+6"`/`+12"` taller than the PDF (`13"` POP plenum gives `10'-0"` finished height inside each bay), `12"` RCC drop/transfer beams sit right at `10'-0"` soffit. Prepared recommendation to bump roof height to `+25'-0"` (`12'-0"` F2F) or `+26'-0"` (`12'-6"` F2F) if main trunk ducts must cross underneath beams.
+
+### Verification & Synced Outputs
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend` (all annotation layers visible), `.glb`, `.fbx`, `.dxf`, `.svg`, updated `digitalized_floor_plan_LABELED.pdf`, and re-rendered & inspected all 6 synced PNGs (`View 1`, `View 2`, `View 3` × clean + labeled).
+- Passed **`6/6`** unit tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+### Remaining Backlog
+- Await user decision on whether to raise floor-to-floor height (`+25'-0"` / `+26'-0"` roof cap) for crossing centralized HVAC trunk ducts under RCC beams before proceeding to **View 4**.
+
+---
+
+## 2026-12-12 15:35 IST — Added R13 Washroom Door Inside R11 (`D14`) in 3D Model & PDF Map
+
+### User Request
+- Add a door for `R13` Washroom inside `R11` Drawing Room (`D14`), and update `digitalized_floor_plan_LABELED.pdf` Page 1 map as well.
+
+### Changes Applied
+- **3D Model (`src/house_model/builder.py` & `house_3d_model.blend`):**
+  - Added `D14` (`2'-6"` W × `7'-0"` H teak door assembly at `X = 338"–368"` on `GF_IW5`, `Y = 106"–115"`) opening between `R11` Drawing Room and `R13` Washroom (preserving `D12` from `R12` Front Porch, matching `R1`/`R3` dual-door access).
+  - Rebuilt `house_3d_model.blend` (`712` objects, `35` materials) via Blender MCP.
+- **PDF Map (`digitalized_floor_plan_LABELED.pdf`, Page 1):**
+  - Edited Page 1 vector drawing natively via PyMuPDF to add the `2'-6"` wall cutout on `IW5` above `R13`, the `D14 (2'-6")` door leaf and dashed quarter-circle swing arc (`[3.7 1.6]`) inside `R11`, the `D14 (2'-6")` pill badge formatted identically to `D10`/`D11`/`D12`, and updated the legend entry from `Doors D1–D13` to `Doors D1–D14`.
+  - Verified zoomed Page 1 render (`zoom_d14.png`) and full Page 1 (`page_01_updated.png`), and re-ran `pytest` (`4/4` passing).
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) and updated Page 1 map before proceeding to View 2.
+
+---
+
+## 2026-12-12 15:48 IST — Added Editable CAD (DXF/SVG) & Universal 3D Model Files (GLB/FBX/BLEND)
+
+### User Request
+- Provide widely accepted, digitally editable floor plan formats and include the 3D model files directly in the workspace root as digitalized versions.
+
+### Changes Applied
+- **Editable CAD & Vector Floor Plans (`src/house_model/cad_export.py`):**
+  - Exported `digitalized_floor_plan_LABELED.dxf` (AutoCAD R2010 DXF, 1:1 inches, 14 organized CAD layers covering Ground Floor with `D14`, Kitchen Garden + `15'` Dead-End Street, First Floor `G+1`, and Upper Chhat Roof + Solar/OHT-1/SWH-1).
+  - Exported `digitalized_floor_plan_page1.svg` through `digitalized_floor_plan_page4.svg` from `digitalized_floor_plan_LABELED.pdf` for vector editing in Illustrator/Inkscape/Figma.
+- **Universal 3D Model Files in Workspace Root:**
+  - Exported `digitalized_house_3d_model.glb` (`964 KB`, glTF 2.0 with PBR materials, excluding the 1.5 km background plane so viewers frame the `60'×60'` plot + `15'` street tightly).
+  - Exported `digitalized_house_3d_model.fbx` (`1.6 MB`) and saved `digitalized_house_3d_model.blend` (`399 KB`).
+- **Verification:** Added `tests/unit/test_exports.py`; all `6/6` tests pass via `PYTHONPATH=src ./.venv/bin/pytest -v tests`. Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before proceeding to View 2.
+
+---
+
+## 2026-12-12 16:00 IST — Elder-Friendly Zero-Step Ground Floor (D8 Flat) & Toggleable 3D Contractor Annotations
+
+### User Request
+- Explain why `D8` sat high above the garden, remove steps after `D8` so elders can move freely around the house and garden with minimal/zero steps.
+- Advise on and add toggleable 3D labels & dimensions for contractor handoff renders.
+
+### Root Cause & Resolution
+- **Why `D8` Sat High:** Ground Floor FFL was originally set to `+2'-6"` (`30"`) per the generic Page 7 plinth note while the garden sat at `0"–4"`, creating a `2'-2"` drop at `D8` and `1'-6"` steps at porch/driveway doorways.
+- **Elder-Friendly Flat Design (0 Steps):**
+  - Unified `Z_GF_FFL_IN = 12.0"` (`+1'-0"`) with `Z_DRIVE_PORCH_IN = 12.0"` and graded the Kitchen Garden + `D8` Kota stone exit (`Z_GARDEN_FFL_IN = 11.5"`) flush with `D8`—eliminating all steps at `D8`, `D9`, `D10`, `D11`, `D12`, and `D13`.
+  - Adjusted `R5` indoor U-turn staircase (`+1'-0"` → `+13'-6"`, `20 × 7.5"` risers) and grounded all garden beds, pergola, trees, and RWH/IC covers cleanly at the raised garden grade.
+- **Toggleable Contractor Labels (`src/house_model/annotations.py`):**
+  - Added `10_Labels_And_Dimensions` collection (`51` shadow-free `visible_shadow = False` 3D text callouts & dimension lines for plot width `60'-0"`, `33'-3"` house, `26'-9"` garden, `G1`, `OW3`, `+13'-6"`, `+24'-0"`, rooms, `OHT-1`, `SWH-1`, `7.7 kWp` Solar, `MS-STAIR`, and `D8`).
+  - Rendered both clean `renders/view1_front_elevation.png` and annotated `renders/view1_contractor_labeled.png` while keeping `10_Labels_And_Dimensions` visible and one-click toggleable in the Outliner of `.blend` files.
+- **Verification:** Passed `6/6` tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`); updated `.blend`, `.glb`, `.fbx`, `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png` / `renders/view1_contractor_labeled.png`) and preference on labeled vs. clean renders for Views 2+.
+
+---
+
+## 2026-12-12 16:05 IST — Buried RWH First-Flush Filter Flush Below Garden Grade
+
+### User Feedback
+- Asked what the bright green cube sitting right outside `D8` in the garden was.
+
+### Root Cause & Resolution
+- **Root Cause:** `RWH_FirstFlush_Filter` (`3'×2'×3'D`) in `src/house_model/mep_and_furniture.py` was extruded `32"` *above* the garden surface (`Y = 370"–394"`), overlapping the `D8` stepping-stone walkway.
+- **Resolution:** Moved `RWH_FirstFlush_Filter` north of the `D8` walkway (`Y = 415"–439"`) and buried it underground with a flush concrete inspection lid (`RWH_FirstFlush_LidHandle`), leaving the `D8` garden path 100% flat and unobstructed.
+- **Verification:** Rebuilt `house_3d_model.blend`, `.glb`, `.fbx`, re-rendered `renders/view1_front_elevation.png`, inspected visually, and passed `pytest` (`6/6`).
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before moving to View 2.
+
+---
+
+## 2026-12-12 16:07 IST — Synced Labeled View 1 Render & Adopted Dual-Render SOP
+
+### User Directive
+- Always update both clean (unlabeled) and contractor-labeled renders on every view update.
+
+### Resolution
+- Re-rendered `renders/view1_contractor_labeled.png` with `10_Labels_And_Dimensions` active so both `renders/view1_front_elevation.png` and `renders/view1_contractor_labeled.png` reflect the buried RWH First-Flush Filter and unobstructed `D8` garden path.
+- Verified `view1_contractor_labeled.png` visually via `read_file`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png` + `renders/view1_contractor_labeled.png`) before rendering both clean and labeled versions of View 2.
+
+---
+
+## 2026-12-12 16:12 IST — Rendered View 2 (South-East Garden & East Elevation, Clean + Labeled)
+
+### Completed
+- Added `Cam_View2_East_Garden` (`X=80'`, `Y=-30'`, `Z=28'-4"`, `26mm` lens) in `src/house_model/builder.py` and garden/east callouts (`Plan_Trees`, `Plan_VegBeds`, `Plan_RWP`) in `src/house_model/annotations.py`.
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend`, `.glb`, and `.fbx`.
+- Rendered both **View 2** variants:
+  - `renders/view2_east_garden.png` (clean)
+  - `renders/view2_east_garden_labeled.png` (contractor-labeled)
+- Visually verified all features in View 2: `MS-STAIR` strictly on right of `F-R6`, `OHT-1` & `SWH-1` on left rear, `7.7 kWp` Solar PV (`15°` South tilt), flush `F-R7` + `F-L1` (`F-D7` 6' slider + `LPG-1F`), `F-P3` glass railing, `OW2` (`V_R13`, `D8` flat zero-step exit, `RWP-1..3`, `IC1..4`, `CAM4`), `26'-9"×60'` Kitchen Garden (no `G2` gate, trees `≥10'` from `OW2`, 4 veg beds, pergola), and `15'` dead-end street closing solidly at `X=60'`.
+- Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 2 (`renders/view2_east_garden.png` + `renders/view2_east_garden_labeled.png`) before proceeding to View 3.
+
+---
+
+## 2026-12-12 16:17 IST — Rendered View 3 (North-East Rear & Garden Perspective, Clean + Labeled) & Fixed Rear Column Z-Fighting
+
+### Completed
+- Added `Cam_View3_Rear_NorthEast` (`X=78'-4"`, `Y=90'`, `Z=28'-4"`, `26mm` lens) in `src/house_model/builder.py` and split `10_Labels_And_Dimensions` into directional subcollections (`Anno_Front_South`, `Anno_Rear_North`, `Anno_Plan_Top`) in `src/house_model/annotations.py` so labeled rear views have zero mirrored opposite-side text.
+- **Z-Fighting Fix Caught During Inspection:** Initial View 3 render showed 4 dark vertical Z-fighting lines along rear wall `OW1` (`Y = 720"`) from `G-6` columns (`C20–C23`). Inset `G-6` columns `1"` inside `Y = 719"` in `src/house_model/builder.py`, completely eliminating the artifacts.
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend`, `.glb`, `.fbx`, passed `6/6` tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`), and rendered both **View 3** variants:
+  - `renders/view3_rear_northeast.png` (clean)
+  - `renders/view3_rear_northeast_labeled.png` (contractor-labeled)
+- Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 3 (`renders/view3_rear_northeast.png` + `renders/view3_rear_northeast_labeled.png`) before proceeding to View 4.
+
+---
+
+## 2026-12-12 16:35 IST — Removed CAM5, Added 13'-0" G2 Garden Gate, Relocated MS-STAIR Behind F-R6 & Fixed Driveway MDB/Column Alignment
+
+### User Requests & Queries
+1. Remove `CAM5_Rear` (neighboring plot behind `OW1`).
+2. Add a `13'-0"` gate (`G2`) on the front wall of the Kitchen Garden.
+3. Move external `MS-STAIR` into the open pocket behind `F-R6` Store to reclaim the right-side terrace.
+4. Clarify what the door/elements beside `D9` attached to `R10` were in the 3D model.
+
+### Changes Applied
+- **`CAM5` Removed (`mep_and_furniture.py` + PDF Page 6):** Removed `CAM5_Rear` (`5 PoE CCTVs` active) and updated Page 6.
+- **13'-0" `G2` Garden Gate (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Page 4, SVGs):** Added `G2_Garden_13ft` (`X = 423"–579"`, `13'-0" W × 6'-0" H` charcoal MS + teak horizontal slats with flat Kota stone ramp, leaving `2'-0"` solid pier next to `R13`).
+- **`MS-STAIR` Relocated Behind `F-R6` (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Pages 2 & 3, SVGs):** Stopped `Roof_Chhat_Mid_Store` at `F-R6`'s north wall (`Y = 569.5"`), removed the right-side stair landing, and placed `MS-STAIR` (`2'-6" × 10'-6"`, `X = 246"–276"`) climbing Southward from `Y = 696"` (`+13'-6"`) to `Y = 570"` (`+24'-0"`) behind `F-R6` Store—leaving the east terrace 100% unobstructed.
+- **`R9` Driveway Inspection (`D9` / `D13` / `MDB` / `G-B` Columns):**
+  - Confirmed via inside-driveway inspection render (`inspect_driveway.png`) that the door beside `D9` is `D13 (3'-0")` opening from `R9 Driveway` into `R10 Study` per Page 1.
+  - Resolved two geometry overlaps spotted during inspection: shifted `D13` to `Y = 250"–286"` and moved `R9_MDB_Box`/`R9_Solar_Inverter`/`R9_NetMeter`/`R9_EV_16A_Point` onto the clear `56"` wall pier (`Y = 200"–247"`); inset `G-B` columns (`C5, C9, C13, C17, C21`) `0.5"` inside `IW10` to eliminate the vertical Z-fighting stripe between `D13` and `D9`.
+- **Synced All Deliverables:** Rebuilt `.blend`, `.glb`, `.fbx`, `.dxf`, `.svg`, `digitalized_floor_plan_LABELED.pdf`, updated clean + labeled renders for **View 1, View 2, and View 3**, updated `README.md`, and passed **6/6** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+---
+
+## 2026-12-12 17:55 IST — 2-Turn Open-East Stair, 11'-1" POP/HVAC Ceiling Height, Bhiwani North-Facing Solar/SWH Orientation, Under-Stair Inverter/Battery Cabinet & Front Screen Parapet
+
+### User Requests & Decision Rationale
+1. **2-Turn Open-East `MS-STAIR` (`dimensions.py`, `builder.py`):** Rebuilt `MS-STAIR` behind `F-R6` as a compact 3-flight U-turn stair (`X = 243"–317"`, `Y = 570"–646"`, stopping `5'-5"` clear of `OW1`) whose bottom Flight 1 opens eastward onto the open terrace (`X = 317"`) with zero wall obstruction.
+2. **POP & Centralized AC/Heating Ceiling Height (`dimensions.py`, `mep_and_furniture.py`, `tests/`):** Verified/maintained `11'-1"` (`133"`) slab soffits on both Ground Floor (`+1'-0"` → `+12'-6"`) and First Floor (`+12'-6"` → `+24'-0"`), allowing a `13"` POP + centralized HVAC duct plenum with `10'-0"` (`120"`) finished clear ceilings.
+3. **Bhiwani, Haryana (`28.78° N`, North-Facing Front Gate) Solar & SWH (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Page 3 & Pages 1–4 North arrows):**
+   - Since Front Street (`-Y`) faces True North and Rear (`+Y`) faces True South: flipped `7.7 kWp` Solar PV (`14 × 550 Wp`, **`28.0°` True South `+Y` tilt**, zero East overhang at `X = 10"–288.8"`, `53"` Dec 21 noon shade-free pitch) and `SWH-1` (`300 LPD`, **`32.0°` True South `+Y` tilt**, shifted to `X = 102"–198"`, `Y = 554"–618"` side-by-side beside `OHT-1` so `OHT-1` never shades `SWH-1` at noon/afternoon and `SWH-1` never shades PV Row 2 on Dec 21). Calibrated sky sun azimuth to `260°` (late-afternoon Bhiwani WNW sun catching both North front facade, West garden, and South tilted solar surfaces).
+4. **Outdoor Cemented & Locked Inverter + Battery Cabinet (`dimensions.py`, `materials.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`, PDF Pages 2 & 6):**
+   - Built a waterproof `5'-6" × 2'-0" × 6'-3"` cemented enclosure (`X = 247.5"–313.5"`, `Y = 570"–594"`, `Z = 150"–225"`, clear of Landing 2 & Flight 1/2) tucked beneath `MS-STAIR`, housing the wall-mounted `8 kW` Hybrid Solar Inverter + DCDB/SPD + **8 active `12V 200Ah` Tall Tubular Batteries (`96V, 19.2 kWh` for 7 kW) + 4 open spare expansion bays** behind lockable louvered charcoal MS doors with stainless hasp and brass padlock.
+5. **Front Solar Screen Parapet (`builder.py`, `annotations.py`):**
+   - Raised `Roof_Parapet_Front` (`Y = 307"–313"`, `X = 0"–296"`) to **`4'-10"` (`Z = 288"–346.5"`)** with dual `accent_slate` horizontal architectural reveals and short stepped side returns (`Y = 313"–338"`). *Decision Rationale:* Completely conceals solar backs & aluminum struts from North street level (`View 1`) with zero South shading, while keeping `Y > 338"` side parapets low (`14"`) so West (`+X`) afternoon sun is never blocked from PV panels.
+
+### Verification & Synced Outputs
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend` (all annotation layers restored visible), exported `digitalized_house_3d_model.glb`, `digitalized_house_3d_model.fbx`, `digitalized_floor_plan_LABELED.dxf`, and `digitalized_floor_plan_page1.svg`..`page4.svg`, and updated `digitalized_floor_plan_LABELED.pdf`.
+- Rendered & visually verified **all 6 synced PNGs**:
+  - `renders/view1_front_elevation.png` + `renders/view1_contractor_labeled.png`
+  - `renders/view2_east_garden.png` + `renders/view2_east_garden_labeled.png`
+  - `renders/view3_rear_northeast.png` + `renders/view3_rear_northeast_labeled.png`
+- Passed **`6/6`** pytest checks (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+### Remaining Backlog
+- Await user feedback on whether to keep the stepped West parapet (unshaded afternoon PV generation) or wrap a taller louver/parapet along the side, and approval to proceed to **View 4**.
+
+---
+
+## 2026-12-12 18:32 IST — Aligned F-L1/F-R6 + RCC Transfer Beams, Kitchen Chimney Outlets, Full RWH Piping + Curved OHT-1 Roof, Rounded Turning Ramps & Clean Left Boundary
+
+### User Requests & Decision Rationale
+1. **Aligned `F-L1` & `F-R6` + Concealed Transfer Beams (`dimensions.py`, `builder.py`, `mep_and_furniture.py`, `cad_export.py`, `tests/`, PDF Pages 2 & 7):**
+   - Identified PDF Page 2 discrepancy (`12'-6"` vs `6'-0"` sum `24'-8"` vs `26'-5.5"` while drawn flush). Widened `F-L1` to `14'-8"` (`X_FL1_OUT == X_FR6_OUT == 317.5"`) in `4.5"` AAC, centered `F-D7` (`189"–261"`), and added/documented 3 concealed 1F RCC Transfer Beams inside the `13"` GF POP plenum: `TB-1` (`9"×17"` under `F-L1` front `G-B→G-D`), `TB-2` (`9"×17"` continuous under aligned `F-L1`/`F-R6` East wall `G-3→G-5`), and `TB-3` (`9"×15"` under `F-R6` North + Inv/Bat Cab `G-C→TB-2`). Zero mid-slab point pressure.
+2. **Kitchen Chimney Outlets & 16A Sockets (`builder.py`, `mep_and_furniture.py`, `cad_export.py`, PDF Pages 1, 2 & 6):**
+   - Avoided venting through blind neighbor wall `OW4`: added `R7` `6"` horizontal duct + louvered exterior cowl exiting `GF_R7_South` at `+8'-0"` into open `R9 Driveway` air, plus `F-R7` `6"` vertical duct exiting through Upper Chhat roof with stainless mushroom rain cap screened behind the `4'-10"` parapet (preventing facade grease stains), and `16A` chimney sockets at `7'-0"`.
+3. **Complete RWH Drainage + Curved `OHT-1` Tank Roof + Street Exhaust (`builder.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`, PDF Pages 3–5):**
+   - Added barrel-curved waterproof RCC shell (`8"` crown) + overflow drain on `OHT-1` so rainwater never ponds; added dual G+1 Upper Chhat `RWH` downspouts (`Front` & `Rear`, routed along `OW1` parapet away from `MS-STAIR`), continuous visible green `OW2` apron collector header feeding `RWH_FirstFlush_Filter` -> `4'×4'×8'D` `Garden_RWH_Cover` Pit -> `4"` monsoon water exhaust pipe exiting beside `OW2` (`X = 414"`) into the front street drain.
+4. **Removed Left Extending Context Wall & Added Rounded Bullnose Turning Ramps (`builder.py`):**
+   - Deleted `Neighbor_Plot_Wall_Left` & `Neighbor_Plot_Wall_LeftCap` (`X < 0`); replaced rectangular ramps at `G1` & `G2` with `_add_rounded_apron_ramp` smooth S-curved, flared bullnose shoulder ramps for effortless car turning.
+5. **Centralized HVAC Duct Ceiling Check:**
+   - Audited `11'-1"` clear slab soffits (`138"` F2F inside `+24'-0"` cap): while `+6"`/`+12"` taller than the PDF (`13"` POP plenum gives `10'-0"` finished height inside each bay), `12"` RCC drop/transfer beams sit right at `10'-0"` soffit. Prepared recommendation to bump roof height to `+25'-0"` (`12'-0"` F2F) or `+26'-0"` (`12'-6"` F2F) if main trunk ducts must cross underneath beams.
+
+### Verification & Synced Outputs
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend` (all annotation layers visible), `.glb`, `.fbx`, `.dxf`, `.svg`, updated `digitalized_floor_plan_LABELED.pdf`, and re-rendered & inspected all 6 synced PNGs (`View 1`, `View 2`, `View 3` × clean + labeled).
+- Passed **`6/6`** unit tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+### Remaining Backlog
+- Await user decision on whether to raise floor-to-floor height (`+25'-0"` / `+26'-0"` roof cap) for crossing centralized HVAC trunk ducts under RCC beams before proceeding to **View 4**.
+
+---
+
+## 2026-12-12 15:54 IST — Full MEP Systems, Furniture & Blender Viewport Color Fix
+
+### User Request
+- Add full electrical (plugs, sockets, switchboards, LED bulbs, ceiling fans, Split ACs, MDB/Solar Inverter/EV point), LAN (NVR rack, Cat6 conduits, PoE Wi-Fi AP), 6 PoE CCTVs, orthogonal plumbing (Cold CPVC, Solar Hot Water, Sewer + IC1–IC4, Separate RWH + First-Flush, PNG gas), and full interior/terrace furniture.
+- Explain and fix why colors were only visible in rendered images and not in the open Blender viewport.
+
+### Root Cause & Resolution
+- **Why Blender Viewport Was Grey:** Blender's 3D Viewport defaults to `SOLID` shading mode, which reads `mat.diffuse_color` rather than the Cycles Principled BSDF shader node tree (`Base Color`).
+  - *Fix:* Synced `mat.diffuse_color`, `mat.roughness`, and `mat.metallic` across all 51 materials in `src/house_model/materials.py` AND switched open `VIEW_3D` spaces in `src/house_model/builder.py` to `MATERIAL` shading (`color_type = 'MATERIAL'`). Verified visually via Blender window screenshot.
+- **Full MEP & Furniture (`src/house_model/mep_and_furniture.py`):**
+  - `07_MEP_Electrical_LAN_CCTV` (`208` objects): Exact Page 6 `(X, Y, Z)` switchboards, sockets, Split ACs (`R4, R6, R8, R10, R11, F-R4`), ceiling fans & LED bulbs in all rooms, `R9` MDB/8kW Solar Inverter/EV point, `R10` NVR+PoE Rack, `R8` PoE Wi-Fi AP, 6 PoE CCTVs (`CAM1–CAM6`), and orthogonal red power / cyan Cat6 LAN conduits.
+  - `08_MEP_Plumbing` (`41` objects): Exact Page 5 orthogonal `1"` CPVC Cold Rising Main, `3/4"` Solar Hot Water, `110/150mm` Sewer stacks + `IC1–IC4`, Separate RWH downpipes `RWP-1..3` + First-Flush Filter, and `32mm` GI PNG gas line.
+  - `09_Furniture_And_Fixtures` (`92` objects): Queen beds + side tables (`R4, R6, F-R4`), L-kitchen counters + sinks + hobs + chimneys + fridges + upper cabinets (`R7, F-R7`), 6-seat dining set + living sofa + TV console (`R8`), study desk + chair + bookshelf (`R10`), drawing room sofa + table + TV console (`R11`), WCs + basins + mirrors (`R1, R3, R13, F-R1`), washing machine (`R2`), and `F-L1`/`F-T1` patio furniture.
+- **Re-Export & Verification:** Rebuilt `house_3d_model.blend` (`1,053` objects, `51` materials), updated `digitalized_house_3d_model.blend`, `.glb` (`1.59 MB`), `.fbx` (`2.44 MB`), re-rendered `renders/view1_front_elevation.png`, and verified `pytest` (`6/6` passing).
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before proceeding to View 2.
+
+---
+
+## 2026-12-12 16:00 IST — Elder-Friendly Zero-Step Ground Floor (D8 Flat) & Toggleable 3D Contractor Annotations
+
+### User Request
+- Explain why `D8` sat high above the garden, remove steps after `D8` so elders can move freely around the house and garden with minimal/zero steps.
+- Advise on and add toggleable 3D labels & dimensions for contractor handoff renders.
+
+### Root Cause & Resolution
+- **Why `D8` Sat High:** Ground Floor FFL was originally set to `+2'-6"` (`30"`) per the generic Page 7 plinth note while the garden sat at `0"–4"`, creating a `2'-2"` drop at `D8` and `1'-6"` steps at porch/driveway doorways.
+- **Elder-Friendly Flat Design (0 Steps):**
+  - Unified `Z_GF_FFL_IN = 12.0"` (`+1'-0"`) with `Z_DRIVE_PORCH_IN = 12.0"` and graded the Kitchen Garden + `D8` Kota stone exit (`Z_GARDEN_FFL_IN = 11.5"`) flush with `D8`—eliminating all steps at `D8`, `D9`, `D10`, `D11`, `D12`, and `D13`.
+  - Adjusted `R5` indoor U-turn staircase (`+1'-0"` → `+13'-6"`, `20 × 7.5"` risers) and grounded all garden beds, pergola, trees, and RWH/IC covers cleanly at the raised garden grade.
+- **Toggleable Contractor Labels (`src/house_model/annotations.py`):**
+  - Added `10_Labels_And_Dimensions` collection (`51` shadow-free `visible_shadow = False` 3D text callouts & dimension lines for plot width `60'-0"`, `33'-3"` house, `26'-9"` garden, `G1`, `OW3`, `+13'-6"`, `+24'-0"`, rooms, `OHT-1`, `SWH-1`, `7.7 kWp` Solar, `MS-STAIR`, and `D8`).
+  - Rendered both clean `renders/view1_front_elevation.png` and annotated `renders/view1_contractor_labeled.png` while keeping `10_Labels_And_Dimensions` visible and one-click toggleable in the Outliner of `.blend` files.
+- **Verification:** Passed `6/6` tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`); updated `.blend`, `.glb`, `.fbx`, `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png` / `renders/view1_contractor_labeled.png`) and preference on labeled vs. clean renders for Views 2+.
+
+---
+
+## 2026-12-12 16:05 IST — Buried RWH First-Flush Filter Flush Below Garden Grade
+
+### User Feedback
+- Asked what the bright green cube sitting right outside `D8` in the garden was.
+
+### Root Cause & Resolution
+- **Root Cause:** `RWH_FirstFlush_Filter` (`3'×2'×3'D`) in `src/house_model/mep_and_furniture.py` was extruded `32"` *above* the garden surface (`Y = 370"–394"`), overlapping the `D8` stepping-stone walkway.
+- **Resolution:** Moved `RWH_FirstFlush_Filter` north of the `D8` walkway (`Y = 415"–439"`) and buried it underground with a flush concrete inspection lid (`RWH_FirstFlush_LidHandle`), leaving the `D8` garden path 100% flat and unobstructed.
+- **Verification:** Rebuilt `house_3d_model.blend`, `.glb`, `.fbx`, re-rendered `renders/view1_front_elevation.png`, inspected visually, and passed `pytest` (`6/6`).
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png`) before moving to View 2.
+
+---
+
+## 2026-12-12 16:07 IST — Synced Labeled View 1 Render & Adopted Dual-Render SOP
+
+### User Directive
+- Always update both clean (unlabeled) and contractor-labeled renders on every view update.
+
+### Resolution
+- Re-rendered `renders/view1_contractor_labeled.png` with `10_Labels_And_Dimensions` active so both `renders/view1_front_elevation.png` and `renders/view1_contractor_labeled.png` reflect the buried RWH First-Flush Filter and unobstructed `D8` garden path.
+- Verified `view1_contractor_labeled.png` visually via `read_file`.
+
+### Remaining Backlog
+- Await user approval on View 1 (`renders/view1_front_elevation.png` + `renders/view1_contractor_labeled.png`) before rendering both clean and labeled versions of View 2.
+
+---
+
+## 2026-12-12 16:12 IST — Rendered View 2 (South-East Garden & East Elevation, Clean + Labeled)
+
+### Completed
+- Added `Cam_View2_East_Garden` (`X=80'`, `Y=-30'`, `Z=28'-4"`, `26mm` lens) in `src/house_model/builder.py` and garden/east callouts (`Plan_Trees`, `Plan_VegBeds`, `Plan_RWP`) in `src/house_model/annotations.py`.
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend`, `.glb`, and `.fbx`.
+- Rendered both **View 2** variants:
+  - `renders/view2_east_garden.png` (clean)
+  - `renders/view2_east_garden_labeled.png` (contractor-labeled)
+- Visually verified all features in View 2: `MS-STAIR` strictly on right of `F-R6`, `OHT-1` & `SWH-1` on left rear, `7.7 kWp` Solar PV (`15°` South tilt), flush `F-R7` + `F-L1` (`F-D7` 6' slider + `LPG-1F`), `F-P3` glass railing, `OW2` (`V_R13`, `D8` flat zero-step exit, `RWP-1..3`, `IC1..4`, `CAM4`), `26'-9"×60'` Kitchen Garden (no `G2` gate, trees `≥10'` from `OW2`, 4 veg beds, pergola), and `15'` dead-end street closing solidly at `X=60'`.
+- Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 2 (`renders/view2_east_garden.png` + `renders/view2_east_garden_labeled.png`) before proceeding to View 3.
+
+---
+
+## 2026-12-12 16:17 IST — Rendered View 3 (North-East Rear & Garden Perspective, Clean + Labeled) & Fixed Rear Column Z-Fighting
+
+### Completed
+- Added `Cam_View3_Rear_NorthEast` (`X=78'-4"`, `Y=90'`, `Z=28'-4"`, `26mm` lens) in `src/house_model/builder.py` and split `10_Labels_And_Dimensions` into directional subcollections (`Anno_Front_South`, `Anno_Rear_North`, `Anno_Plan_Top`) in `src/house_model/annotations.py` so labeled rear views have zero mirrored opposite-side text.
+- **Z-Fighting Fix Caught During Inspection:** Initial View 3 render showed 4 dark vertical Z-fighting lines along rear wall `OW1` (`Y = 720"`) from `G-6` columns (`C20–C23`). Inset `G-6` columns `1"` inside `Y = 719"` in `src/house_model/builder.py`, completely eliminating the artifacts.
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend`, `.glb`, `.fbx`, passed `6/6` tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`), and rendered both **View 3** variants:
+  - `renders/view3_rear_northeast.png` (clean)
+  - `renders/view3_rear_northeast_labeled.png` (contractor-labeled)
+- Updated `README.md`.
+
+### Remaining Backlog
+- Await user approval on View 3 (`renders/view3_rear_northeast.png` + `renders/view3_rear_northeast_labeled.png`) before proceeding to View 4.
+
+---
+
+## 2026-12-12 16:35 IST — Removed CAM5, Added 13'-0" G2 Garden Gate, Relocated MS-STAIR Behind F-R6 & Fixed Driveway MDB/Column Alignment
+
+### User Requests & Queries
+1. Remove `CAM5_Rear` (neighboring plot behind `OW1`).
+2. Add a `13'-0"` gate (`G2`) on the front wall of the Kitchen Garden.
+3. Move external `MS-STAIR` into the open pocket behind `F-R6` Store to reclaim the right-side terrace.
+4. Clarify what the door/elements beside `D9` attached to `R10` were in the 3D model.
+
+### Changes Applied
+- **`CAM5` Removed (`mep_and_furniture.py` + PDF Page 6):** Removed `CAM5_Rear` (`5 PoE CCTVs` active) and updated Page 6.
+- **13'-0" `G2` Garden Gate (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Page 4, SVGs):** Added `G2_Garden_13ft` (`X = 423"–579"`, `13'-0" W × 6'-0" H` charcoal MS + teak horizontal slats with flat Kota stone ramp, leaving `2'-0"` solid pier next to `R13`).
+- **`MS-STAIR` Relocated Behind `F-R6` (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Pages 2 & 3, SVGs):** Stopped `Roof_Chhat_Mid_Store` at `F-R6`'s north wall (`Y = 569.5"`), removed the right-side stair landing, and placed `MS-STAIR` (`2'-6" × 10'-6"`, `X = 246"–276"`) climbing Southward from `Y = 696"` (`+13'-6"`) to `Y = 570"` (`+24'-0"`) behind `F-R6` Store—leaving the east terrace 100% unobstructed.
+- **`R9` Driveway Inspection (`D9` / `D13` / `MDB` / `G-B` Columns):**
+  - Confirmed via inside-driveway inspection render (`inspect_driveway.png`) that the door beside `D9` is `D13 (3'-0")` opening from `R9 Driveway` into `R10 Study` per Page 1.
+  - Resolved two geometry overlaps spotted during inspection: shifted `D13` to `Y = 250"–286"` and moved `R9_MDB_Box`/`R9_Solar_Inverter`/`R9_NetMeter`/`R9_EV_16A_Point` onto the clear `56"` wall pier (`Y = 200"–247"`); inset `G-B` columns (`C5, C9, C13, C17, C21`) `0.5"` inside `IW10` to eliminate the vertical Z-fighting stripe between `D13` and `D9`.
+- **Synced All Deliverables:** Rebuilt `.blend`, `.glb`, `.fbx`, `.dxf`, `.svg`, `digitalized_floor_plan_LABELED.pdf`, updated clean + labeled renders for **View 1, View 2, and View 3**, updated `README.md`, and passed **6/6** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+---
+
+## 2026-12-12 17:55 IST — 2-Turn Open-East Stair, 11'-1" POP/HVAC Ceiling Height, Bhiwani North-Facing Solar/SWH Orientation, Under-Stair Inverter/Battery Cabinet & Front Screen Parapet
+
+### User Requests & Decision Rationale
+1. **2-Turn Open-East `MS-STAIR` (`dimensions.py`, `builder.py`):** Rebuilt `MS-STAIR` behind `F-R6` as a compact 3-flight U-turn stair (`X = 243"–317"`, `Y = 570"–646"`, stopping `5'-5"` clear of `OW1`) whose bottom Flight 1 opens eastward onto the open terrace (`X = 317"`) with zero wall obstruction.
+2. **POP & Centralized AC/Heating Ceiling Height (`dimensions.py`, `mep_and_furniture.py`, `tests/`):** Verified/maintained `11'-1"` (`133"`) slab soffits on both Ground Floor (`+1'-0"` → `+12'-6"`) and First Floor (`+12'-6"` → `+24'-0"`), allowing a `13"` POP + centralized HVAC duct plenum with `10'-0"` (`120"`) finished clear ceilings.
+3. **Bhiwani, Haryana (`28.78° N`, North-Facing Front Gate) Solar & SWH (`dimensions.py`, `builder.py`, `annotations.py`, `cad_export.py`, PDF Page 3 & Pages 1–4 North arrows):**
+   - Since Front Street (`-Y`) faces True North and Rear (`+Y`) faces True South: flipped `7.7 kWp` Solar PV (`14 × 550 Wp`, **`28.0°` True South `+Y` tilt**, zero East overhang at `X = 10"–288.8"`, `53"` Dec 21 noon shade-free pitch) and `SWH-1` (`300 LPD`, **`32.0°` True South `+Y` tilt**, shifted to `X = 102"–198"`, `Y = 554"–618"` side-by-side beside `OHT-1` so `OHT-1` never shades `SWH-1` at noon/afternoon and `SWH-1` never shades PV Row 2 on Dec 21). Calibrated sky sun azimuth to `260°` (late-afternoon Bhiwani WNW sun catching both North front facade, West garden, and South tilted solar surfaces).
+4. **Outdoor Cemented & Locked Inverter + Battery Cabinet (`dimensions.py`, `materials.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`, PDF Pages 2 & 6):**
+   - Built a waterproof `5'-6" × 2'-0" × 6'-3"` cemented enclosure (`X = 247.5"–313.5"`, `Y = 570"–594"`, `Z = 150"–225"`, clear of Landing 2 & Flight 1/2) tucked beneath `MS-STAIR`, housing the wall-mounted `8 kW` Hybrid Solar Inverter + DCDB/SPD + **8 active `12V 200Ah` Tall Tubular Batteries (`96V, 19.2 kWh` for 7 kW) + 4 open spare expansion bays** behind lockable louvered charcoal MS doors with stainless hasp and brass padlock.
+5. **Front Solar Screen Parapet (`builder.py`, `annotations.py`):**
+   - Raised `Roof_Parapet_Front` (`Y = 307"–313"`, `X = 0"–296"`) to **`4'-10"` (`Z = 288"–346.5"`)** with dual `accent_slate` horizontal architectural reveals and short stepped side returns (`Y = 313"–338"`). *Decision Rationale:* Completely conceals solar backs & aluminum struts from North street level (`View 1`) with zero South shading, while keeping `Y > 338"` side parapets low (`14"`) so West (`+X`) afternoon sun is never blocked from PV panels.
+
+### Verification & Synced Outputs
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend` (all annotation layers restored visible), exported `digitalized_house_3d_model.glb`, `digitalized_house_3d_model.fbx`, `digitalized_floor_plan_LABELED.dxf`, and `digitalized_floor_plan_page1.svg`..`page4.svg`, and updated `digitalized_floor_plan_LABELED.pdf`.
+- Rendered & visually verified **all 6 synced PNGs**:
+  - `renders/view1_front_elevation.png` + `renders/view1_contractor_labeled.png`
+  - `renders/view2_east_garden.png` + `renders/view2_east_garden_labeled.png`
+  - `renders/view3_rear_northeast.png` + `renders/view3_rear_northeast_labeled.png`
+- Passed **`6/6`** pytest checks (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+### Remaining Backlog
+- Await user feedback on whether to keep the stepped West parapet (unshaded afternoon PV generation) or wrap a taller louver/parapet along the side, and approval to proceed to **View 4**.
+
+---
+
+## 2026-12-12 18:32 IST — Aligned F-L1/F-R6 + RCC Transfer Beams, Kitchen Chimney Outlets, Full RWH Piping + Curved OHT-1 Roof, Rounded Turning Ramps & Clean Left Boundary
+
+### User Requests & Decision Rationale
+1. **Aligned `F-L1` & `F-R6` + Concealed Transfer Beams (`dimensions.py`, `builder.py`, `mep_and_furniture.py`, `cad_export.py`, `tests/`, PDF Pages 2 & 7):**
+   - Identified PDF Page 2 discrepancy (`12'-6"` vs `6'-0"` sum `24'-8"` vs `26'-5.5"` while drawn flush). Widened `F-L1` to `14'-8"` (`X_FL1_OUT == X_FR6_OUT == 317.5"`) in `4.5"` AAC, centered `F-D7` (`189"–261"`), and added/documented 3 concealed 1F RCC Transfer Beams inside the `13"` GF POP plenum: `TB-1` (`9"×17"` under `F-L1` front `G-B→G-D`), `TB-2` (`9"×17"` continuous under aligned `F-L1`/`F-R6` East wall `G-3→G-5`), and `TB-3` (`9"×15"` under `F-R6` North + Inv/Bat Cab `G-C→TB-2`). Zero mid-slab point pressure.
+2. **Kitchen Chimney Outlets & 16A Sockets (`builder.py`, `mep_and_furniture.py`, `cad_export.py`, PDF Pages 1, 2 & 6):**
+   - Avoided venting through blind neighbor wall `OW4`: added `R7` `6"` horizontal duct + louvered exterior cowl exiting `GF_R7_South` at `+8'-0"` into open `R9 Driveway` air, plus `F-R7` `6"` vertical duct exiting through Upper Chhat roof with stainless mushroom rain cap screened behind the `4'-10"` parapet (preventing facade grease stains), and `16A` chimney sockets at `7'-0"`.
+3. **Complete RWH Drainage + Curved `OHT-1` Tank Roof + Street Exhaust (`builder.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`, PDF Pages 3–5):**
+   - Added barrel-curved waterproof RCC shell (`8"` crown) + overflow drain on `OHT-1` so rainwater never ponds; added dual G+1 Upper Chhat `RWH` downspouts (`Front` & `Rear`, routed along `OW1` parapet away from `MS-STAIR`), continuous visible green `OW2` apron collector header feeding `RWH_FirstFlush_Filter` -> `4'×4'×8'D` `Garden_RWH_Cover` Pit -> `4"` monsoon water exhaust pipe exiting beside `OW2` (`X = 414"`) into the front street drain.
+4. **Removed Left Extending Context Wall & Added Rounded Bullnose Turning Ramps (`builder.py`):**
+   - Deleted `Neighbor_Plot_Wall_Left` & `Neighbor_Plot_Wall_LeftCap` (`X < 0`); replaced rectangular ramps at `G1` & `G2` with `_add_rounded_apron_ramp` smooth S-curved, flared bullnose shoulder ramps for effortless car turning.
+5. **Centralized HVAC Duct Ceiling Check:**
+   - Audited `11'-1"` clear slab soffits (`138"` F2F inside `+24'-0"` cap): while `+6"`/`+12"` taller than the PDF (`13"` POP plenum gives `10'-0"` finished height inside each bay), `12"` RCC drop/transfer beams sit right at `10'-0"` soffit. Prepared recommendation to bump roof height to `+25'-0"` (`12'-0"` F2F) or `+26'-0"` (`12'-6"` F2F) if main trunk ducts must cross underneath beams.
+
+### Verification & Synced Outputs
+- Rebuilt `house_3d_model.blend`, `digitalized_house_3d_model.blend` (all annotation layers visible), `.glb`, `.fbx`, `.dxf`, `.svg`, updated `digitalized_floor_plan_LABELED.pdf`, and re-rendered & inspected all 6 synced PNGs (`View 1`, `View 2`, `View 3` × clean + labeled).
+- Passed **`6/6`** unit tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+### Remaining Backlog
+- Await user decision on whether to raise floor-to-floor height (`+25'-0"` / `+26'-0"` roof cap) for crossing centralized HVAC trunk ducts under RCC beams before proceeding to **View 4**.
+
+---
+
+## 2026-12-12 20:10 IST — Full Deliverable Sync: Re-Rendered All 6 Views (+26'-0"), Updated PDF Pages 2/3/7/11 & Embedded All 6 Cycles Renders (Pages 12–14) + Re-Exported SVG/DXF/BLEND/FBX/GLB
+
+### User Request
+- Update `digitalized_floor_plan_LABELED.pdf` with all latest pictures, sync any remaining stale floor plans/renders, and attach all digitalized exports (`.svg`, `.blend`, `.dxf`, `.fbx`, `.glb`, `.pdf`).
+
+### Changes Applied
+1. **Clean Scene Rebuild & Re-Render (`src/house_model/builder.py`, `renders/`):**
+   - Updated `_clear_scene()` to remove hidden objects (`bpy.data.objects.remove`), eliminating stale hidden `DimZ_Roof_24ft_*` remnants.
+   - Rebuilt `house_3d_model.blend` & `digitalized_house_3d_model.blend` (`1,365` objects, `55` materials, `+26'-0"` roof / `12'-6"` F2F / `25"` POP+HVAC plenum) and re-exported `digitalized_house_3d_model.glb` and `digitalized_house_3d_model.fbx`.
+   - Re-rendered all 6 Cycles PNGs (`1920×1080`) so **View 1, View 2, and View 3 (Clean + Contractor-Labeled)** all reflect the `+26'-0"` height, `F-P3` Teak/WPC & MS railing, `OW2` teak accents, curved `OHT-1`, `4'-10"` front screen parapet, and `G1`/`G2` bullnose ramps.
+2. **Full PDF Dossier Sync (`src/house_model/pdf_sync.py`, `digitalized_floor_plan_LABELED.pdf`):**
+   - Cleaned overlapping `F-P3` & clipped load-path text on **Page 2**, clipped `G+1 UPPER CHHAT SLAB` label on **Page 3**, and updated `+2'-6" Plinth` -> `+1'-0" Flat Plinth` on **Page 7**.
+   - Rebuilt **Page 11** vector G+1 front elevation & 6-row table cleanly (`+0'-0"` Street, `+1'-0"` Flat GF, `+13'-6"` 1F, `+26'-0"` Roof, `+30'-10"` Screen Parapet, `+33'-10"` OHT-1, `G2 13'-0"` gate, `MS-STAIR` behind `F-R6`).
+   - Replaced stale Page 12 Gemini renders with **3 dedicated Synced Cycles Render pages (Pages 12–14)** embedding all 6 latest renders (`View 1A/1B`, `View 2A/2B`, `View 3A/3B`), shifting interior concept pages to **Pages 15–19** (`19` pages total).
+3. **CAD, Vector & Documentation Sync (`digitalized_floor_plan_LABELED.dxf`, `digitalized_floor_plan_page1..4.svg`, `README.md`, `tests/unit/test_exports.py`):**
+   - Re-exported `digitalized_floor_plan_LABELED.dxf` and `digitalized_floor_plan_page1.svg`..`page4.svg` from the updated PDF.
+   - Updated `README.md` (`+26'-0"` / `12'-6"` F2F, `pdf_sync.py`, 19-page PDF) and added PDF sync verification test in `tests/unit/test_exports.py`.
+
+---
+
+## 2026-12-12 20:35 IST — Opposite-Side Room Exhausts, Verified Kitchen Chimneys, View 4 & View 5 Renders + 21-Page PDF Sync
+
+### Completed
+1. **Kitchen Chimney Verification & Opposite-Side Room Exhausts (`builder.py`, `mep_and_furniture.py`, `cad_export.py`):**
+   - Verified `R7` 6" chimney hood + exterior cowl (`Kit_R7_Chimney_LouverHood` into `R9 Driveway` @ `+8'-7"`) and `F-R7` 6" vertical roof chimney + mushroom rain cap (`Kit_FR7_Chimney_RainCap` screened behind `4'-10"` front parapet).
+   - Added real wall vent cores, louvered fan assemblies, exterior cowls, and concealed `25"`-plenum `6"` GI ducts on the **opposite side of windows/openings** for every room (strictly **zero** neighbor `OW1`/`OW4` penetrations):
+     - **GF:** `Exh_GF_R1` (`R1 -> R2`), `Exh_GF_R2_Out` (`R2/R1 -> OW2 Garden` duct), `Exh_GF_R3` (`OW2 Garden`), `Exh_GF_R4` (opp `W1 -> R8`), `Exh_GF_R6` (opp `W3 -> OW2`), `Exh_GF_R7_Out` (opp `W4 -> OW2` plenum duct), `Exh_GF_R8` (`OW2`), `Exh_GF_R10` (opp `W6 -> R8`), `Exh_GF_R11` (opp `W7 -> OW2`), `Exh_GF_R13` (`OW2`). Shifted `RWP-2` to `Y=466"` for clean wall clearance.
+     - **FF:** `Exh_FF_FR1` (`F-R1 -> East Rear 1F Terrace`), `Exh_FF_FR4_Out` (opp `F-W1 -> East Terrace` plenum duct), `Exh_FF_FR7_Out` (opp `F-W3 -> East Terrace` plenum duct), `Exh_FF_FL1` (`East Terrace`), `Exh_FF_FR6` (`East Terrace`).
+   - Tucked `InvCab_AC_To_MDB` inside the `1F` slab chase (`Z = Z_FF_FFL_IN - 2.5"`) so `F-T1` open terrace tiles stay unobstructed.
+2. **Continued View Generation (`Cam_View4_Driveway_Entry` & `Cam_View5_1F_Terrace`):**
+   - Added warm `3200K` carport/porch soffit lights (`Drive_Soffit_1..3`, `Porch_Soffit_1..2`) and `Anno_Driveway_Terrace` annotations.
+   - Rendered & visually verified `renders/view2_*`, `renders/view3_*`, `renders/view4_driveway_entry*.png`, and `renders/view5_1f_terrace*.png`.
+3. **Full Sync & Tests:**
+   - Updated `digitalized_floor_plan_LABELED.pdf` to **21 pages** (Pages 12–16 embed all 10 Cycles renders across Views 1–5), re-exported `.dxf`, `.svg` (`page1..4`), `.blend`, `.glb`, `.fbx`, and passed **`7/7`** unit tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+4. **Pending User Decision:**
+   - User asked about moving indoor `R5` staircase into `R9 Driveway`; presented exact clearance/car-parking/1F-terrace trade-offs and awaiting user preference before modifying `R5`/`R9`.
+
+---
+
+## 2026-12-12 20:55 IST — Relocated R5 Staircase to R9 Driveway (Option 2), Opened ex-R5 to R8 + Wide D5 (4'-0"), Full-Wall Almirah w/ Centered 100" TV & Fixed D9 Alignment
+
+### User Directives
+1. Move indoor `R5` staircase into `R9 Driveway` (Option 2 — comfortable U-turn stair in rear `R9`, two-wheeler front bay, keeping bedrooms `12'-0" × 12'-0"` as-is).
+2. Keep `ex-R5` (`5'-5" × 12'-0"`) completely open to `R8 Middle Hall` (no walls in between) and add a wide door (`D5`) to `R2 Back Lobby`.
+3. Move almirah onto the `ex-R5` side covering the full `12'-0"` wall, with a `>= 100"` TV niche in the middle of the almirah.
+4. Clarify why a second door (`D13`) appeared in `View 4` (`R9 Driveway`) and fix `D9` corner overlap.
+
+### Changes Applied
+- **`R9` Driveway U-Turn Staircase + `F-T1` Cutout (`dimensions.py`, `builder.py`):**
+  - Built 20-riser (`7.5"` × `10"`) U-turn stair in rear `R9` (`X = 14..90"`, `Y = 150..288"`, `6'-10.5"` clear headroom under mid-landing, `11'-4"` front bike bay, `38"` right side walkway to `W5`/`MDB`/`D13`/`D9`, `37"` rear aisle before `R7` Kitchen `W4`/`LPG-R7`/`6"` Chimney Cowl).
+  - Cut `3'-4" × 9'-10"` opening (`X = 51..91"`, `Y = 170..288"`) in `F-T1` Open Terrace (`4` manifold slab strips) with open Teak/WPC & Charcoal MS safety railing + glass rain hood.
+- **Open `ex-R5` -> `R8` + Wide `D5 (4'-0")` (`builder.py`, `cad_export.py`, PDF Pages 1 & 2):**
+  - Removed indoor `R5` stairs and removed `GF_IW2` wall/arch between `R8` Middle Hall and `ex-R5` (`X = 167..232"` completely open floor-to-ceiling below `10'-0"` POP plenum).
+  - Widened `D5` on `GF_IW1` to `4'-0"` (`X = 175..223"`), opening into `R2 Back Lobby`; converted `F-R5` on 1F into a solid-floor `1F Rear Lobby`.
+- **Full-Wall `12'-0"` Almirah + Centered `100"` TV Niche (`builder.py`, `mep_and_furniture.py`):**
+  - Shifted `D7` east (`X = 276..312"`), built `Alm_R6_FullWallTV` spanning the entire `12'-0"` `ex-R5` wall (`X = 241..265"`, `Y = 469..613"`): `27"` S wardrobe + **`90"` center niche with `100"` 16:9 TV (`87.2" × 49"`) & lower console** + `27"` N wardrobe + continuous `2'-6"` overhead loft. Rotated `Bed_R6` to face West (`3'-6"` aisle).
+- **`D9` / `D13` Clarification & Fix (`builder.py`):**
+  - `D13 (3'-0")` to `R10 Study` and `D9` to `R8 Middle Hall` both appear on PDF Page 1; adjusted `D9` (`Y = 291..325"`) so it sits cleanly inside `R9 Driveway` without overlapping `GF_R7_South`.
+- **Synced & Verified All Outputs:**
+  - Rebuilt `.blend`, `.glb`, `.fbx`, `.dxf`, `.svg` (`page1..4`), updated 22-page `digitalized_floor_plan_LABELED.pdf` (Pages 1, 2, 11, 12–17), rendered & visually inspected `View 1`, `View 4`, `View 5`, `View 6` (`view6_r6_tv_almirah.png`), updated `README.md`, and passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+---
+
+## 2026-12-12 21:23 IST — R9 3-Turn Stair at W4, Single D9 Driveway Door, Open R5 Naming & Reverted Unblocked R6 Almirah
+
+### User Directives
+1. Redesign the `R9 Driveway` stair into a compact **3-turn staircase starting adjacent to `R7` kitchen window `W4`** so maximum front parking depth (`17'-8" × 9'-6"`) is preserved.
+2. Remove the second driveway door (`D13`) shown in `View 4` (`R9` must have **only 1 door: `D9`** into `R8`).
+3. Remove the leftover green pill box (`O1`) at the `R5` entryway on `digitalized_floor_plan_page1.svg` / PDF Page 1, keep `R5` completely open to `R8`, and rename `EX-R5` back to `R5`.
+4. **Revert `R6` Bedroom almirah (`Alm_R6`) back to its original position** because the relocated `R5`-side almirah was blocking the `D7` doorway.
+
+### Changes Applied
+- **`R9` 3-Turn Staircase (`dimensions.py`, `builder.py`, `mep_and_furniture.py`, `annotations.py`, `cad_export.py`):**
+  - Replaced U-turn stair with a compact 4-flight, 3-turn staircase (`20 × 7.5"` risers, `X = 14..98"`, `Y = 226..324"`) starting adjacent to `W4`, preserving `17'-8" × 9'-6"` unobstructed SUV/car parking behind `G1` plus a `30"` right side walkway to `D9`; relocated `CHIM_GF` outlet to `X = 115..123"` (NE corner of `R9`) and updated `F-T1` cutout + glass rain hood (`X = 14..94"`, `Y = 256..324"`).
+- **Single Driveway Door `D9` Only (`builder.py`, `cad_export.py`, `annotations.py`, `pdf_sync.py`):**
+  - Removed `D13` completely from `GF_IW10`, DXF, 3D annotations, and Page 1 PDF/SVG (leaving `D9` as the sole driveway door, plus clean `[R10]`/`[R12]` labels and `Doors D1-D12, D14`).
+- **Restored `R5` Naming & Removed Entryway Green Box (`pdf_sync.py`, `annotations.py`, `cad_export.py`, `README.md`):**
+  - Renamed `EX-R5`/`ex-R5` back to `R5` across PDF, SVGs, annotations, tests, and `README.md`; removed the leftover `O1 (3'-6")` green pill box so `R5` (`5'-5" × 12'-0"`) flows openly into `R8 Middle Hall`.
+- **Reverted `R6` Almirah & `D7` (`builder.py`, `mep_and_furniture.py`, `cad_export.py`, `pdf_sync.py`, `README.md`):**
+  - Reverted `D7 (3'-0")` to its original `X = 248..284"` opening, reverted `Alm_R6` (`6'-6" × 2'-0" × 10'-0" H`) to its original `GF_IW2` South wall position (`X = 305..383"`, `Y = 469..493"`, `21"` clear east of `D7`), restored `Bed_R6` on the North wall facing South (`Y = 612"`), and shifted `EX_R6` (`Exh_GF_R6`) to `Y = 502..512"` clear of `Alm_R6`.
+- **Synced & Verified All Outputs:**
+  - Rebuilt `.blend`, `.glb`, `.fbx`, `.dxf`, `digitalized_floor_plan_page1..4.svg`, and 22-page `digitalized_floor_plan_LABELED.pdf`; re-rendered and visually inspected `View 1`, `View 4`, `View 5`, `View 6` (`view6_r6_tv_almirah.png`), and PDF Pages 1, 2, 11, 15, 16, 17. Passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`).
+
+---
+
+## 2026-12-12 21:33 IST — Restored Clipped Page 1/2 Labels & Drafted 2D First Floor Replan (Pending Approval Before Blender)
+
+### User Directives
+1. Restore all clipped/removed labels noticed on `digitalized_floor_plan_page1.svg` (and check other plans).
+2. Orient `R9` Driveway stairs so they **face `D9` (living room entry door), run parallel to `W4` window, with cabinet (`LPG Bay` / utility) below**.
+3. Enclose the upper `MS-STAIR` inside the G+1 Shed roof area and replan the First Floor so zero space is wasted — **finalize First Floor 2D plan first, then move to Blender**.
+
+### Changes Applied (2D PDF & SVGs First)
+- **Restored Clipped Labels Across `Page 1` & `Page 2` (`src/house_model/pdf_sync.py`):**
+  - Added `_draw_pill(...)` using `insert_text` + exact `get_text_length` centering so no badge text is silently clipped by short bounding boxes.
+  - Restored `D9 (3'-6")`, `W4 (4'-0")`, `W5 (4'-0")`, `W6 (3'-6")`, `LPG Bay (3'×2')`, `[R10]`, and `[R12]` on Page 1 (removing the sliced `"Unde\nWall"` artifact on `OW4`) and restored `F-W3 (4'-0")`, `LPG-1F (3'×2')`, `[F-L1]`, `FUTURE Wash R (FUT-R3)`, and `F-D7 Wide Glass Slider` on Page 2. Confirmed Pages 3 & 4 intact.
+- **2D Replanned `Page 1` (`R9` Stair) & `Page 2` (Option 1 First Floor Inside Shed Roof):**
+  - Updated `R9` Driveway stair in Page 1 (`X = 14..98"`, `Y = 256..324"`) to face East toward `D9`, climb West parallel to `W4` window with cabinet/`LPG Bay` below, and preserve `20'-0" × 9'-6"` unobstructed front car parking.
+  - Replanned `Page 2` (`digitalized_floor_plan_page2.svg`): converted dead `F-R5` (`5'-5" × 12'-0"`) into an `F-D5`/`F-D3` foyer + covered `MS-STAIR` (`+ 8 kW Inverter & Battery Cabinet` locked underneath inside the G+1 shed), removed the exposed external rear stairs, and expanded `F-R6` Store/Room +50% to a full **`6'-0" × 12'-0"` (`72.0 sq. ft.`)** with new north window `F-W4 (4'-0")`.
+- **Verification:** Regenerated `digitalized_floor_plan_LABELED.pdf` and `digitalized_floor_plan_page1..4.svg`; passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`). **Remaining Backlog:** Await user confirmation on the finalized Page 2 First Floor plan (`page2.svg`) and Page 1 `R9` stair orientation before updating `dimensions.py`/`builder.py`/`.blend`/`.dxf`/`.fbx`/`.glb`/renders and Page 3 (`SWH-1` shift).
+
+---
+
+## 2026-12-13 02:48 IST — Complete Restructuring of First Floor (Page 2): `[F-L1]` Over `R9` Stairs + Stacked `MS-STAIR` in Shed + `[F-R5]` Bedroom 2 / Study
+
+### User Directives
+- `F-R5` stairs are gone; place `[F-L1]` **directly over the `R9` stairs** inside the shed like before, enclose the upper `MS-STAIR` (`+ Inv/Bat Cab`) inside the shed with zero wasted space, and **completely restructure First Floor (`Page 2` first, before moving to Blender)**.
+- Confirmed **Restructure A** (`Stacked Stair Shaft inside [F-L1] over R9 stairs`) + freed rear East bay split into **`8'-3½" × 12'-0"` Bedroom 2 / Study (`[F-R5]`)** and **`3'-6" × 8'-7"` Walk-in Store (`[F-R6]`)**.
+
+### Changes Applied (`pdf_sync.py`, `tests/unit/test_exports.py`)
+- Updated `Page 2` (`digitalized_floor_plan_page2.svg` & `digitalized_floor_plan_LABELED.pdf`):
+  - **`[F-L1]` Covered Stair Hub (`X = 14..128"`, `Y = 202..325"` + `C9` bypass):** Built directly over `R9` stairs inside the G+1 shed; houses both GF `R9` stair arrival and stacked `MS-STAIR` directly above (`0%` Solar PV shade on North side) + enclosed `8 kW Inverter & Battery Cabinet` + exterior `LPG-1F (Out)` & `F-W1B (4')`.
+  - **`[F-H1]` 1F Living & Dining Hall (`14'-8" × 14'-9"`, `~195 sq. ft.`):** Sits cleanly on `G-3`/`G-4` beams (`TB-1` along `G-3`, `TB-2` flush East AAC wall) with `F-D7` `6'-0"` Glass Slider onto `F-T1` Open Terrace.
+  - **`[F-R7]` 1F Kitchen (`9'-6" × 9'-9"`):** Remains stacked over GF `R7` with `6"` roof chimney + `F-D4` into `[F-H1]` + interior pass-through window `F-W3`.
+  - **`[F-R4]` Bedroom (`12'-0" × 12'-0"`) + `[F-R1]` Washroom (`5'-7½" × 7'-0"`):** Restored crisp labels (`F-W1`, `F-D3`, `Flush Almirah`); 100% stacked on `R4`/`R1`.
+  - **`[F-R5]` Bedroom 2 / Study (`8'-3½" × 12'-0"`, `100 sq. ft.`) + `[F-R6]` Walk-in Store (`3'-6" × 8'-7"`, `30 sq. ft.` + shared `F-D3/D6` entry niche):** Reclaims 100% of the rear East bay inside the shed (`F-W2 4'-0"`, `F-V2 2'-0"`).
+- Regenerated `digitalized_floor_plan_LABELED.pdf` and `digitalized_floor_plan_page1..4.svg`; passed **`7/7`** pytest tests (`tests/unit/test_exports.py` updated for `Bedroom 2 / Study`).
+- **Remaining Backlog:** Await user confirmation of the restructured First Floor 2D plan ([digitalized_floor_plan_page2.svg](digitalized_floor_plan_page2.svg)) before implementing full 3D geometry in `dimensions.py`/`builder.py`/`.blend`/`.dxf`/`.fbx`/`.glb`/renders and updating Page 3.
+
+---
+
+## 2026-12-13 03:04 IST — Refined First Floor Plan (Page 2): Single Master Bedroom Suite in `F-H1` w/ Attached Bath & Dressing + Rear Living/Dining
+
+### User Directives
+- Do **not** add an extra (`2nd`/`3rd`) bedroom — keep **1 Bedroom total**, placed in **`F-H1`** (front-right over `R8`) with an **Attached Washroom**, keep **`F-R7` Kitchen** stacked on `R7`, combine rear **`F-R4 + F-R5`** into **Living & Dining**, and keep **`[F-L1]` Stair Hub** over `R9` stairs.
+
+### Changes Applied (`pdf_sync.py`, `tests/unit/test_exports.py`)
+- Updated `Page 2` (`digitalized_floor_plan_page2.svg` & `digitalized_floor_plan_LABELED.pdf`):
+  - **`[F-H1]` Master Bedroom Suite (`10'-10" × 14'-9"`, `160 sq. ft.`):** Front-right (`X = 183.5..313"`, `Y = 283..460"`) with `F-D7 6'-0"` Glass Slider onto `F-T1` Open Front Terrace and a private `3'-6"` entry gallery (`X = 137..179"`) separating Kitchen, Master Bedroom, and Rear Living.
+  - **Walk-in Dressing (`5'-0" × 4'-0"`) + Attached Washroom (`5'-0" × 8'-0"`, `40 sq. ft.`):** Directly behind Master Bedroom (`X = 252.5..313"`, `Y = 469..613"`); wall-hung WC & waste drain horizontally through the East outer AAC wall onto the external `OW2` Garden stack (`zero pipes in GF R6/R8 ceilings below`), plus `F-V2 (2'-0")` north ventilator.
+  - **`[F-R4 + F-R5]` 1F Living & Dining Hall (`19'-6" × 12'-0"`, `~225 sq. ft.`):** Reclaims rear-left & rear-center (`X = 14..248"`, `Y = 469..613"`) with `F-W1 (4')` & `F-W2 (4')` rear terrace windows and access to `[F-R1]` common/powder washroom (`5'-7½" × 7'-0"`).
+  - **`[F-R7]` 1F Kitchen (`9'-6" × 9'-9"`, `92.6 sq. ft.`):** Stacked 100% over GF `R7` Kitchen (`6"` roof chimney + interior `F-W3` + `F-D4`).
+  - **`[F-L1]` Covered Stair Hub (`X = 14..128"`, `Y = 202..325"` + `C9` bypass):** Over `R9` stairs inside G+1 shed; houses stacked `MS-STAIR` directly above (`0%` Solar PV shade) + `8 kW Inv & Bat Cab` + exterior `LPG-1F (Out)` & `F-W1B (4')`.
+- Regenerated `digitalized_floor_plan_LABELED.pdf` and `digitalized_floor_plan_page1..4.svg`; passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`). **Remaining Backlog:** Await user confirmation before applying full 3D changes in Blender (`builder.py`/`dimensions.py`/renders/exports/Page 3).
+
+---
+
+## 2026-12-13 03:16 IST — Removed `F-R1` (`F-V1`) & `F-R4+F-R5`, Moved & Expanded Master Washroom to `OW2` + `R6` Walls
+
+### User Directives
+- Remove `F-V1` washroom (`F-R1`) and remove `F-R4 + F-R5`.
+- Move Master Washroom right so its end wall is the `OW2` outer wall (`X = 385..399"`), its entry/side walls align with `R6` bedroom walls (`X = 232..241"`, `Y = 460..469"`), and expand it to be roomy.
+
+### Changes Applied (`pdf_sync.py`)
+- Updated `Page 2` (`digitalized_floor_plan_page2.svg` & `digitalized_floor_plan_LABELED.pdf`):
+  - Removed `[F-R1]` (`F-V1`) washroom and `[F-R4 + F-R5]` rooms (`entire rear X = 14..232", Y = 469..706"` restored to Open Rear Terrace).
+  - Moved & expanded **`[F-R6]` Master Washroom** to **`12'-0" × 7'-6"` (`90.0 sq. ft.`, `X = 241..385"`, `Y = 469..559"`)**: East end wall is `OW2` outer wall (`X = 385..399"`), West wall aligns with `R6` West wall (`X = 232..241"`), and South entry wall aligns with `R6` South wall (`IW2`, `Y = 460..469"`, `F-D6 3'-0"` direct from Master Bedroom), with `F-V2 (3'-0")` North window & `OW2` external stack.
+  - Expanded **`[F-H1]` Master Bedroom Suite** East to `OW2` (`16'-10" × 14'-9"`, `~248 sq. ft.`) with `6'-0"` `F-D7` Slider to `F-T1`, `F-W4 (4')` East Garden window, and `6'-6"` Flush Almirah; retained `3'-6"` Covered Breezeway Gallery (`F-D8` out to Rear Terrace + `F-D4` to `F-R7` Kitchen w/ North `F-W2 4'-0"`).
+  - Kept `[F-L1]` Covered Stair Hub over `R9` stairs (`stacked R9 + MS-STAIR + 8 kW Inv/Bat Cab` inside G+1 shed).
+  - Color-matched Page 2 legend rows (`34.44pt` spacing) and passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`). **Remaining Backlog:** Await user confirmation before updating Blender 3D geometry (`dimensions.py`/`builder.py`/`.blend`/`.dxf`/`.fbx`/`.glb`/renders/Page 3).
+
+---
+
+## 2026-12-13 03:27 IST — Added Walk-in Wardrobe Buffer (G0+G1 Washroom Plumbing Sync), Page 7 Beam Cost Audit & Page 1 Street Water/Sewage/Kitchen Sullage Plan
+
+### User Directives
+1. Place a Walk-in Wardrobe area between Master Bedroom (`F-H1`) and Master Washroom (`F-R6`) so `G0` (`R3`) + `G1` Washroom plumbing aligns vertically.
+2. Answer whether this 1F restructuring increases structural beam cost in the `G0` ceiling and update the engineering plan (`Page 7`).
+3. Keep kitchen greywater separated from WC sewage (`avoiding indoor roaches and long-run grease blockages`), and show street **Water Supply Inlet**, **Sewage Outlet (`MH-1`)**, and **Kitchen Greywater route** on the `G0` street (`Page 1`).
+
+### Changes Applied (`pdf_sync.py`)
+- **`Page 2` ([digitalized_floor_plan_page2.svg](digitalized_floor_plan_page2.svg)):**
+  - Placed **`[F-DR]` Walk-in Wardrobe (`12'-0" × 5'-6"`, `66 sq. ft.`, `Y = 469..535"`)** cleanly between Master Bedroom (`F-H1`) and Master Washroom.
+  - Aligned **`[F-R6]` Master Washroom (`~112 sq. ft.`)** with Double Vanity/Shower (`X = 241..385"`, `Y = 539.5..613"`) + **WC Wet Core (`5'-7½" × 7'-0"`, `X = 317.5..385"`, `Y = 622..706"`) stacked 100% over `G0 R3 Washroom`**, sharing the same `OW2` vertical soil/waste/water stack with zero WC pipes over `G0 R6 Bedroom`.
+- **`Page 7` (`Engineering Plan`, `digitalized_floor_plan_LABELED.pdf` Page 7):**
+  - Replaced stale `TB-1/TB-2/TB-3` (`48 ft` mid-span transfer beams eliminated because Master Suite & Bath now ride directly on `G-3`/`G-4`/`G-5`/`G-C`/`OW2`) with **`TB-L1` (`9"×15"` across `G-A->G-B` for `[F-L1]` stair hub)** + light `4.5"` AAC Gallery & Wardrobe dividers inside the `25"` `G0` POP plenum — overall beam & masonry cost is **cost-neutral / slightly lower**.
+- **`Page 1` ([digitalized_floor_plan_page1.svg](digitalized_floor_plan_page1.svg)):**
+  - Added front **`15'-0"` Dead-End Street (`G0`) MEP Corridor**: Municipal `1"` **Water Supply Inlet** from Left (`-X`) into `UGWT-1 (7,000 L)`, `6"` **Street Sewer Outlet** (`East -> West` to Left municipal collector) + **`MH-1`** manhole, `OW2/R13` Garden IC stack to `MH-1`, and a separate **Roach-Proof Kitchen Greywater Line (`External Grease Trap + Water-Sealed SS Gully Trap` along left `R9` edge -> `MH-1`, zero connection to indoor WC lines & much shorter than crossing 35 ft to `R13`)**.
+- Verified `page_01.png`, `page_02.png`, and `page_07.png`; passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`). **Remaining Backlog:** Await final user approval to propagate the finalized 1F + MEP plan into Blender (`dimensions.py`/`builder.py`/`.blend`/`.dxf`/`.fbx`/`.glb`/renders/Page 3).
+
+---
+
+## 2026-12-13 03:38 IST — Configured Project Architect Agent Rules, Structured FAQ & Future Plan Docs, Page 2 L-Dimensions & Local Git Commit
+
+### User Directives
+1. Answer where Kitchen greywater exit plan is currently documented.
+2. Create project-specific `.md` agent rules (Holistic Architect + MEP/LAN/LA/Earthing sync, structural/cost pushback & proactive suggestions, concise label-first Q&A, color-coded labels & explicit dimensions everywhere including both L-legs of `[F-R6]` washroom, local `docs/` FAQ & Future Plan roadmaps kept synced with PDF, local `git commit` on every change, NEVER `git push`).
+
+### Changes Applied
+- **Tier 2 Project Agent Configs (`.agents/AGENTS.md`, `.agents/project_specific/`):**
+  - `architectural_persona_and_pushback.md`, `synced_mep_and_plumbing_standards.md`, and `labeling_dimensions_and_git_sop.md`.
+- **Structured Project Docs (`docs/` + `README.md`):**
+  - Created `docs/PROJECT_FAQ.md` (Kitchen greywater & roach-proofing, Street inlet/outlet `MH-1`, Wardrobe + `G0 R3` washroom sync, `TB-L1` vs `TB-1/2/3` cost audit, Electrical/`Cat6A` LAN/`LA`/`E1..E3` earthing) and `docs/FUTURE_PLAN_ROADMAP.md` (Phase 2 expansion & preventive maintenance schedule).
+- **Synced Page 2 Dimensions & Wall Labels (`pdf_sync.py`):**
+  - Added explicit dimension callouts on both L-legs of `[F-R6]` Master Washroom (`12'-0" × 6'-1"` = `73 sf` + `5'-7½" × 7'-0"` = `39.4 sf`, `13'-10" Total` along `OW2`), `[F-DR]` Wardrobe (`12'-0" × 5'-6"`), wall ID tags (`OW1`, `OW4`, `OW2`, `F-IW2`), and `F-R7` greywater exit label.
+- Regenerated `digitalized_floor_plan_LABELED.pdf` & `page1..4.svg`; passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`); committed all project files locally on `main` (no push).

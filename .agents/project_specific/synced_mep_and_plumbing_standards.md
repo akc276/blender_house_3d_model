@@ -1,0 +1,20 @@
+# Synced Plumbing, Sewage, Electrical, LAN, Lightning & Earthing Standards
+
+All utility systems must be planned **100% in sync** across Ground (`G0`), First (`G+1`), Roof (`Chhat`), DXF, PDF, and Blender 3D — never isolated or ad-hoc:
+
+## 1. Plumbing & Vertical Wet Stacks
+- **Synced G0 + G1 Wet Cores:** Upper washrooms (`[F-R6]`) must stack their WC & soil/waste drops directly over G0 wet zones (`[R3] Wash R`) along external **`OW2`** (`X = 385..399"`) shafts.
+- **Maintainable Access:** Keep main `4"` soil, `3"` waste, and hot/cold `CPVC` risers on **external `OW2` walls** with accessible cleanout tees — never bury soil stacks inside indoor living/bedroom columns or ceilings.
+
+## 2. Roach-Proof & Blockage-Free Kitchen Greywater (`G0` + `G1`)
+- **Strict Separation Inside Building:** Kitchen greywater (`R7` + `F-R7`) must **never** join indoor WC blackwater soil pipes (`no direct indoor sewage link`).
+- **Shortest External Route (`Zero Long Indoor Horizontal Runs`):** Route `F-R7` vertical greywater + `R7` kitchen sink out through the exterior wall immediately into a **water-sealed SS Cockroach Trap + External Grease Interceptor (`1'-6" × 1'-6"` cleanable baffle box)** along the outer **`R9` West (`OW4`) side** straight to the front **`MH-1` Street Manhole** (`avoiding 35 ft horizontal grease runs under R9/R10/R12 slabs`).
+- **Street Utilities (`15'-0"` Dead-End Street on `G0` Plan, Closed at `X = 60'-0"`):**
+  - **Water Supply Inlet:** `1"` Municipal CPVC/HDPE entering from Left open street (`-X`) -> `NRV + Meter` -> **`UGWT-1 (7,000 L)`** under `R12 Front Porch`.
+  - **Sewage Outlet:** `6"` Municipal Sewer line along front street collecting Garden `OW2`/`R13` blackwater IC stack + external Kitchen `Grease/Gully Trap` line at **`MH-1`**, flowing **East -> West (`exiting Left -X`)** to main collector.
+  - **Stormwater / RWH:** Completely separate (`roof -> RWP -> Garden First-Flush Filter -> 4'×4'×8' RWH Recharge Pit -> Street Storm Drain`).
+
+## 3. Electrical, Cat6A LAN, Lightning & Earthing
+- **Electrical & Solar PV:** Main DB (`MDB`), Net Meter, Solar ACDB & EV `16A` point on `R9` Driveway pier (`IW10`); locked `8 kW Hybrid Inverter + 8(+4) Battery Cabinet` inside shed `[F-L1]`; `7.7 kWp` (`14 × 550 Wp`) PV at `28°` True South (`+Y`) with `0%` parapet/mumty shading.
+- **Structured `Cat6A` LAN Conduits:** Dedicated low-voltage PVC conduit loops (kept separate from AC power conduits) from **`R9`/`R10` Router Hub** to **`R4`**, **`R6`**, **`R8`**, **`R11`**, **`F-R7`**, and **`F-H1` Master Suite** (`with ceiling AP drop in G0 R8 & G1 F-H1/Terrace`).
+- **Lightning Protection (`LA`) & Earthing (`E1/E2/E3`):** Copper/GI Lightning Arrestor spike on rear-left `OHT-1` crown (`+33'-10"` highest point) bonded down to 3 dedicated Garden earthing pits (`E1`: Lightning/Surge, `E2`: Solar DC/AC Inverter, `E3`: Home DB Neutral/Body — spaced cleanly in Garden Soil along `OW2`).

@@ -1,0 +1,35 @@
+# Project Agent Instructions & Submodule Architecture
+
+This repository uses a **Two-Tier Agent Customization System**:
+
+---
+
+## Tier 1: Generic Global Agent Standards (`.agents/global_agent_standards/`)
+*Git Submodule Candidate — Portable user standards synced across all projects.*
+
+- [`.agents/global_agent_standards/AGENTS.md`](./global_agent_standards/AGENTS.md) - Submodule Master Entrypoint (Global Core Rules, Skills & Revision Log).
+
+---
+
+## Tier 2: Project-Specific Architectural & Engineering Rules (`.agents/project_specific/`)
+*Rules governing the Bhiwani North-Facing G+1 House & Kitchen Garden 3D/CAD/PDF Project.*
+
+- [`.agents/project_specific/architectural_persona_and_pushback.md`](./project_specific/architectural_persona_and_pushback.md) - Holistic Architect persona, structural/cost pushback mandate, proactive improvement suggestions & ultra-concise label-first communication.
+- [`.agents/project_specific/synced_mep_and_plumbing_standards.md`](./project_specific/synced_mep_and_plumbing_standards.md) - Synced plumbing, roach-proof greywater/sewage separation, electrical + Cat6A LAN, lightning rod (`LA`), earthing (`E1..E3`), and maintainability standards.
+- [`.agents/project_specific/labeling_dimensions_and_git_sop.md`](./project_specific/labeling_dimensions_and_git_sop.md) - Color-coded labels + exact dimensions everywhere, structured `docs/` FAQ & Future Plan sync, and mandatory local `git commit` per change (never `git push`).
+
+---
+
+## Structured Project Knowledge & Memory Ledgers
+
+- [`docs/PROJECT_FAQ.md`](../docs/PROJECT_FAQ.md) - Structured Q&A / FAQ ledger capturing every design rationale, cost/structural check, and plumbing decision.
+- [`docs/FUTURE_PLAN_ROADMAP.md`](../docs/FUTURE_PLAN_ROADMAP.md) - Staged Phase 2 future-expansion specifications (kept strictly in sync with PDF Page 2 & Page 3).
+- [`.agents/LOGBOOK.md`](./LOGBOOK.md) - Timestamped engineering session ledger tracking completed work, tests, and decision rationale.
+
+---
+
+## Agent Precedence & Maintenance SOP
+1. **Generic Rules Primacy:** Global agent standards in `global_agent_standards/AGENTS.md` define core agent behavior and must never be overridden by project code.
+2. **Preserve User Directives:** Never alter core user design constraints without explicit user approval first.
+3. **Commit Every Change Locally (`Never Push`):** Run `pytest` and commit every completed change locally (`git add` + `git commit`). NEVER run `git push`.
+4. **No Hardcoded Absolute Paths:** Never hardcode user-specific absolute paths in version-controlled markdown or code files.

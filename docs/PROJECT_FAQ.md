@@ -1,0 +1,53 @@
+# Project Engineering & Architectural FAQ (`G0` + `G+1`)
+
+Structured record of key engineering questions, pushbacks, and design decisions finalized during project planning.
+
+---
+
+## 1. Kitchen Greywater Exit Plan & Roach-Proofing (`G0` + `G1`)
+- **Q:** *Can we link Kitchen greywater directly to the sewage line, or route it inside through `R13 Washroom` to keep cockroaches out of the house?*
+- **Engineering Answer & Pushback:**
+  - **Do NOT link Kitchen directly to indoor WC blackwater pipes:** Sewer gas & cockroaches travel back up floor traps into kitchens.
+  - **Do NOT run a `35 ft` horizontal `2"` kitchen pipe across `R9`/`R10`/`R12` slabs to `R13`:** Long shallow indoor runs accumulate congealed cooking oil/ghee and cause hard-to-fix slab blockages.
+  - **Adopted Design (Documented on PDF Page 1 & Street Strip):**
+    1. Keep a **water-sealed SS floor trap (`Nahani Trap + roach mesh`)** inside `R7`/`F-R7` Kitchen.
+    2. Exit immediately outside `R7`/`R9` West (`OW4` side) into a cleanable **External Grease Interceptor (`1'-6" × 1'-6"`) + Water-Sealed Gully Trap** — 100% outdoors so cockroaches and grease stay outside the living envelope.
+    3. Run the straight `3"` exterior sullage pipe along `OW4`/`R9` edge to **`MH-1` Street Manhole** (`joining Garden OW2/R13 blackwater stack only outdoors at MH-1`).
+- **Street Utilities (`15'-0"` Dead-End Street, Closed at `X = 60'-0"`):**
+  - **Water Supply Inlet (`1"` Municipal Main):** Enters from Left open street (`-X`) -> NRV & meter -> **`UGWT-1 (7,000 L)`** under `R12 Front Porch`.
+  - **Sewage Outlet (`6"` Municipal Sewer):** Collects `OW2/R13` blackwater + exterior Kitchen sullage at **`MH-1`**, draining **East -> West (`-X`)** toward the main collector.
+
+---
+
+## 2. G+1 Master Bedroom, Walk-in Wardrobe & Synced Master Washroom (`Page 2`)
+- **Q:** *Can we avoid an extra bedroom, place the single G+1 Bedroom in `F-H1` with a big attached washroom aligned to `OW2` & `R6`, and put a wardrobe buffer between room and washroom so `G0+G1` washroom plumbing syncs?*
+- **Design Resolution:**
+  - **Removed `[F-R1]` (`F-V1`) & `[F-R4 + F-R5]`:** Rear-left & rear-center stay Open Rear Terrace (`FUT-R1/R2/R4/R5`), giving `[F-R7]` Kitchen direct North daylight (`F-W2 4'-0"`).
+  - **`[F-H1]` Master Bedroom (`16'-10" × 14'-9"`, `~248 sq. ft.`):** Extends East to `OW2` (`X = 385..399"`), with `F-D7 6'-0"` Slider to `F-T1` Open Terrace, `F-W4 4'-0"` East Garden window, and `6'-6"` Flush Almirah.
+  - **`[F-DR]` Walk-in Wardrobe (`12'-0" × 5'-6"`, `66 sq. ft.`):** Sits directly between Master Bedroom (`IW2`) and Master Washroom (`F-D6` entry aligned on `R6` South wall, West wall aligned on `R6` West wall `X = 232..241"`).
+  - **`[F-R6]` Synced Master Washroom (`~112 sq. ft.`):**
+    - Dry Vanity & Shower Zone: `12'-0" × 6'-1"` (`X = 241..385"`, `Y = 539.5..613"`).
+    - Synced WC & Wet Core: **`5'-7½" × 7'-0"` (`X = 317.5..385"`, `Y = 622..706"`) stacked 100% directly over `G0 R3 Washroom`** (`100% G0+G1 vertical soil/waste/water stack sync along OW2`, zero sunk slab over `G0 R6 Bedroom`).
+
+---
+
+## 3. Does Moving `F-H1` / `F-R6` / `F-L1` Increase `G0` Ceiling Beam Cost? (`Page 7`)
+- **Engineering Audit:** **No — net structural cost is cost-neutral to slightly lower.**
+  - **Savings:** Extending `F-H1` & `F-R6` onto `OW2`, `G-3`, `G-4`, `G-5`, and `G-C` **eliminates ~48 ft of off-grid mid-span transfer beams (`TB-1`, `TB-2`, `TB-3`)** AND omits `[F-R1]` + `[F-R4]` + `[F-R5]` brickwork/roofing.
+  - **Addition:** Adds only **one `9'-6"` concealed trimmer/front beam (`TB-L1`: `9"×15"` across `G-A -> G-B` inside the `25"` `G0` POP plenum)** to carry `[F-L1]` over `R9` Driveway + light `4.5"` AAC partitions (`Entry Gallery` & `Wardrobe/Washroom divider`).
+
+---
+
+## 4. `R9` Driveway Staircase & `[F-L1]` Stacked Stair Hub (`Pages 1 & 2`)
+- **Q:** *Why move `R5` stairs to `R9` Driveway, orient them facing `D9` parallel to `W4`, and stack `MS-STAIR` inside `[F-L1]`?*
+- **Design Resolution:**
+  - Opening `R5` (`5'-5" × 12'-0"`) into `R8` Middle Hall + widening `D5` to `4'-0"` gives step-free indoor circulation on `G0` (and keeps `R6` Almirah on `IW2` clear of `D7`).
+  - `R9` Stair starts facing `D9` (living room door), climbs West parallel to `W4` window with `LPG Bay` / cabinet tucked below (`20'-0" × 9'-6"` unobstructed SUV parking behind `G1`).
+  - `[F-L1]` sits directly over `R9` stairs inside the `G+1` shed, enclosing both the `R9` arrival and the stacked `MS-STAIR` (`+ 8 kW Inv/Bat Cab`) on the North side of the roof (`0%` Solar PV shading).
+
+---
+
+## 5. Electrical, Structured `Cat6A` LAN, Lightning & Earthing Maintainability
+- `MDB`, Net Meter, Solar ACDB & EV `16A` point mount on `R9` `IW10`; `8 kW Hybrid Inv + 8(+4) Bat Cab` lock inside `[F-L1]` shed.
+- Dedicated `Cat6A` low-voltage PVC conduit loops connect **`R9`/`R10`** to **`R4`, `R6`, `R8`, `R11`, `F-R7`, and `F-H1`** (separate from AC conduits).
+- Copper/GI `LA` spike on `OHT-1` crown bonds to 3 dedicated Garden earthing pits (`E1`: LA, `E2`: Solar, `E3`: Home DB) in `OW2` soil.

@@ -1,0 +1,652 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="841.68" height="1497.6" viewBox="0 0 841.68 1497.6">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M21.042 1416.7296H820.638V1482.624H21.042Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(.0084,0,0,-.0084,447.02305,65.18823)" d="M-1021-463H1794V1233H-1021Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_6">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_7">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_8">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_9">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_10">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_11">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_12">
+<path transform="matrix(.0086,0,0,-.0086,483.4607,864.78378)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_13">
+<path transform="matrix(.0092,0,0,-.0092,191.5716,419.636)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_14">
+<path transform="matrix(.0092,0,0,-.0092,179.2044,429.7235)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_15">
+<path transform="matrix(.0092,0,0,-.0092,361.0428,429.7235)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_16">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_17">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_18">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_19">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_20">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_21">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_22">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_23">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_24">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_25">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_26">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M592.795 989.76119H698.6134V1095.5796H592.795Z"/>
+</clipPath>
+<g id="pattern_tile_27">
+<path transform="matrix(1,0,0,-1,0,0)" d="M0 0H72V72H0Z" fill="#fef3c7"/>
+<path transform="matrix(1,0,0,-1,0,0)" d="M0 3H72M0 9H72M0 15H72M0 21H72M0 27H72M0 33H72M0 39H72M0 45H72M0 51H72M0 57H72M0 63H72M0 69H72M3 0V72M9 0V72M15 0V72M21 0V72M27 0V72M33 0V72M39 0V72M45 0V72M51 0V72M57 0V72M63 0V72M69 0V72" fill="#fef3c7"/>
+<path transform="matrix(1,0,0,-1,0,0)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b45309" d="M0 3H72M0 9H72M0 15H72M0 21H72M0 27H72M0 33H72M0 39H72M0 45H72M0 51H72M0 57H72M0 63H72M0 69H72M3 0V72M9 0V72M15 0V72M21 0V72M27 0V72M33 0V72M39 0V72M45 0V72M51 0V72M57 0V72M63 0V72M69 0V72"/>
+</g>
+<pattern id="pattern_27" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+<g transform="matrix(1,0,0,-1,-0,0)">
+<use x="0" y="0" xlink:href="#pattern_tile_27"/>
+</g>
+</pattern>
+<clipPath id="clip_28">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_29">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_30">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_31">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_32">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_33">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_34">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_35">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_36">
+<path transform="matrix(.0064,0,0,-.0064,557.8749,167.1034)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_37">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_38">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_39">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_40">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_41">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_42">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_43">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_44">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_45">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_46">
+<path transform="matrix(.0076,0,0,-.0076,430.832,457.1327)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_47">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_48">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_49">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_50">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_51">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_52">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_53">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_54">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_55">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_56">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_57">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M50.47545 524.16H791.2046V1407.7439H50.47545Z"/>
+</clipPath>
+<clipPath id="clip_58">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_59">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_60">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_61">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_62">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_63">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_64">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_65">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_66">
+<path transform="matrix(.0075,0,0,-.0075,265.9709,1076.7311)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_67">
+<path transform="matrix(.0064,0,0,-.0064,692.7533,1076.1842)" d="M-1021-463H1794V1233H-1021Z"/>
+</clipPath>
+<clipPath id="clip_68">
+<path transform="matrix(.0064,0,0,-.0064,555.0606,1242.4179)" d="M-1021-463H1794V1233H-1021Z"/>
+</clipPath>
+<clipPath id="clip_69">
+<path transform="matrix(.0064,0,0,-.0064,734.1107,1353.2402)" d="M-1021-463H1794V1233H-1021Z"/>
+</clipPath>
+<clipPath id="clip_70">
+<path transform="matrix(.0073,0,0,-.0073,550.5359,1452.324)" d="M-1070-416H1976V1175H-1070Z"/>
+</clipPath>
+<clipPath id="clip_71">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_72">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_73">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_74">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_75">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+<clipPath id="clip_76">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 29.952H808.01278V494.208H33.6672Z"/>
+</clipPath>
+</defs>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M0 0H841.68V1497.6H0Z" fill="#ffffff"/>
+<g clip-path="url(#clip_1)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M21.042 1416.7296H820.638V1482.624H21.042Z" fill="#0f2942"/>
+</g>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 150.81656 40.03369)" font-size="12.2" font-family="DejaVuSans"><tspan y="0" x="0 7.8176004 17.2604 27.2766 35.6092 39.8548 48.346 52.591604 57.0446 61.290205 73.42921 82.87201 91.814609 96.0602 104.55141 109.431407 113.677 123.803 132.1356 139.51851 148.9613 153.49971 161.2711 169.6037 179.7297 183.97531 193.43032 197.96872 206.28913 215.24393 225.45532 233.78792 243.99932 248.24492 258.2611 267.70393 277.09794 287.22395 295.55656 305.76795 310.01356 320.65196 324.89756 333.38877 341.87998 345.6132 355.8368 364.328 372.8192 376.55244 380.79804 389.58204 394.12043 402.44084 410.77345 415.01905 422.79045 432.23326 442.44465 452.57066 461.35466 470.30946 479.75227 488.69486 497.02748 501.27308 510.21568 517.98709 527.4299">PAGE 4 / MAP 4: DETAILED KITCHEN GARDEN &#x0026; 60'&#x00d7;60' SITE LANDSCAPE PLAN</tspan></text>
+<text fill="#cbd5e1" xml:space="preserve" transform="matrix(1 0 -0 1 156.715 65.18823)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 5.3424 10.6848 12.994801 16.0272 21.3696 25.2336 27.9048 34.944 37.6152 42.9576 48.3 50.61 53.642404 58.984804 62.8488 65.520008 71.0304 73.3656 76.6584 81.278408 86.604007 91.770008 97.095607 99.76681 106.27681 111.42601 114.737789 120.071788 125.237789 130.56339 133.23459 136.51059 141.853 144.5242 149.86661 155.20902 160.55142 163.22263 167.59903 172.93303 175.60424 178.27544 181.09162 184.38442 187.05562 190.33162 193.00283 195.67403 198.50482 201.17603 203.84723 208.06786 211.52025 216.84586 219.18106 222.47386 225.14507 231.69707 234.36827 239.70227 245.02787 250.17707 255.51107 260.67707 263.34828 267.2619 270.54243 275.7084 280.8744 285.2508 287.922 297.32539 302.6678 308.0102 310.3202 312.9914 315.94819 319.2287 324.3695 332.55113 335.22233 339.75544 344.89625 350.22184 355.54743 360.88145 366.03065 369.32344 371.65864 376.79945 382.12504 385.40104 388.07225 390.74345 393.57426 396.24546 398.91667 403.68498 408.85096 412.16273 417.49674 422.63755 424.97276 430.12196 432.79316 435.46437 441.22676 446.39274 451.72676 456.10316 458.77436 461.44557 466.95545 475.26304 481.57984 484.25105 490.80305 493.47425 498.78306 503.93226 507.38465 510.67744 516.00308 518.33828 523.6639">60'-0" &#x00d7; 26'-9" Kitchen Garden (1,605 sq. ft.)  |  Fruit &#x0026; Shade Trees (10' from Foundation)  |  Pergola, Beds, RWH &#x0026; Earthing</tspan></text>
+<g clip-path="url(#clip_2)">
+<path transform="matrix(.0084,0,0,-.0084,447.02305,65.18823)" d="M106 496V582L732 403V320L106 140V227L575 361 106 496ZM732 83V0H106V83H732Z" fill="#cbd5e1"/>
+</g>
+<g clip-path="url(#clip_3)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M66.34821 555.9055H733.0044V714.6332H66.34821Z" fill="#e2e8f0"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#64748b" d="M66.34821 555.9055H733.0044V714.6332H66.34821Z"/>
+</g>
+<g clip-path="url(#clip_4)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="5.55,2.4" stroke-linejoin="round" fill="none" stroke="#94a3b8" d="M76.93006 635.26937H711.8407"/>
+</g>
+<g clip-path="url(#clip_5)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M98.09375 714.6332H733.0044V1349.5438H98.09375Z" fill="#f0fdf4"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="2.2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M98.09375 714.6332H733.0044V1349.5438H98.09375Z"/>
+</g>
+<g clip-path="url(#clip_6)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M449.94007 716.7496H471.10377V1347.4275H449.94007Z" fill="#e2e8f0"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-dasharray="3.33,1.44" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#64748b" d="M449.94007 716.7496H471.10377V1347.4275H449.94007Z"/>
+</g>
+<g clip-path="url(#clip_7)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M98.09375 714.6332H449.94007V1349.5438H98.09375Z" fill="#eff6ff"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1e3a8a" d="M98.09375 714.6332H449.94007V1349.5438H98.09375Z"/>
+</g>
+<g clip-path="url(#clip_8)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M453.11463 1069.125H479.56925V1301.9255H453.11463Z" fill="#bbf7d0"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#16a34a" d="M453.11463 1069.125H479.56925V1301.9255H453.11463Z"/>
+</g>
+<g clip-path="url(#clip_9)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M455.231 1024.6813H587.504V1061.7177H455.231Z" fill="#e7e5e4"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M455.231 1024.6813H587.504V1061.7177H455.231Z"/>
+</g>
+<g clip-path="url(#clip_10)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M550.4676 730.506H587.504V1026.7976H550.4676Z" fill="#e7e5e4"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M550.4676 730.506H587.504V1026.7976H550.4676Z"/>
+</g>
+<g clip-path="url(#clip_11)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M460.5219 735.7969H543.0603V862.779H460.5219Z" fill="#a7f3d0"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.1" stroke-linecap="butt" stroke-dasharray="4.07,1.76" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#059669" d="M460.5219 735.7969H543.0603V862.779H460.5219Z"/>
+</g>
+<text fill="#334155" xml:space="preserve" transform="matrix(0 -1 1 0 461.8969 514.9776)" font-size="5.2" font-family="DejaVuSans"><tspan y="0" x="0 3.6192 5.2104 7.02 11.0448 14.768 17.3316 20.904">2' Apron</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M193.76027 630.7067H595.0105V639.832H193.76027Z" fill="#f1f5f9"/>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 193.93227 864.78378)" font-size="8.6" font-family="DejaVuSans"><tspan y="0" x="0 5.9856007 11.971201 14.602801 18.171803 24.157402 28.638003 31.630803 41.116605 44.315805 51.453805 57.327608 60.320409 65.84296 71.921237 78.57764 84.45144 91.58944 94.58224 101.72024 107.59404 114.25044 121.54469 125.11369 130.98749 138.18569 145.32369 148.31649 154.50849 160.37369 166.99568 172.86948 178.74327 184.60848 187.60128 191.53148 198.18788 204.34549 210.50308 214.74289 220.6511 226.45609 231.5559 237.6791 240.67189 244.41289 248.6527 254.5609 263.5221 266.5149 271.9931 277.8239 281.5649 285.67573 296.75526 299.74806 306.06047 309.01026 314.91847 320.03547 325.86628 330.98329 333.97608 339.78108 343.89189 346.88468 353.50669 356.45649 362.61408 368.73728 372.84809 375.84089 385.02983 390.8348 393.7846 396.7344">15'-0" WIDE PAVED DEAD-END STREET (Approach from Left  Closes at Right Wall)</tspan></text>
+<g clip-path="url(#clip_12)">
+<path transform="matrix(.0086,0,0,-.0086,483.4607,864.78378)" d="M789 348V279L597 87 526 158 623 255H57V372H623L526 469 597 540 789 348Z" fill="#334155"/>
+</g>
+<text fill="#1e3a8a" xml:space="preserve" transform="matrix(1 0 -0 1 227.5091 379.286)" font-size="9.2" font-family="DejaVuSans"><tspan y="0" x="0 7.5532004 15.2628 21.666 24.8676 31.878 39.3484 42.7708 47.099954 53.37435 56.57595 64.27635 72.09635 79.56675 86.19075">G+1 BUILT HOUSE</tspan></text>
+<text fill="#1e3a8a" xml:space="preserve" transform="matrix(1 0 -0 1 236.12628 389.37355)" font-size="9.2" font-family="DejaVuSans"><tspan y="0" x="0 6.4032 12.8064 15.6216 19.4396 25.8428 30.636 33.8376 41.547204 44.748804 51.152 57.5552 60.3704 64.1884 70.5916">33'-3" &#x00d7; 60'-0"</tspan></text>
+<text fill="#1e3a8a" xml:space="preserve" transform="matrix(1 0 -0 1 212.29035 399.46107)" font-size="9.2" font-family="DejaVuSans"><tspan y="0" x="0 4.2044 10.6076 14.1036009 20.506802 26.910002 33.3132 36.5148 41.9888 48.576 52.072 55.273599 59.275598 63.673196 67.1692 70.3708 76.279399 82.59979 88.9202 93.317798 99.905 104.4406 107.5962 114.1466 118.5442">(1,995 sq. ft. Footprint)</tspan></text>
+<text fill="#1e3a8a" xml:space="preserve" transform="matrix(1 0 -0 1 191.5716 419.636)" font-size="9.2" font-family="DejaVuSans"><tspan y="0" x="5.9122316 9.1138319 16.667033 23.070233 26.271832 33.82503 40.03503 44.432634 50.670236 53.871835 58.076234 64.47943 70.88263 73.69783 77.51583 83.91903 88.71223 92.916629 96.118228 102.43863 108.98903 112.19063 117.8961 122.4317 128.7521 135.3025 139.7001 143.5181 149.3785 155.61609 159.61809"> G1 Gate (13'-0") on Front-Left</tspan></text>
+<g clip-path="url(#clip_13)">
+<path transform="matrix(.0092,0,0,-.0092,191.5716,419.636)" d="M144 372C144 396 148 418 157 440 165 461 178 480 195 496 212 512 231 525 252 534 273 542 295 547 319 547 343 547 365 542 387 534 408 525 427 512 444 496 460 479 473 460 482 439 490 418 495 396 495 372 495 348 490 325 482 304 473 282 460 263 444 247 427 230 408 217 387 209 365 200 343 196 319 196 295 196 272 200 251 209 230 217 211 230 195 247 178 263 165 282 157 304 148 325 144 348 144 372Z" fill="#1e3a8a"/>
+</g>
+<text fill="#1e3a8a" xml:space="preserve" transform="matrix(1 0 -0 1 179.2044 429.7235)" font-size="9.2" font-family="DejaVuSans"><tspan y="0" x="5.9122316 9.1138319 16.749833 23.153033 26.354634 33.990636 40.311037 46.631437 51.167036 54.368635 58.573034 64.976238 67.791439 71.609439 78.012638 82.80583 87.01023 90.21183 98.03183 104.61903 110.856639 117.407039 122.881038 126.082637 130.48024 136.80065 140.00225 147.55545 153.76546 158.30106 164.88826 171.12586 177.67626"> D8 Door (3'-0") Opens to Garden </tspan></text>
+<g clip-path="url(#clip_14)">
+<path transform="matrix(.0092,0,0,-.0092,179.2044,429.7235)" d="M144 372C144 396 148 418 157 440 165 461 178 480 195 496 212 512 231 525 252 534 273 542 295 547 319 547 343 547 365 542 387 534 408 525 427 512 444 496 460 479 473 460 482 439 490 418 495 396 495 372 495 348 490 325 482 304 473 282 460 263 444 247 427 230 408 217 387 209 365 200 343 196 319 196 295 196 272 200 251 209 230 217 211 230 195 247 178 263 165 282 157 304 148 325 144 348 144 372Z" fill="#1e3a8a"/>
+</g>
+<g clip-path="url(#clip_15)">
+<path transform="matrix(.0092,0,0,-.0092,361.0428,429.7235)" d="M789 348V279L597 87 526 158 623 255H57V372H623L526 469 597 540 789 348Z" fill="#1e3a8a"/>
+</g>
+<text fill="#14532d" xml:space="preserve" transform="matrix(0 -1 1 0 464.61225 351.1294)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 5.3568 9.696001 12.851201 17.433602 19.6608 24.537602 28.934403 32.089605 36.672006 41.011205 44.166406 46.393606 49.318407 53.772806 55.731206 58.387208 62.841608 66.17601 68.40321 75.46242">Herb Border (2'-6" W)</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(0 -1 1 0 471.33726 351.60597)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 3.6773005 8.2341 10.4293 14.237301 16.4325 18.864502 21.091702 27.459702 29.654902 34.2117 37.2709 39.7029 41.9301 46.6277 51.1845 54.339704 57.494905 61.6677 63.8949 67.9717 72.310909 76.630908">Tulsi, Mint, Curry Leaf</tspan></text>
+<g clip-path="url(#clip_16)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 746.3787H581.15499V765.426H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 746.3787H581.15499V765.426H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_17)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 778.78567H581.15499V797.83297H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 778.78567H581.15499V797.83297H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_18)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 811.1925H581.15499V830.23989H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 811.1925H581.15499V830.23989H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_19)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 843.5994H581.15499V862.6467H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 843.5994H581.15499V862.6467H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_20)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 876.00637H581.15499V895.05368H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 876.00637H581.15499V895.05368H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_21)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 908.4132H581.15499V927.4606H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 908.4132H581.15499V927.4606H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_22)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 940.8201H581.15499V959.86746H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 940.8201H581.15499V959.86746H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_23)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 973.227H581.15499V992.27438H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 973.227H581.15499V992.27438H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_24)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M556.8167 1005.6339H581.15499V1024.6813H556.8167Z" fill="#d6d3d1"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M556.8167 1005.6339H581.15499V1024.6813H556.8167Z"/>
+</g>
+<g clip-path="url(#clip_25)">
+<g clip-path="url(#clip_26)">
+<rect transform="matrix(1,0,0,-1,0,0)" fill="url(#pattern_27)" x="591.89498" y="-508.7388" width="107.61847" height="107.61841"/>
+</g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b45309" d="M592.795 989.76119H698.6134V1095.5796H592.795Z"/>
+</g>
+<g clip-path="url(#clip_28)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M502.8493 1159.0707H587.504V1201.3981H502.8493Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M502.8493 1159.0707H587.504V1201.3981H502.8493Z"/>
+</g>
+<g clip-path="url(#clip_29)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M502.8493 1095.5796H587.504V1137.907H502.8493Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M502.8493 1095.5796H587.504V1137.907H502.8493Z"/>
+</g>
+<g clip-path="url(#clip_30)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M603.37686 883.9427H688.03158V926.2701H603.37686Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M603.37686 883.9427H688.03158V926.2701H603.37686Z"/>
+</g>
+<g clip-path="url(#clip_31)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M603.37686 815.1607H688.03158V857.4881H603.37686Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M603.37686 815.1607H688.03158V857.4881H603.37686Z"/>
+</g>
+<text fill="#065f46" xml:space="preserve" transform="matrix(1 0 -0 1 482.83018 692.3823)" font-size="6.8" font-family="DejaVuSans"><tspan y="0" x="0 4.8960006 9.5676 12.5256 15.776001 18.1424 22.474 27.064002 33.347204">Soft Lawn</tspan></text>
+<text fill="#065f46" xml:space="preserve" transform="matrix(1 0 -0 1 478.83018 700.21047)" font-size="6.8" font-family="DejaVuSans"><tspan y="0" x="0 4.7328007 6.8136007 9.635601 14.368402 17.911202 23.609602 28.342404 33.075204 35.156003 37.978 42.7108">7'-9"&#x00d7;12'-0"</tspan></text>
+<text fill="#065f46" xml:space="preserve" transform="matrix(1 0 -0 1 480.68955 708.0386)" font-size="6.8" font-family="DejaVuSans"><tspan y="0" x="0 3.1076003 8.092001 10.424401 14.811276 19.244877 21.611277 24.093277 26.459677 30.206652 34.81705 39.40705">(Play / Tea)</tspan></text>
+<g clip-path="url(#clip_32)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="butt" stroke-dasharray="1,1.65" stroke-linejoin="round" fill="none" stroke="#dc2626" d="M555.75857 725.215V1338.962"/>
+</g>
+<g clip-path="url(#clip_33)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M733.0044 550.6146H749.93539V1354.8347H733.0044Z" fill="#1e293b"/>
+</g>
+<g clip-path="url(#clip_34)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M110.79196 710.40048H248.35594V725.215H110.79196Z" fill="#2563eb"/>
+</g>
+<g clip-path="url(#clip_35)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M444.64915 1026.7976H459.46376V1058.5431H444.64915Z" fill="#d97706"/>
+</g>
+<text fill="#44403c" xml:space="preserve" transform="matrix(1 0 -0 1 488.28456 456.85926)" font-size="6.6" font-family="DejaVuSans"><tspan y="0" x="0 4.5936005 6.6132 9.3522009 13.945801 17.384402 19.681202 24.433203 27.588004 32.122205 36.821405 41.296205 43.593004 48.258928 52.71393 55.86873">3'-6" Stone Path</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 514.0439 315.636)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.6098506 8.949051 13.531451 15.758652 20.635453 24.974654 29.557053 31.784253 36.23865 38.46585 41.39065 45.84505 47.80345 53.166654 57.62105 59.579454">Veg Bed 1 (8'&#x00d7;4')</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 519.70797 322.40785)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 3.5210505 7.917851 14.586651 18.90665 21.96585 26.362652 28.589852 30.925852 33.153055 37.850656 42.407457 44.602659 46.79786 48.99306">Tomato / Chilli</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 514.0439 379.12709)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.6098506 8.949051 13.531451 15.758652 20.635453 24.974654 29.557053 31.784253 36.23865 38.46585 41.39065 45.84505 47.80345 53.166654 57.62105 59.579454">Veg Bed 2 (8'&#x00d7;4')</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 517.3095 385.89894)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.6080005 9.190401 11.385601 15.942402 20.262402 24.057602 28.614403 30.841603 33.1776 35.4048 41.7728 46.112 49.1712 53.728">Spinach / Methi</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 614.57138 590.7405)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.6098506 8.949051 13.531451 15.758652 20.635453 24.974654 29.557053 31.784253 36.23865 38.46585 41.39065 45.84505 47.80345 53.166654 57.62105 59.579454">Veg Bed 3 (8'&#x00d7;4')</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 622.07138 597.5123)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 5.44 9.696 12.8512 17.1712 19.3984 21.7344 23.9616 28.8384 31.9936 34.1888 38.7456 40.940805 45.260805">Okra / Brinjal</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 614.57138 659.5459)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.6098506 8.949051 13.531451 15.758652 20.635453 24.974654 29.557053 31.784253 36.23865 38.46585 41.39065 45.84505 47.80345 53.166654 57.62105 59.579454">Veg Bed 4 (8'&#x00d7;4')</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 613.7823 666.31777)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.8768 9.216001 13.536001 18.092803 21.900803 24.128003 26.464003 28.691203 33.3888 37.785604 40.940805 43.136007 47.456007 52.012807 56.595209 60.934408">Beans / Coriander</tspan></text>
+<text fill="#b91c1c" xml:space="preserve" transform="matrix(1 0 -0 1 557.8749 167.1034)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="5.3415529 7.5687534 12.023153 16.477555 18.435956 20.663155 25.591156 29.987957 34.384759 37.44396 40.09996 44.707963 49.02796 51.811964 56.15116 58.37836 62.986364 67.32556 70.38476 74.967159 79.287158 83.08235"> 10' Root-Safe Setback</tspan></text>
+<g clip-path="url(#clip_36)">
+<path transform="matrix(.0064,0,0,-.0064,557.8749,167.1034)" d="M49 279V348L241 540 312 469 215 372H781V255H215L312 158 241 87 49 279Z" fill="#b91c1c"/>
+</g>
+<g clip-path="url(#clip_37)">
+<g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M674.80429 1242.6672C684.9071 1242.6672 694.5975 1246.6812 701.7412 1253.8248 708.885 1260.9686 712.8989 1270.659 712.8989 1280.7619 712.8989 1290.8646 708.885 1300.555 701.7412 1307.6989 694.5975 1314.8427 684.9071 1318.8565 674.80429 1318.8565 664.7015 1318.8565 655.01107 1314.8427 647.8673 1307.6989 640.7235 1300.555 636.7096 1290.8646 636.7096 1280.7619 636.7096 1270.659 640.7235 1260.9686 647.8673 1253.8248 655.01107 1246.6812 664.7015 1242.6672 674.80429 1242.6672Z" fill="#86efac" fill-opacity=".85"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#166534" stroke-opacity=".85" d="M674.80429 1242.6672C684.9071 1242.6672 694.5975 1246.6812 701.7412 1253.8248 708.885 1260.9686 712.8989 1270.659 712.8989 1280.7619 712.8989 1290.8646 708.885 1300.555 701.7412 1307.6989 694.5975 1314.8427 684.9071 1318.8565 674.80429 1318.8565 664.7015 1318.8565 655.01107 1314.8427 647.8673 1307.6989 640.7235 1300.555 636.7096 1290.8646 636.7096 1280.7619 636.7096 1270.659 640.7235 1260.9686 647.8673 1253.8248 655.01107 1246.6812 664.7015 1242.6672 674.80429 1242.6672Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_38)">
+<g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M579.5677 1249.0164C587.9867 1249.0164 596.062 1252.3612 602.01516 1258.3143 607.96829 1264.2676 611.3132 1272.3429 611.3132 1280.7619 611.3132 1289.1809 607.96829 1297.2562 602.01516 1303.2094 596.062 1309.1625 587.9867 1312.5075 579.5677 1312.5075 571.1486 1312.5075 563.0733 1309.1625 557.1202 1303.2094 551.16708 1297.2562 547.82217 1289.1809 547.82217 1280.7619 547.82217 1272.3429 551.16708 1264.2676 557.1202 1258.3143 563.0733 1252.3612 571.1486 1249.0164 579.5677 1249.0164Z" fill="#86efac" fill-opacity=".85"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" stroke-opacity=".85" d="M579.5677 1249.0164C587.9867 1249.0164 596.062 1252.3612 602.01516 1258.3143 607.96829 1264.2676 611.3132 1272.3429 611.3132 1280.7619 611.3132 1289.1809 607.96829 1297.2562 602.01516 1303.2094 596.062 1309.1625 587.9867 1312.5075 579.5677 1312.5075 571.1486 1312.5075 563.0733 1309.1625 557.1202 1303.2094 551.16708 1297.2562 547.82217 1289.1809 547.82217 1280.7619 547.82217 1272.3429 551.16708 1264.2676 557.1202 1258.3143 563.0733 1252.3612 571.1486 1249.0164 579.5677 1249.0164Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_39)">
+<g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M680.0952 1137.907C688.5142 1137.907 696.58956 1141.2518 702.54269 1147.2051 708.4958 1153.1582 711.8407 1161.2335 711.8407 1169.6525 711.8407 1178.0715 708.4958 1186.1469 702.54269 1192.1 696.58956 1198.0531 688.5142 1201.3981 680.0952 1201.3981 671.67617 1201.3981 663.6008 1198.0531 657.6477 1192.1 651.6946 1186.1469 648.3497 1178.0715 648.3497 1169.6525 648.3497 1161.2335 651.6946 1153.1582 657.6477 1147.2051 663.6008 1141.2518 671.67617 1137.907 680.0952 1137.907Z" fill="#86efac" fill-opacity=".85"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" stroke-opacity=".85" d="M680.0952 1137.907C688.5142 1137.907 696.58956 1141.2518 702.54269 1147.2051 708.4958 1153.1582 711.8407 1161.2335 711.8407 1169.6525 711.8407 1178.0715 708.4958 1186.1469 702.54269 1192.1 696.58956 1198.0531 688.5142 1201.3981 680.0952 1201.3981 671.67617 1201.3981 663.6008 1198.0531 657.6477 1192.1 651.6946 1186.1469 648.3497 1178.0715 648.3497 1169.6525 648.3497 1161.2335 651.6946 1153.1582 657.6477 1147.2051 663.6008 1141.2518 671.67617 1137.907 680.0952 1137.907Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_40)">
+<g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M680.0952 917.8046C687.95297 917.8046 695.4899 920.9265 701.04617 926.4828 706.6024 932.03909 709.72439 939.57608 709.72439 947.4338 709.72439 955.2915 706.6024 962.8285 701.04617 968.38479 695.4899 973.94107 687.95297 977.0629 680.0952 977.0629 672.2374 977.0629 664.70046 973.94107 659.1442 968.38479 653.58798 962.8285 650.466 955.2915 650.466 947.4338 650.466 939.57608 653.58798 932.03909 659.1442 926.4828 664.70046 920.9265 672.2374 917.8046 680.0952 917.8046Z" fill="#86efac" fill-opacity=".85"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#16a34a" stroke-opacity=".85" d="M680.0952 917.8046C687.95297 917.8046 695.4899 920.9265 701.04617 926.4828 706.6024 932.03909 709.72439 939.57608 709.72439 947.4338 709.72439 955.2915 706.6024 962.8285 701.04617 968.38479 695.4899 973.94107 687.95297 977.0629 680.0952 977.0629 672.2374 977.0629 664.70046 973.94107 659.1442 968.38479 653.58798 962.8285 650.466 955.2915 650.466 947.4338 650.466 939.57608 653.58798 932.03909 659.1442 926.4828 664.70046 920.9265 672.2374 917.8046 680.0952 917.8046Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_41)">
+<g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M680.0952 738.97146C689.07546 738.97146 697.68917 742.53939 704.0392 748.88937 710.38919 755.2394 713.9571 763.8531 713.9571 772.8333 713.9571 781.8136 710.38919 790.4273 704.0392 796.77737 697.68917 803.1273 689.07546 806.69528 680.0952 806.69528 671.1149 806.69528 662.5012 803.1273 656.1512 796.77737 649.8012 790.4273 646.2333 781.8136 646.2333 772.8333 646.2333 763.8531 649.8012 755.2394 656.1512 748.88937 662.5012 742.53939 671.1149 738.97146 680.0952 738.97146Z" fill="#86efac" fill-opacity=".85"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#14532d" stroke-opacity=".85" d="M680.0952 738.97146C689.07546 738.97146 697.68917 742.53939 704.0392 748.88937 710.38919 755.2394 713.9571 763.8531 713.9571 772.8333 713.9571 781.8136 710.38919 790.4273 704.0392 796.77737 697.68917 803.1273 689.07546 806.69528 680.0952 806.69528 671.1149 806.69528 662.5012 803.1273 656.1512 796.77737 649.8012 790.4273 646.2333 781.8136 646.2333 772.8333 646.2333 763.8531 649.8012 755.2394 656.1512 748.88937 662.5012 742.53939 671.1149 738.97146 680.0952 738.97146Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_42)">
+<g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M595.4404 735.7969C602.4563 735.7969 609.1857 738.5843 614.14669 743.5453 619.1076 748.5062 621.895 755.23568 621.895 762.2515 621.895 769.26736 619.1076 775.99679 614.14669 780.9577 609.1857 785.9187 602.4563 788.7061 595.4404 788.7061 588.42459 788.7061 581.6951 785.9187 576.7342 780.9577 571.77328 775.99679 568.98587 769.26736 568.98587 762.2515 568.98587 755.23568 571.77328 748.5062 576.7342 743.5453 581.6951 738.5843 588.42459 735.7969 595.4404 735.7969Z" fill="#86efac" fill-opacity=".85"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#16a34a" stroke-opacity=".85" d="M595.4404 735.7969C602.4563 735.7969 609.1857 738.5843 614.14669 743.5453 619.1076 748.5062 621.895 755.23568 621.895 762.2515 621.895 769.26736 619.1076 775.99679 614.14669 780.9577 609.1857 785.9187 602.4563 788.7061 595.4404 788.7061 588.42459 788.7061 581.6951 785.9187 576.7342 780.9577 571.77328 775.99679 568.98587 769.26736 568.98587 762.2515 568.98587 755.23568 571.77328 748.5062 576.7342 743.5453 581.6951 738.5843 588.42459 735.7969 595.4404 735.7969Z"/>
+</g>
+</g>
+<g clip-path="url(#clip_43)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M500.7329 931.56106C506.3456 931.56106 511.72917 933.79098 515.69796 937.7597 519.6667 941.72848 521.8966 947.112 521.8966 952.7247 521.8966 958.33737 519.6667 963.72097 515.69796 967.6897 511.72917 971.65847 506.3456 973.88839 500.7329 973.88839 495.12025 973.88839 489.7367 971.65847 485.76795 967.6897 481.79917 963.72097 479.56925 958.33737 479.56925 952.7247 479.56925 947.112 481.79917 941.72848 485.76795 937.7597 489.7367 933.79098 495.12025 931.56106 500.7329 931.56106Z" fill="#bae6fd"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0284c7" d="M500.7329 931.56106C506.3456 931.56106 511.72917 933.79098 515.69796 937.7597 519.6667 941.72848 521.8966 947.112 521.8966 952.7247 521.8966 958.33737 519.6667 963.72097 515.69796 967.6897 511.72917 971.65847 506.3456 973.88839 500.7329 973.88839 495.12025 973.88839 489.7367 971.65847 485.76795 967.6897 481.79917 963.72097 479.56925 958.33737 479.56925 952.7247 479.56925 947.112 481.79917 941.72848 485.76795 937.7597 489.7367 933.79098 495.12025 931.56106 500.7329 931.56106Z"/>
+</g>
+<g clip-path="url(#clip_44)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M486.97654 1264.8892H520.83847V1298.751H486.97654Z" fill="#fde68a"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.3" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#92400e" d="M486.97654 1264.8892H520.83847V1298.751H486.97654Z"/>
+</g>
+<text fill="#b91c1c" xml:space="preserve" transform="matrix(0 -1 1 0 768.7117 896.47128)" font-size="7.6" font-family="DejaVuSans"><tspan y="0" x="0 5.472 10.655201 16.507203 21.698002 26.888802 32.072004 34.716806 40.295206 44.87078 51.33078 56.80278 61.99358">STREET CLOSES</tspan></text>
+<text fill="#b91c1c" xml:space="preserve" transform="matrix(0 -1 1 0 777.6773 896.47128)" font-size="7.6" font-family="DejaVuSans"><tspan y="0" x="0 3.4732 8.9452 14.1664 16.773201 19.380002 24.821602 27.466403 32.657205 38.068407 43.510007 46.154809 54.271986 59.401987 62.008787 64.615589">(Solid End Wall)</tspan></text>
+<text fill="#1d4ed8" xml:space="preserve" transform="matrix(1 0 -0 1 144.83176 809.4214)" font-size="7.6" font-family="DejaVuSans"><tspan y="0" x="0 6.2396 11.529201 14.174001 17.647202 22.936802 28.226403 30.552002 33.706 38.9956 42.9552 45.6 51.8396 56.9696 60.6024 65.7552">G1 (13'-0" Gate)</tspan></text>
+<g clip-path="url(#clip_45)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M550.4676 710.40048H587.504V725.215H550.4676Z" fill="#16a34a"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#14532d" d="M550.4676 710.40048H587.504V725.215H550.4676Z"/>
+</g>
+<text fill="#166534" xml:space="preserve" transform="matrix(1 0 -0 1 522.5796 809.4214)" font-size="7" font-family="DejaVuSans"><tspan y="0" x="0 5.747 10.619 13.419001 15.8550009 21.602002 26.327002 29.778002 34.79 39.536005 44.520006 46.956007 52.703008 57.428007 60.774007 65.520008 67.956 71.155 76.027 78.169 81.074 85.946 89.593">G2: Garden Gate (3'-6")</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6.66,2.88" stroke-linejoin="round" fill="none" stroke="#15803d" d="M254.48723 701.935C351.45777 701.935 448.4283 701.935 545.39889 701.935"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6.66,2.88" stroke-linejoin="round" fill="none" stroke="#15803d" d="M258.48725 699.935 254.48723 701.935 258.48725 703.935"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6.66,2.88" stroke-linejoin="round" fill="none" stroke="#15803d" d="M541.39889 703.935 545.39889 701.935 541.39889 699.935"/>
+<text fill="#b45309" xml:space="preserve" transform="matrix(1 0 -0 1 386.8356 457.1327)" font-size="7.6" font-family="DejaVuSans"><tspan y="0" x="0 6.308 11.597601 14.242401 17.715601 23.005202 25.330801 28.4848 33.7744 37.733999 41.2072">D8 (3'-0") </tspan></text>
+<g clip-path="url(#clip_46)">
+<path transform="matrix(.0076,0,0,-.0076,430.832,457.1327)" d="M789 348V279L597 87 526 158 623 255H57V372H623L526 469 597 540 789 348Z" fill="#b45309"/>
+</g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M618.36489 1031.3154H673.0435V1054.0253H618.36489Z" fill="#fffbeb"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b45309" d="M618.36489 1031.3154H673.0435V1054.0253H618.36489Z"/>
+<text fill="#78350f" xml:space="preserve" transform="matrix(1 0 -0 1 626.6026 449.03114)" font-size="7.2" font-family="DejaVuSans"><tspan y="0" x="0 5.2776005 10.1952 15.739201 21.6504 27.770401 32.3568">PERGOLA</tspan></text>
+<text fill="#78350f" xml:space="preserve" transform="matrix(1 0 -0 1 628.2276 456.85926)" font-size="7.2" font-family="DejaVuSans"><tspan y="0" x="0 5.184 10.101601 15.1119 20.0223 22.7007 28.7271">SEATING</tspan></text>
+<text fill="#78350f" xml:space="preserve" transform="matrix(1 0 -0 1 618.50888 464.68739)" font-size="7.2" font-family="DejaVuSans"><tspan y="0" x="0 5.0112 10.0224 12.2256 15.2136 20.2248 23.976 30.0096 35.020799 40.031999 42.2352 45.223199 50.234399">10'-0"&#x00d7;10'-0"</tspan></text>
+<g clip-path="url(#clip_47)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M674.80429 1254.9634C675.7865 1254.9634 676.7286 1255.3535 677.42318 1256.0481 678.1177 1256.7427 678.50796 1257.6847 678.50796 1258.667 678.50796 1259.6492 678.1177 1260.5913 677.42318 1261.2859 676.7286 1261.9804 675.7865 1262.3706 674.80429 1262.3706 673.822 1262.3706 672.87997 1261.9804 672.18539 1261.2859 671.49087 1260.5913 671.10067 1259.6492 671.10067 1258.667 671.10067 1257.6847 671.49087 1256.7427 672.18539 1256.0481 672.87997 1255.3535 673.822 1254.9634 674.80429 1254.9634Z" fill="#78350f"/>
+</g>
+<g clip-path="url(#clip_48)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M579.5677 1258.6458C580.54989 1258.6458 581.492 1259.036 582.1865 1259.7306 582.88107 1260.4252 583.2713 1261.3672 583.2713 1262.3495 583.2713 1263.3317 582.88107 1264.2738 582.1865 1264.9684 581.492 1265.6629 580.54989 1266.0531 579.5677 1266.0531 578.58547 1266.0531 577.6433 1265.6629 576.9488 1264.9684 576.2543 1264.2738 575.864 1263.3317 575.864 1262.3495 575.864 1261.3672 576.2543 1260.4252 576.9488 1259.7306 577.6433 1259.036 578.58547 1258.6458 579.5677 1258.6458Z" fill="#78350f"/>
+</g>
+<g clip-path="url(#clip_49)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M680.0952 1147.5365C681.0774 1147.5365 682.01956 1147.9266 682.71408 1148.6212 683.40859 1149.3158 683.7988 1150.2578 683.7988 1151.2401 683.7988 1152.2223 683.40859 1153.1644 682.71408 1153.859 682.01956 1154.5535 681.0774 1154.9437 680.0952 1154.9437 679.113 1154.9437 678.17086 1154.5535 677.4763 1153.859 676.7818 1153.1644 676.39157 1152.2223 676.39157 1151.2401 676.39157 1150.2578 676.7818 1149.3158 677.4763 1148.6212 678.17086 1147.9266 679.113 1147.5365 680.0952 1147.5365Z" fill="#78350f"/>
+</g>
+<g clip-path="url(#clip_50)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M680.0952 926.5452C681.0774 926.5452 682.01956 926.9354 682.71408 927.63 683.40859 928.3245 683.7988 929.26669 683.7988 930.24887 683.7988 931.2311 683.40859 932.1732 682.71408 932.86776 682.01956 933.56228 681.0774 933.9525 680.0952 933.9525 679.113 933.9525 678.17086 933.56228 677.4763 932.86776 676.7818 932.1732 676.39157 931.2311 676.39157 930.24887 676.39157 929.26669 676.7818 928.3245 677.4763 927.63 678.17086 926.9354 679.113 926.5452 680.0952 926.5452Z" fill="#78350f"/>
+</g>
+<g clip-path="url(#clip_51)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M680.0952 749.4898C681.0774 749.4898 682.01956 749.88 682.71408 750.5746 683.40859 751.2691 683.7988 752.21127 683.7988 753.1934 683.7988 754.17568 683.40859 755.1178 682.71408 755.8123 682.01956 756.50686 681.0774 756.8971 680.0952 756.8971 679.113 756.8971 678.17086 756.50686 677.4763 755.8123 676.7818 755.1178 676.39157 754.17568 676.39157 753.1934 676.39157 752.21127 676.7818 751.2691 677.4763 750.5746 678.17086 749.88 679.113 749.4898 680.0952 749.4898Z" fill="#78350f"/>
+</g>
+<g clip-path="url(#clip_52)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M595.4404 743.20419C596.42269 743.20419 597.36477 743.5944 598.0593 744.28897 598.75387 744.98348 599.1441 745.9256 599.1441 746.90786 599.1441 747.89 598.75387 748.83218 598.0593 749.5267 597.36477 750.22128 596.42269 750.61148 595.4404 750.61148 594.4582 750.61148 593.5161 750.22128 592.82156 749.5267 592.127 748.83218 591.7368 747.89 591.7368 746.90786 591.7368 745.9256 592.127 744.98348 592.82156 744.28897 593.5161 743.5944 594.4582 743.20419 595.4404 743.20419Z" fill="#78350f"/>
+</g>
+<text fill="#0c4a6e" xml:space="preserve" transform="matrix(1 0 -0 1 487.4751 539.8065)" font-size="5.8" font-family="DejaVuSans"><tspan y="0" x="0 4.4660007 10.863401 15.718002 17.736403 21.987803 23.977204">RWH Pit</tspan></text>
+<text fill="#0c4a6e" xml:space="preserve" transform="matrix(1 0 -0 1 484.88136 546.53158)" font-size="5.8" font-family="DejaVuSans"><tspan y="0" x="0 4.0368006 5.8116009 10.672001 14.708801 16.4836 21.344002 25.380803 27.155602">4'&#x00d7;4'&#x00d7;8'D</tspan></text>
+<text fill="#0c4a6e" xml:space="preserve" transform="matrix(1 0 -0 1 483.4048 553.25656)" font-size="5.8" font-family="DejaVuSans"><tspan y="0" x="0 2.6506003 6.8266 10.759001 14.9118 18.826802 21.686202 25.601202 28.373602 32.306005">(Separate)</tspan></text>
+<text fill="#78350f" xml:space="preserve" transform="matrix(1 0 -0 1 489.70436 214.07373)" font-size="5.8" font-family="DejaVuSans"><tspan y="0" x="0 4.2572004 8.2418 14.2854 18.4382 22.4228 25.8738">Compost</tspan></text>
+<text fill="#78350f" xml:space="preserve" transform="matrix(1 0 -0 1 495.7356 220.7987)" font-size="5.8" font-family="DejaVuSans"><tspan y="0" x="0 4.0368006 5.8116009 10.672001 14.708801">3'&#x00d7;3'</tspan></text>
+<g clip-path="url(#clip_53)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M468.9874 902.99008C470.9518 902.99008 472.83607 903.7705 474.22514 905.15957 475.6142 906.54867 476.39469 908.43289 476.39469 910.39736 476.39469 912.36178 475.6142 914.246 474.22514 915.6351 472.83607 917.0241 470.9518 917.8046 468.9874 917.8046 467.02296 917.8046 465.1387 917.0241 463.74964 915.6351 462.36058 914.246 461.5801 912.36178 461.5801 910.39736 461.5801 908.43289 462.36058 906.54867 463.74964 905.15957 465.1387 903.7705 467.02296 902.99008 468.9874 902.99008Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M468.9874 902.99008C470.9518 902.99008 472.83607 903.7705 474.22514 905.15957 475.6142 906.54867 476.39469 908.43289 476.39469 910.39736 476.39469 912.36178 475.6142 914.246 474.22514 915.6351 472.83607 917.0241 470.9518 917.8046 468.9874 917.8046 467.02296 917.8046 465.1387 917.0241 463.74964 915.6351 462.36058 914.246 461.5801 912.36178 461.5801 910.39736 461.5801 908.43289 462.36058 906.54867 463.74964 905.15957 465.1387 903.7705 467.02296 902.99008 468.9874 902.99008Z"/>
+</g>
+<text fill="#166534" xml:space="preserve" transform="matrix(1 0 -0 1 481.6856 588.8589)" font-size="6" font-family="DejaVuSans"><tspan y="0" x="0 4.098">E1</tspan></text>
+<g clip-path="url(#clip_54)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M468.9874 881.82638C470.9518 881.82638 472.83607 882.6068 474.22514 883.9959 475.6142 885.38497 476.39469 887.26919 476.39469 889.23367 476.39469 891.19808 475.6142 893.08236 474.22514 894.4714 472.83607 895.8604 470.9518 896.6409 468.9874 896.6409 467.02296 896.6409 465.1387 895.8604 463.74964 894.4714 462.36058 893.08236 461.5801 891.19808 461.5801 889.23367 461.5801 887.26919 462.36058 885.38497 463.74964 883.9959 465.1387 882.6068 467.02296 881.82638 468.9874 881.82638Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M468.9874 881.82638C470.9518 881.82638 472.83607 882.6068 474.22514 883.9959 475.6142 885.38497 476.39469 887.26919 476.39469 889.23367 476.39469 891.19808 475.6142 893.08236 474.22514 894.4714 472.83607 895.8604 470.9518 896.6409 468.9874 896.6409 467.02296 896.6409 465.1387 895.8604 463.74964 894.4714 462.36058 893.08236 461.5801 891.19808 461.5801 889.23367 461.5801 887.26919 462.36058 885.38497 463.74964 883.9959 465.1387 882.6068 467.02296 881.82638 468.9874 881.82638Z"/>
+</g>
+<text fill="#166534" xml:space="preserve" transform="matrix(1 0 -0 1 481.6856 610.0226)" font-size="6" font-family="DejaVuSans"><tspan y="0" x="0 4.098">E2</tspan></text>
+<g clip-path="url(#clip_55)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M468.9874 860.66268C470.9518 860.66268 472.83607 861.4431 474.22514 862.8322 475.6142 864.22128 476.39469 866.1055 476.39469 868.06997 476.39469 870.03439 475.6142 871.91867 474.22514 873.3077 472.83607 874.6968 470.9518 875.47726 468.9874 875.47726 467.02296 875.47726 465.1387 874.6968 463.74964 873.3077 462.36058 871.91867 461.5801 870.03439 461.5801 868.06997 461.5801 866.1055 462.36058 864.22128 463.74964 862.8322 465.1387 861.4431 467.02296 860.66268 468.9874 860.66268Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.2" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M468.9874 860.66268C470.9518 860.66268 472.83607 861.4431 474.22514 862.8322 475.6142 864.22128 476.39469 866.1055 476.39469 868.06997 476.39469 870.03439 475.6142 871.91867 474.22514 873.3077 472.83607 874.6968 470.9518 875.47726 468.9874 875.47726 467.02296 875.47726 465.1387 874.6968 463.74964 873.3077 462.36058 871.91867 461.5801 870.03439 461.5801 868.06997 461.5801 866.1055 462.36058 864.22128 463.74964 862.8322 465.1387 861.4431 467.02296 860.66268 468.9874 860.66268Z"/>
+</g>
+<text fill="#166534" xml:space="preserve" transform="matrix(1 0 -0 1 481.6856 631.1863)" font-size="6" font-family="DejaVuSans"><tspan y="0" x="0 4.098">E3</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M310.25727 671.7184H489.09538V678.8065H310.25727Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#16a34a" d="M310.25727 671.7184H489.09538V678.8065H310.25727Z"/>
+<text fill="#166534" xml:space="preserve" transform="matrix(1 0 -0 1 310.38725 824.23599)" font-size="6.5" font-family="DejaVuSans"><tspan y="0" x="0 5.3950006 7.6245005 10.829 15.236 19.0905 22.1975 24.4595 29.984499 34.6125 37.719499 41.586999 43.816499 48.470499 52.8775 55.1395 62.09025 66.477748 68.707248 73.02975 79.03574 83.23574 87.47374 90.07374 92.33574 97.67224 102.19624 104.458248 109.90524 112.602748 118.04974 120.311748 125.64825 130.17224 132.43424 137.77074 142.15824 145.36273 150.01674 154.42374 159.05175 161.31374 166.65024 171.03774 174.14473">Direct Outside Walkway: G1 &#x003c;-&#x003e; G2 Garden Gate</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M653.678 1277.5883H695.9306V1290.3314H653.678Z" fill="#f0fdf4" fill-opacity=".82"/>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 653.73397 211.93384)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 4.6480004 9.8224 13.6024 16.3632 18.7992 20.748002 26.320002 30.100003 34.087205 38.096807">Dwarf Mango</tspan></text>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 657.99179 218.70569)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 2.5592 6.8936007 12.728801 15.489601 19.269602 23.279202 27.059203 28.980002 30.9008">(Amrapali)</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M565.9648 1277.6117H593.17056V1290.2612H565.9648Z" fill="#f0fdf4" fill-opacity=".82"/>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 569.6224 211.95728)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 4.5976 8.5848 12.3647999 16.015999">Guava</tspan></text>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 566.0208 218.68225)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 2.5592 6.5912 10.3712 12.8071999 16.604 20.6136 24.3936">(Safeda)</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M668.76577 1166.4789H691.4246V1179.1284H668.76577Z" fill="#f0fdf4" fill-opacity=".82"/>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 669.5405 323.0432)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 3.5672003 7.3640005 13.199201 17.0464">Lemon</tspan></text>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 668.8218 329.7682)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 2.5592 6.8992006 10.6792 14.688801 17.948002 19.868802">(Kagzi)</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M658.75796 947.64608H701.43246V953.57058H658.75796Z" fill="#f0fdf4" fill-opacity=".82"/>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 658.81399 548.601)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 4.1048 7.9520008 13.787201 17.584002 21.593602 24.3544 28.134402 32.1216 35.9016 38.5784">Pomegranate</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M657.1095 769.68319H703.0809V782.33267H657.1095Z" fill="#f0fdf4" fill-opacity=".82"/>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 661.37649 719.8858)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 4.76 7.5208008 11.508 15.288 21.1232 24.92 28.9072 31.584 35.364">Ornamental</tspan></text>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 657.1655 726.61087)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 4.1104 8.0976 11.8776 17.7128 21.722399 25.5024 27.5464 32.2336 36.0304 39.827199">Champa/Neem</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M583.9001 762.4638H606.98086V768.3883H583.9001Z" fill="#f0fdf4" fill-opacity=".82"/>
+<text fill="#052e16" xml:space="preserve" transform="matrix(1 0 -0 1 583.95608 733.7833)" font-size="5.6" font-family="DejaVuSans"><tspan y="0" x="0 3.9641753 7.744175 11.753775 15.361899 19.0131">Papaya</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M729.8858 1375.9984C520.3291 1375.9984 310.7724 1375.9984 101.2157 1375.9984"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M725.8858 1377.9984 729.8858 1375.9984 725.8858 1373.9984"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M105.2157 1373.9984 101.2157 1375.9984 105.2157 1377.9984"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M446.82218 536.8582C331.61845 536.8582 216.41469 536.8582 101.21095 536.8582"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M442.82218 538.8582 446.82218 536.8582 442.82218 534.8582"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M105.21095 534.8582 101.21095 536.8582 105.21095 538.8582"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M729.8866 536.8582C637.6114 536.8582 545.3361 536.8582 453.06095 536.8582"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M725.8866 538.8582 729.8866 536.8582 725.8866 534.8582"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M457.06095 534.8582 453.06095 536.8582 457.06095 538.8582"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M68.464588 1346.4253C68.464588 1136.8685 68.464588 927.3118 68.464588 717.7551"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M66.464588 1342.4253 68.464588 1346.4253 70.464588 1342.4253"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#334155" d="M70.464588 721.7551 68.464588 717.7551 66.464588 721.7551"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#0f2942" d="M68.464588 1298.6348C68.464588 1307.1777 68.464588 1315.0499 68.464588 1322.2514"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M66.464588 1318.2514 68.464588 1322.2514 70.464588 1318.2514Z" fill="#0f2942"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#0f2942" d="M66.464588 1318.2514 68.464588 1322.2514 70.464588 1318.2514Z"/>
+<text fill="#0f2942" xml:space="preserve" transform="matrix(1 0 -0 1 64.9099 167.47144)" font-size="8.5" font-family="DejaVuSans"><tspan y="0" x="0">N</tspan></text>
+<g clip-path="url(#clip_56)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M61.057294 571.7783H113.966518V577.5983H61.057294Z" fill="#0f2942"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f2942" d="M61.057294 571.7783H113.966518V577.5983H61.057294Z"/>
+</g>
+<g clip-path="url(#clip_57)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M113.966518 571.7783H166.87574V577.5983H113.966518Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".7" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f2942" d="M113.966518 571.7783H166.87574V577.5983H113.966518Z"/>
+</g>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 57.92448 934.2872)" font-size="6.2" font-family="DejaVuSans"><tspan y="0" x="0 4.3152005">0'</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 110.8337 934.2872)" font-size="6.2" font-family="DejaVuSans"><tspan y="0" x="0 4.3152005">5'</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 161.57105 934.2872)" font-size="6.2" font-family="DejaVuSans"><tspan y="0" x="0 4.3152005 8.630401">10'</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M250.97095 1384.0795H580.1272C581.0045 1384.0795 581.4432 1384.5182 581.4432 1385.3955V1394.1143C581.4432 1394.9916 581.0045 1395.4303 580.1272 1395.4303H250.97095C250.09362 1395.4303 249.65496 1394.9916 249.65496 1394.1143V1385.3955C249.65496 1384.5182 250.09362 1384.0795 250.97095 1384.0795Z" fill="#ffffff" fill-opacity=".92"/>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 250.97095 110.32947)" font-size="9.4" font-family="DejaVuSans"><tspan y="0" x="0 6.5424 13.0848 15.9612 19.8622 26.4046 31.302 34.5732 39.749628 46.207429 50.700628 57.045629 60.26983 63.541028 70.43123 73.655429 80.11323 84.60643 87.87763 98.245838 101.47003 108.20043 112.693637 119.38644 122.65764 126.95344 133.49584 140.03824 142.91464 146.81565 153.35805 158.25545 161.52664 169.39444 175.85224 182.54503 188.13803 194.51123 197.78243 205.65962 208.93082 215.47322 222.01563 224.89203 228.79303 235.33544 240.23284 243.50403 250.78903 254.01323 258.50645 264.08064 270.77345 277.14665 283.83946 287.11067 294.82807 301.17308 305.80726 312.53767 318.91087 325.60368">60'-0" Total Plot Width (33'-3" House + 26'-9" Kitchen Garden)</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M243.90753 521.22537H304.12629C304.91029 521.22537 305.30229 521.6174 305.30229 522.40139V530.15139C305.30229 530.93539 304.91029 531.3274 304.12629 531.3274H243.90753C243.12354 531.3274 242.73154 530.93539 242.73154 530.15139V522.40139C242.73154 521.6174 243.12354 521.22537 243.90753 521.22537Z" fill="#ffffff" fill-opacity=".92"/>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 243.90753 973.52676)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 5.8464004 11.6928009 14.263201 17.7492 23.5956 27.972 30.8952 37.926004 43.696805 49.677606 54.675607">33'-3" House</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M539.4722 521.22537H643.4722C644.2562 521.22537 644.64828 521.6174 644.64828 522.40139V530.15139C644.64828 530.93539 644.2562 531.3274 643.4722 531.3274H539.4722C538.68826 531.3274 538.29629 530.93539 538.29629 530.15139V522.40139C538.29629 521.6174 538.68826 521.22537 539.4722 521.22537Z" fill="#ffffff" fill-opacity=".92"/>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 539.4722 973.52676)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 5.8464004 11.6928009 14.263201 17.7492 23.5956 27.972 30.8952 37.4052 40.2864 44.3016 49.282804 55.263605 60.9588 66.9396 69.8628 76.7592 82.4292 86.5704 92.58479 98.27999">26'-9" Kitchen Garden</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M62.47193 987.30728V1076.8698C62.47193 1077.7284 62.0426 1078.1577 61.18393 1078.1577H52.46518C51.606515 1078.1577 51.17718 1077.7284 51.17718 1076.8698V987.30728C51.17718 986.4486 51.606515 986.0193 52.46518 986.0193H61.18393C62.0426 986.0193 62.47193 986.4486 62.47193 987.30728Z" fill="#ffffff" fill-opacity=".92"/>
+<text fill="#334155" xml:space="preserve" transform="matrix(0 -1 1 0 59.30893 510.29273)" font-size="9.2" font-family="DejaVuSans"><tspan y="0" x="0 6.4032 12.8064 15.6216 19.4396 25.8428 30.636 33.8376 40.5812 43.7368 50.0572 54.454805 57.656404 65.292407 71.53001 78.1172 82.5148">60'-0" Plot Depth</tspan></text>
+<g clip-path="url(#clip_58)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 453.024H808.0128V490.464H33.6672Z" fill="#14532d"/>
+</g>
+<g clip-path="url(#clip_59)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 395.3664H808.0128V450.7776H33.6672Z" fill="#f8fafc"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e2e8f0" d="M33.6672 395.3664H808.0128V450.7776H33.6672Z"/>
+</g>
+<g clip-path="url(#clip_60)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 339.9552H808.0128V395.3664H33.6672Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e2e8f0" d="M33.6672 339.9552H808.0128V395.3664H33.6672Z"/>
+</g>
+<g clip-path="url(#clip_61)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 284.544H808.0128V339.9552H33.6672Z" fill="#f8fafc"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e2e8f0" d="M33.6672 284.544H808.0128V339.9552H33.6672Z"/>
+</g>
+<g clip-path="url(#clip_62)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 229.1328H808.0128V284.544H33.6672Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e2e8f0" d="M33.6672 229.1328H808.0128V284.544H33.6672Z"/>
+</g>
+<g clip-path="url(#clip_63)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 173.7216H808.0128V229.1328H33.6672Z" fill="#f8fafc"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e2e8f0" d="M33.6672 173.7216H808.0128V229.1328H33.6672Z"/>
+</g>
+<g clip-path="url(#clip_64)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 118.3104H808.0128V173.7216H33.6672Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#e2e8f0" d="M33.6672 118.3104H808.0128V173.7216H33.6672Z"/>
+</g>
+<g clip-path="url(#clip_65)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M33.6672 33.696H808.0128V60.6528H33.6672Z" fill="#fef2f2"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#fca5a5" d="M33.6672 33.696H808.0128V60.6528H33.6672Z"/>
+</g>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 42.959348 1028.0591)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 6.51 12.2472">KEY</tspan></text>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 80.12794 1028.0591)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 6.8964 13.398001 19.866002 26.838002 32.575204 39.606004 42.5292 48.6192 55.7592 62.79 68.5272 71.4504 74.5164 77.439609 83.1768 88.5276 94.2648 102.6228 108.36 115.3908">GARDEN ZONE / ELEMENT</tspan></text>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1028.0591)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 5.7372 12.2136 18.7152 24.8808 30.6096 33.5328 40.5048 43.6296 51.987604 57.7248 64.7556 70.8036 73.9284 81.0684 88.0992">EXACT DIMENSIONS</tspan></text>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 420.84 1028.0591)" font-size="8.4" font-family="DejaVuSans"><tspan y="0" x="0 6.1572 11.507999 18.0096 25.0404 30.7692 33.894 40.9248 47.8212 51.013204 53.9364 57.061204 63.5292 69.9972 73.122 80.0184 85.87938 91.60818 94.73298 101.87298 108.90378 111.82698 119.15178 122.07498 127.81218 134.95218 141.77298 148.80377 155.77577 161.63675 167.36556 170.49036 177.63036 184.66117 188.14716 194.19516 200.69676 206.43396 212.17116 217.89997 223.98157 226.90477 232.95278 239.10997 244.84717">PLANTING, IRRIGATION &#x0026; FOUNDATION-SAFETY SPEC</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 78.57925 1076.7311)" font-size="7.8" font-family="DejaVuSans"><tspan y="0" x="0 4.843025 8.688425 14.242025 16.917426 20.645825 23.360226 30.161828 32.87623 38.49223 44.04583 49.31083 54.89563 60.18403 62.89843 67.37428 71.21968 76.50808 81.79648 86.43748 89.15188 92.71648 98.14528 100.85968 107.38828 112.74689 117.387889 120.35188">Fruit &#x0026; Shade Trees (6 Nos.)</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1076.7311)" font-size="7.5" font-family="DejaVuSans"><tspan y="0" x="6.2841799 11.50418 16.72418 19.01918 22.13168 27.35168 31.259182 33.869184 37.131685 40.829187 45.981687 53.796686 56.406686 62.781686 71.054187 76.274188 78.884189 86.89106 91.95356 94.52606">10'-0" from OW2 Wall</tspan></text>
+<g clip-path="url(#clip_66)">
+<path transform="matrix(.0075,0,0,-.0075,265.9709,1076.7311)" d="M106 116H732V0H106V116ZM106 463V582L732 419V304L106 140V259L544 361 106 463Z" fill="#334155"/>
+</g>
+<text fill="#0f172a" xml:space="preserve" transform="matrix(1 0 -0 1 413.09657 1076.1842)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.9280006 10.1632 14.086401 16.7168 18.9696 21.0048 26.528002 30.451203 34.508806 38.572805 42.489606 44.524805 47.0208 51.398405 57.632005 60.262407 64.18561 68.24961 72.17281 73.95201 75.73121 78.22721 80.26241 82.297618 87.257617 91.315219 95.23842 99.02722 102.950428 104.98563 107.02083 111.109859 115.03306 119.09706 122.45706 124.23626 126.27146 129.72689 133.66289 139.89649 143.81328 147.87088 149.90608 151.94129 155.58174 159.49854 165.73213 169.66814 173.73213 176.36254 180.28574 184.34334 188.26654 190.77535 194.71135 196.74655 198.78176 202.35971 206.28292 210.34691 214.27011 218.05892 221.98212 224.01732 229.00933 231.04453 235.83173 239.76773 243.70374 249.93733 252.09413 256.56135 260.61894 264.5421 270.77574 274.83973 278.7629 286.03175 288.06694 291.40135 295.32453 297.57734 301.51335 303.54853 307.6061 311.52293 315.5805 317.8909 319.6701 323.7277 327.51649 331.43968 334.77409 336.55329 340.34208 344.27809 346.31327 348.80305 352.71986 356.63667 359.14546 362.47987">Dwarf Mango (Amrapali), Guava, Kagzi Lemon, Pomegranate, Papaya &#x0026; Neem/Champa  safe non-invasive roots.</tspan></text>
+<g clip-path="url(#clip_67)">
+<path transform="matrix(.0064,0,0,-.0064,692.7533,1076.1842)" d="M49 309H951V239H49V309Z" fill="#0f172a"/>
+</g>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 78.57925 1132.1111)" font-size="7.8" font-family="DejaVuSans"><tspan y="0" x="0 5.4288008 8.143201 14.149201 19.414202 22.089602 26.730603 32.019 37.6038 40.318204 45.93353 51.221929 56.80673 62.095129 65.823528 71.088527 76.673328 79.348728 84.63712 87.351528 93.29513 98.58353 104.16833">4 Raised Vegetable Beds</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1132.1423)" font-size="7.5" font-family="DejaVuSans"><tspan y="0" x="0 5.2200005 7.5150005 10.627501 15.847501 19.755002 22.365002 28.650002 31.260003 36.480005 38.775 41.8875 47.107503 51.015005 53.625005 59.910005 62.520006 67.740009 70.035 73.14751 78.36751 82.27501 84.88501">8'-0" &#x00d7; 4'-0" &#x00d7; 1'-6" H</tspan></text>
+<text fill="#0f172a" xml:space="preserve" transform="matrix(1 0 -0 1 413.09657 1131.5955)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.3904006 7.0208008 8.800001 12.320002 16.025603 18.336003 22.400004 26.316803 28.837828 32.90183 36.83783 39.327608 43.263608 47.327608 49.36281 53.27961 55.800638 59.864637 63.787836 67.845439 69.62463 73.14463 75.17983 79.243839 83.17983 87.243839 90.57823 92.613437 97.84863 99.62783 102.13663 106.19423 108.22943 112.299839 116.37024 122.603839 128.83744 130.87264 132.65184 136.70944 138.48865 140.26786 144.32546 148.26146 150.29666 154.36066 156.99106 158.77027 162.83426 164.86946 166.64867 169.1697 171.8001 173.5793 177.6433 181.5665 184.0753 185.8545 189.7713 193.8289 195.8641 201.22731 203.26251 206.78252 210.69931 216.9329 220.9969 224.9137 228.2481 230.7569 233.06729 237.0033 241.0609 243.6913 245.4705 248.99051 253.04811 256.9841 261.0481 263.08329 264.8625 268.7793 272.70249 278.9361 282.72489 284.76008 288.09449 292.0113 293.7905 295.5697 297.6049 300.1009 304.1713 308.2417 312.3121 314.3473 317.6817 321.7457 323.78089 325.81608 327.9595 330.4683 332.50349 334.53868 338.60267 341.09245 345.00926 350.24446 352.02366 356.08125 360.14524 362.18043 366.1036 368.59339 372.5294 376.45259 378.94859">Brick-bordered organic beds with 16mm inline drip irrigation + compost-enriched loamy soil (128 sq. ft. growing area).</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 78.57925 1187.5222)" font-size="7.8" font-family="DejaVuSans"><tspan y="0" x="0 8.337775 13.696376 19.054978 24.639779 29.928179 35.48178 38.196184 43.91358 49.20198 53.047384 58.632184 63.990785 66.66618 71.93118 74.645587 80.26158 85.54998 90.81498 94.54338 97.21878 102.772388">Wooden Pergola Seating</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1187.5535)" font-size="7.5" font-family="DejaVuSans"><tspan y="0" x="0 5.2200005 10.440001 12.735001 15.847501 21.067502 24.975003 27.585003 33.870004 36.480005 41.700006 46.920007 49.215005 52.327505 57.547506 61.455007 64.065 70.350009 72.96001 78.18001 80.475009 83.58751 88.80751 92.71501 95.32501">10'-0" &#x00d7; 10'-0" &#x00d7; 8'-6" H</tspan></text>
+<text fill="#0f172a" xml:space="preserve" transform="matrix(1 0 -0 1 413.09657 1187.0066)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 2.9729002 5.462675 9.398675 13.321876 15.830676 19.766676 23.830677 25.865878 31.101078 35.01788 38.93468 42.99868 45.033884 47.19068 49.225885 55.555486 59.414686 63.881887 65.91708 69.98109 73.91708 76.43811 80.50211 84.418918 86.19811 90.121318 92.15652 97.391719 99.17091 101.67971 105.73731 107.772518 111.689319 115.74692 118.255718 122.31972 126.23652 130.15332 132.78372 134.81893 138.88292 142.81893 146.87653 150.39653 154.45413 156.48934 161.48134 163.51654 167.03655 168.81575 170.59496 176.82855 180.89255 184.82855 187.45896 189.49416 193.28296 195.06217 199.11977 203.05577 206.39017 208.42537 210.92137 214.98537 218.90216 222.95977 227.02376 230.94696 232.72617 236.78377 240.57257 242.35178 244.13098 245.91019 249.84619 253.7694 255.9262 257.70539 261.62858 264.96299 271.1966 272.9758 277.0334 280.9694 283.4654 285.50059 289.56459 291.34379 293.83357 297.76957 301.28956 303.79835 305.57756 309.36634 311.40153 315.31834 317.57115 319.82395 321.85914 326.78715 330.85755 332.89274 336.95674 340.8799 343.3887 347.4463">Treated wood / WPC pergola with outdoor bench &#x0026; climber vines (bougainvillea/jasmine) directly off D8 path.</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 78.57925 1242.9647)" font-size="7.8" font-family="DejaVuSans"><tspan y="0" x="0 5.616 11.1696009 16.4346 19.11 21.7854 27.144001 34.3512 37.5882 43.5942 48.9528 54.3114 58.039804 60.754205 67.28281 72.571208 76.4166 82.0014 84.715808 90.65941 96.018009 99.8634 105.448207 110.7366">Shallow-Root Herb Border</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1242.9335)" font-size="7.5" font-family="DejaVuSans"><tspan y="0" x="0 5.2200005 10.440001 12.735001 15.847501 21.067502 24.975003 27.585003 33.870004 36.480005 41.700006 43.995004 47.107503 52.327505 56.235006 58.845006 63.907506 66.48 71.63251 76.9725 82.34251 84.95251 91.32751 99.600009">22'-0" &#x00d7; 2'-6" along OW2</tspan></text>
+<text fill="#0f172a" xml:space="preserve" transform="matrix(1 0 -0 1 413.09657 1242.4179)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 2.9416502 6.9992506 8.778451 12.112851 13.892052 15.927252 17.962452 24.196053 25.975253 30.032853 32.541654 34.57685 36.612054 40.132055 44.18965 46.71068 49.34108 53.12988 55.165079 56.94428 60.88028 64.80348 67.05628 69.091487 71.126689 74.64668 78.563488 81.193889 82.97308 86.896289 90.95389 95.01789 98.95389 101.58429 103.61949 108.61149 110.64669 114.56989 116.34909 120.26589 124.20189 126.23709 130.0259 133.9619 136.5923 140.5155 148.33905 150.37425 153.70865 157.76625 161.68946 163.46866 165.24787 169.16466 174.39986 176.43506 178.68787 180.46707 184.53107 187.02085 190.93764 194.99524 198.32964 200.36484 202.85462 206.77141 210.6882 213.197 216.5314 218.5666 222.6306 225.12038 229.03717 231.54598 235.48198 239.00199 241.51079 243.54599 247.60359 251.52039 255.57799 258.91239 262.8484 264.88359 268.94758 270.72679 272.50599 276.56358 279.07237 283.12995 285.16514 290.40034 294.32353 296.8323 300.7683 303.3987 307.4627 309.95249 313.8693 317.7861 320.0389 321.8181 325.8757 329.9397">Tulsi, mint, curry leaf, coriander &#x0026; aloe vera  shallow fibrous roots protect house plinth waterproofing.</tspan></text>
+<g clip-path="url(#clip_68)">
+<path transform="matrix(.0064,0,0,-.0064,555.0606,1242.4179)" d="M49 309H951V239H49V309Z" fill="#0f172a"/>
+</g>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 78.57925 1298.3446)" font-size="7.8" font-family="DejaVuSans"><tspan y="0" x="0 5.616 9.3444 14.632801 20.217602 25.802403 28.477803 34.031404 39.616205 42.853204 48.469205 52.197607 57.556207 63.109807 68.39821 71.11261 76.626888 81.891887 85.620288 91.17389 98.38109 103.41171">Stepping-Stone Pathway</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1298.3759)" font-size="7.5" font-family="DejaVuSans"><tspan y="0" x="0 5.2200005 7.5150005 10.627501 15.847501 19.755002 22.365002 30.6375 33.21 38.579999 43.664999 46.274999 52.079999 57.42 61.004999 63.5775 66.69 72.090007 77.07751 79.65001">3'-6" Wide Anti-Skid</tspan></text>
+<text fill="#0f172a" xml:space="preserve" transform="matrix(1 0 -0 1 413.09657 1297.829)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 3.8859 7.8027 10.311501 14.234701 16.269902 19.604302 22.113102 26.029902 30.087502 34.023504 36.0587 38.2155 40.2507 42.759504 46.58613 50.374929 52.883729 56.94133 59.431108 63.367109 67.43111 69.46631 73.53031 77.453517 81.24232 85.178318 87.808719 91.14311 93.178318 94.95751 98.880718 100.65991 104.723918 106.75912 110.67592 114.73352 116.76872 120.28872 124.20552 130.43912 134.50312 138.42632 141.94632 144.45513 148.39113 152.45513 154.49033 157.82472 161.74793 165.80553 169.86952 171.90473 175.96872 179.90473 183.96872 186.00392 191.23912 193.01833 195.52713 199.58473 201.61994 205.69034 208.63434 210.66954 214.73354 217.36394 221.28714 224.62154 227.95594 229.99114 231.77034 235.68714 237.46634 241.52394 244.03275 247.36714 249.40235 251.65515 255.57195 258.20234 260.23753 264.2951 268.2183 270.72709 274.78468 277.41508 281.33827 283.11747 285.15266 287.78306 291.70625 293.48545 297.54304 302.77824 306.70143 309.2102 313.1462 315.7766 317.8118 321.8758 325.8118 328.30158 331.82157 335.73838 337.51759 341.44078 343.94956 345.72877 349.64558 353.70317">Kota stone / textured pavers laid on compacted sand bed with 2" grass joints for natural rainwater percolation.</tspan></text>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 78.57925 1353.7871)" font-size="7.8" font-family="DejaVuSans"><tspan y="0" x="0 5.616 10.9044 16.4892 21.7542 25.5996 30.864602 34.593004 39.8814 42.595804 48.601804 57.205205 63.733804 66.448207 72.1656 74.841 78.569408 81.283809 87.820209 90.53461 96.2598 101.61841 109.74601 115.33081 120.68941 125.33041">Separate RWH Pit + Compost</tspan></text>
+<text fill="#334155" xml:space="preserve" transform="matrix(1 0 -0 1 265.9709 1353.6934)" font-size="7.5" font-family="DejaVuSans"><tspan y="0" x="0 5.4975006 8.070001 11.655001 14.265001 19.485 21.78 28.065 33.285 35.58 41.865 47.085004 49.380006 55.605005 58.215005 60.952505 63.562505 69.277507 71.850009 77.19 79.8 85.020008 87.315 93.600009 98.82001">Pit 4'&#x00d7;4'&#x00d7;8'D | Bin 3'&#x00d7;3'</tspan></text>
+<text fill="#0f172a" xml:space="preserve" transform="matrix(1 0 -0 1 413.09657 1353.2402)" font-size="6.4" font-family="DejaVuSans"><tspan y="0" x="0 4.0704 8.1408 12.211201 18.2912 20.3264 23.6608 27.596802 31.660803 35.584005 38.214406 42.137605 44.646406 48.582406 50.617609 54.681608 57.171384 61.088186 65.14578 69.203388 73.26739 78.50259 82.42579 84.934589 88.87058 91.500988 93.53619 96.02596 99.96196 103.48196 107.53956 111.46276 113.98379 118.04779 121.98379 124.01899 128.083 129.8622 132.371 134.4062 139.76941 141.80461 144.31342 149.54862 151.32782 155.38542 157.42063 161.33742 163.85845 167.92244 171.84564 175.90325 177.68245 181.20246 183.23766 186.75766 190.67446 196.90805 200.97205 204.88884 208.22324 210.73204 212.76725 216.83124 218.61045 222.66805 224.70325 230.06645 232.10166 236.17206 238.20726 241.72727 245.78487 249.72087 255.95447 257.73368 261.25367 265.17686 266.95606 268.99125 272.92726 276.85044 279.48085 281.98963 286.0472 287.82643 291.884 295.948 297.9832 302.04719 303.8264 306.33518 309.6696 311.70478 314.20079 318.24559 324.20167 328.24647 332.31687 334.81288">100% separate groundwater recharge pit + twin organic compost bin + 3 chemical earthing pits (E1E3).</tspan></text>
+<g clip-path="url(#clip_69)">
+<path transform="matrix(.0064,0,0,-.0064,734.1107,1353.2402)" d="M49 309H451V239H49V309Z" fill="#0f172a"/>
+</g>
+<text fill="#991b1b" xml:space="preserve" transform="matrix(1 0 -0 1 44.508039 1452.324)" font-size="7.3" font-family="DejaVuSans"><tspan y="0" x="0 4.9859006 11.190901 17.118502 23.228602 29.287602 34.3753 39.3539 42.0695 48.2745 54.3846 56.925004 62.181005 67.83121 72.81711 77.80301 82.78161 88.06681 90.60721 96.22821 102.15581 106.80591 111.79181 114.71181 117.252208 123.362308 128.3117 133.0713 138.0207 141.61962 144.16002 149.38683 151.89073 156.81824 162.01584 165.50524 168.04564 170.54955 175.47705 179.07596 184.30277 189.25217 191.79257 195.28197 200.20948 205.43628 208.46578 212.06468 217.07979 222.0949 225.58429 228.1247 231.61409 235.213 240.1624 245.1118 249.4553 251.99571 255.33182 260.6827 265.6321 270.5815 275.80833 280.7358 283.23973 286.0137 288.5541 294.1167 299.0442 304.2418 309.0014 313.9289 319.1265 321.90049 324.4409 329.4268 331.9307 336.25959 341.45719 345.8007 349.13679 351.6772 358.4224 360.9263 364.4157 369.6133 372.11723 377.31483 379.85523 384.93605 390.01686 392.25065 394.79106 399.80616 402.98167 405.52207 411.72706 419.77897 424.85978 427.7798 430.3202 434.98719 439.93659 444.886 450.1128 452.6532 457.5807 460.0846 462.5885 465.1289 468.3044 471.90333 477.10093 479.60484 483.09425 485.63465 489.12406 492.72297 497.67237 502.62178 506.96528 512.10256 517.18338 522.26419 524.498 527.0384 531.9659 538.71109 543.4198 548.1794 550.7198 557.46499 559.9689 563.45828 568.6558 571.1962 576.27706 578.51089 581.54037 586.62118 590.42446 592.96487 597.29379 602.30886 607.5064 611.8353 615.4342 620.3836 623.873 628.8224 631.3628 636.5896 639.0935 641.5974 646.795 650.28439 655.48196 658.02236 662.9498 668.17666 671.7755 676.7906 681.98818 684.52859 689.45608 691.95999 696.97506 702.1726 707.3994 709.9398 716.14486 724.1967 729.2775">FOUNDATION SAFETY RULE: Never plant large tap-root trees (Peepal, Banyan, Ficus) within 15' of OW2; keep all fruit trees 10' away with 2'-0" concrete plinth apron along OW2.</tspan></text>
+<g clip-path="url(#clip_70)">
+<path transform="matrix(.0073,0,0,-.0073,550.5359,1452.324)" d="M106 116H732V0H106V116ZM106 463V582L732 419V304L106 140V259L544 361 106 463Z" fill="#991b1b"/>
+</g>
+<g clip-path="url(#clip_71)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M54.57453 414.8951C56.81705 414.8951 58.96802 415.75669 60.553724 417.29008 62.139425 418.82347 63.030385 420.90348 63.030385 423.072 63.030385 425.24055 62.139425 427.32057 60.553724 428.85395 58.96802 430.38734 56.81705 431.2489 54.57453 431.2489 52.332014 431.2489 50.18104 430.38734 48.59534 428.85395 47.00964 427.32057 46.118677 425.24055 46.118677 423.072 46.118677 420.90348 47.00964 418.82347 48.59534 417.29008 50.18104 415.75669 52.332014 414.8951 54.57453 414.8951Z" fill="#86efac"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#166534" d="M54.57453 414.8951C56.81705 414.8951 58.96802 415.75669 60.553724 417.29008 62.139425 418.82347 63.030385 420.90348 63.030385 423.072 63.030385 425.24055 62.139425 427.32057 60.553724 428.85395 58.96802 430.38734 56.81705 431.2489 54.57453 431.2489 52.332014 431.2489 50.18104 430.38734 48.59534 428.85395 47.00964 427.32057 46.118677 425.24055 46.118677 423.072 46.118677 420.90348 47.00964 418.82347 48.59534 417.29008 50.18104 415.75669 52.332014 414.8951 54.57453 414.8951Z"/>
+</g>
+<g clip-path="url(#clip_72)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M42.959348 357.9264H66.18971V377.3952H42.959348Z" fill="#dcfce7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#15803d" d="M42.959348 357.9264H66.18971V377.3952H42.959348Z"/>
+</g>
+<g clip-path="url(#clip_73)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M42.959348 302.5152H66.18971V321.984H42.959348Z" fill="#fef3c7"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#b45309" d="M42.959348 302.5152H66.18971V321.984H42.959348Z"/>
+</g>
+<g clip-path="url(#clip_74)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M42.959348 247.104H66.18971V266.5728H42.959348Z" fill="#bbf7d0"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#16a34a" d="M42.959348 247.104H66.18971V266.5728H42.959348Z"/>
+</g>
+<g clip-path="url(#clip_75)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M42.959348 191.6928H66.18971V211.1616H42.959348Z" fill="#e7e5e4"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#78716c" d="M42.959348 191.6928H66.18971V211.1616H42.959348Z"/>
+</g>
+<g clip-path="url(#clip_76)">
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M42.959348 136.2816H66.18971V155.7504H42.959348Z" fill="#bae6fd"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".9" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0284c7" d="M42.959348 136.2816H66.18971V155.7504H42.959348Z"/>
+</g>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M480 710.40048H617.56V725.215H480Z" fill="#16a34a"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#14532d" d="M480 710.40048H617.56V725.215H480Z"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M518 684.2666H622V697.40359H518Z" fill="#f1f5f9"/>
+<text fill="#14532d" xml:space="preserve" transform="matrix(1 0 -0 1 0 1497.6)" font-size="7.6" font-family="Nimbus Sans" font-weight="bold"><tspan y="-687.2666" x="500 505.9128 510.1384 512.6692 514.782 520.69479 524.92037 527.8768 532.5204 536.746 541.3896 543.5024 549.41519 553.64077 556.1716 560.39718 562.50997 565.0408 569.26638 573.49197 575.3007 577.83157 582.0571 585.65957">G2: Garden Gate (13'-0")</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M61 1296.6H76V1343.6H61Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f2942" d="M68.5 1340.6V1311.6"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M65 1315.6 68.5 1309.6 72 1315.6H65" fill="#0f2942"/>
+<path transform="matrix(1,0,0,-1,0,1497.6)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f2942" d="M65 1315.6 68.5 1309.6 72 1315.6H65"/>
+<text fill="#0f2942" xml:space="preserve" transform="matrix(1 0 -0 1 0 1497.6)" font-size="10" font-family="Nimbus Sans"><tspan y="-1298.6" x="64.7">N</tspan></text>
+<text fill="#0a7a2e" xml:space="preserve" transform="matrix(1 0 -0 1 0 1497.6)" font-size="5.8" font-family="Nimbus Sans"><tspan y="-931.6" x="455 456.9314 460.3186 461.931 465.1558 467.21479 468.82719 473.01478 478.48997 482.67756 484.28996 488.15855 491.05854 494.28334 497.50813 500.7329 503.6329 505.2453 506.8577 508.7891 512.1763 513.7887 517.6573 519.2697 521.2011 524.4259 527.6507 529.2631 530.87557 535.0632 536.99459 540.21939 541.50698">-&#x003e; 4" RWH Exhaust -&#x003e; Street Drain</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1497.6)" d="M306 136.59998H765V154.59998H306Z" fill="#ffffff"/>
+<text fill="#0f2942" xml:space="preserve" transform="matrix(1 0 -0 1 0 1497.6)" font-size="7.2" font-family="Nimbus Sans"><tspan y="-143.59998" x="308 312.0032 316.0064 320.0096 326.4104 328.412 332.012 336.0152 340.0184 344.0216 346.41923 350.42243 352.424 356.42723 358.4288 363.6272 370.424 375.6224 377.624 381.6272 383.2256 385.22718 387.22877 391.43357 393.43516 397.43836 399.99436 401.99595 405.99916 409.59916 413.60237 415.99998 418.00157 419.59996 423.60316 428.80155 430.80314 434.80635 438.40635 442.40956 446.41276 450.41596 454.01597 456.01756 458.01914 460.02073 464.02394 466.0255 469.62553 471.6271 474.02473 478.02793 482.03114 484.0327 486.0343 489.6343 491.6359 495.6391 498.0367 504.0343 506.0359 510.0391 512.4367 516.4399 518.03829 522.04147 524.043 528.2478 530.2494 533.84939 537.85256 543.85018 547.85336 551.8565 555.4565 557.45809 559.45968 563.4628 565.0612 569.0644 571.066 575.27078 577.27236 581.2755 583.2771 587.2803 591.28347 593.681 595.6826 599.6858 601.2842 605.28738 609.2905 611.2921 615.2953 616.8937 618.89529 622.49526">100% separate RWH pit + 4" overflow exhaust to street storm drain + compost bin + 3 earthing pits.</tspan></text>
+</svg>
