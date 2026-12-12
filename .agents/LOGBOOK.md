@@ -821,3 +821,16 @@
   - Replaced duplicate `INV-BAT-1F` pill box with one crisp `5'-6" × 2'-0"` exterior box + borderless leader label.
 - **`Page 3` (`pdf_sync.py` & `outputs/plans/svg/page03_roof_solar_plan.svg`):**
   - Removed stale rear-right `MS-STAIR Behind F-R6` staircase & synced Legend Row 4 to `[F-L1]` over `R9`.
+
+---
+
+## 2026-12-13 04:07 IST — Enforced Professional Drawing Terminology & Misplaced-Label Audit Across PDF (`Section 1D`)
+
+### User Directive
+- Add project instructions requiring an audit for misplaced labels and banning conversational/chat phrases from all drawings and captions.
+
+### Changes Applied
+- **Agent Rule (`labeling_dimensions_and_git_sop.md` Section 1D):** Banned conversational/revision phrases (`"blast-safe"`, `"zero roaches"`, `"awkward step-backs"`, `"no POP"`, `"removed"`, `"reverted"`, `"unblocked"`, `"per floor map"`, `"under stair"`) and mandated a visual PNG placement audit before commit.
+- **PDF & SVG Cleanup (`pdf_sync.py`):**
+  - **`Page 1`:** Removed stale `"under stair"` from `D6 (3'-0")`, shifted `Street` utility labels right of vertical kitchen sullage pipe (`x=232`) with clean box clearances, and replaced casual text with `"Odor/Pest Isolated"`, `"2-Turn Stair @ D9"`, and municipal street specs.
+  - **`Page 2`, `Page 3`, `Page 7`, `Page 11`, `Page 15`, `Page 17`:** Updated all labels, bottom engineering notes, transfer-beam boxes, and render captions to formal contractor-ready architectural language.

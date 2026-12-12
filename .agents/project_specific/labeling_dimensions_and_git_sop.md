@@ -23,6 +23,12 @@ All generated deliverables MUST live cleanly under `outputs/` (with PDF page pre
 
 ---
 
+## 1D. Professional Architectural Terminology & Misplaced-Label Audit
+- **Zero Conversational or Revision Phrases:** Drawings, legends, schedules, and render captions are contractor-facing engineering documents — **never** include casual chat idioms, emotional phrasing, or discussion diff history (`"blast-safe"`, `"zero roaches"`, `"awkward step-backs"`, `"no POP"`, `"removed"`, `"reverted"`, `"unblocked"`, `"per floor map"`, `"removes w/ zero cuts"`). Use crisp architectural/IS-code terms (`"Ventilated Outdoor Enclosure"`, `"Odor/Pest-Isolated Gully Trap"`, `"0\" Slab-Flush Concealed Band"`, `"Single Entry Door D9 (3'-6\")"`, `"Demountable Multi-Track Opening"`).
+- **Mandatory Visual Label Placement Audit:** Render modified PDF/SVG pages to PNG and inspect **every label, pill, legend row, street utility callout, and dimension line** via `read_file` to catch overlaps, shifted leaders, clipped glyphs (`?`), or stray text before committing.
+
+---
+
 ## 2. Structured Project Docs & PDF Synchronization
 Maintain clean Markdown knowledge files inside `docs/` and update the PDF in lockstep:
 - `docs/PROJECT_FAQ.md`: Every architectural, structural beam/cost, plumbing, greywater, and electrical FAQ resolved during design discussions.

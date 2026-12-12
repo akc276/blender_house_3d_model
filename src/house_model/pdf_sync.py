@@ -239,6 +239,19 @@ def _fix_page1(page: pymupdf.Page) -> None:
         color=SLATE_TEXT,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
+    # Remove stale "under stair" tag from D6 pill inside R4 Back Bedroom (stairs are in R9)
+    _redact_text_rect(page, pymupdf.Rect(296.0, 375.0, 348.0, 400.0))
+    page.draw_rect(pymupdf.Rect(296.0, 375.0, 348.0, 400.0), color=None, fill=(0.937, 0.965, 1.0))
+    _draw_pill(
+        page,
+        pymupdf.Rect(299.0, 381.0, 344.0, 391.5),
+        "D6 (3'-0\")",
+        DOOR_AMBER,
+        DOOR_AMBER,
+        fill_col=WHITE,
+        fontsize=5.8,
+    )
+
     # Compact 2-Turn Stair box (X=14..98", Y=256..324") — Faces D9 East, Parallel to W4 Window, LPG/Utility Below!
     st_x0, st_x_w1, st_x1 = px(14.0), px(44.0), px(98.0)
     st_y_s0, st_y_mid, st_y_n1 = py(256.0), py(290.0), py(324.0)
@@ -256,7 +269,7 @@ def _fix_page1(page: pymupdf.Page) -> None:
     page.draw_line(pymupdf.Point(st_x1 - 3.0, 0.5 * (st_y_n1 + st_y_mid)), pymupdf.Point(st_x_w1 + 4.0, 0.5 * (st_y_n1 + st_y_mid)), color=RED_DARK, width=0.9)
     page.insert_textbox(
         pymupdf.Rect(st_x0, st_y_s0 + 2.5, st_x1 + 10.0, st_y_s0 + 18.0),
-        "<- UP (FACES D9, PARALLEL W4)\nCABINET & LPG BELOW",
+        "<- UP (2-TURN @ D9)\nLPG / UTILITY BELOW",
         fontname="hebo",
         fontsize=4.9,
         color=RED_DARK,
@@ -264,7 +277,7 @@ def _fix_page1(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(214.0, 745.0, 328.0, 815.0),
-        "[R9] Driveway\n(20'-0\"×9'-6\" Clear\nSUV/Car Parking +\nStair Facing D9)",
+        "[R9] Driveway\n(20'-0\"×9'-6\" Clear\nCar Parking +\n2-Turn Stair @ D9)",
         fontname="hebo",
         fontsize=6.5,
         color=SLATE_TEXT,
@@ -314,7 +327,7 @@ def _fix_page1(page: pymupdf.Page) -> None:
     page.insert_text(pymupdf.Point(254.0, 1148.0), "5'-5\" × 12'-0\"", fontname="hebo", fontsize=7.6, color=SLATE_TEXT)
 
     _redact_text_rect(page, pymupdf.Rect(76.0, 1221.0, 250.0, 1238.0))
-    page.insert_text(pymupdf.Point(78.6, 1233.0), "R9  Driveway (Stair @ D9 / // W4)", fontname="hebo", fontsize=7.6, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(78.6, 1233.0), "R9  Driveway (2-Turn Stair @ D9)", fontname="hebo", fontsize=7.6, color=SLATE_TEXT)
 
     _redact_text_rect(page, pymupdf.Rect(464.0, 1108.0, 800.0, 1124.0))
     page.insert_text(pymupdf.Point(465.8, 1120.0), "Walled Almirah - R6 Back Bedroom (R)", fontname="hebo", fontsize=7.5, color=SLATE_TEXT)
@@ -326,29 +339,28 @@ def _fix_page1(page: pymupdf.Page) -> None:
     _redact_text_rect(page, pymupdf.Rect(46.0, 1423.0, 790.0, 1441.0))
     page.insert_text(
         pymupdf.Point(49.0, 1435.5),
-        "All 5 rows sum to 33'-3\" (399\") exact; depth sums to 60'-0\" (720\") exact. R9 Stair faces D9 (// W4); R5 open -> D5; R6 D7 unblocked; Street Inlet/Sewer shown.",
+        "Overall Grid: 33'-3\" (399\") W × 60'-0\" (720\") D exact. R9 2-Turn Stair @ D9; R5 Open Alcove -> D5 (4'-0\"); Municipal Street Water & Sewer Shown.",
         fontname="helv",
-        fontsize=7.3,
+        fontsize=7.2,
         color=GREEN_DARK,
     )
 
-    # 6. G0 Street Water Inlet + Sewage Outlet + Roach-Proof Separate Kitchen Sullage Route (Street Strip y=980..1009, below 0-5-10 scale bar!)
-    _redact_text_rect(page, pymupdf.Rect(160.0, 979.0, 635.0, 1011.0))
-    page.draw_rect(pymupdf.Rect(188.0, 980.0, 628.0, 1009.0), color=CARD_BORDER, fill=(241 / 255, 245 / 255, 249 / 255), width=0.7)
-    # Blue Municipal Water Inlet from Left (-X) feeding UGWT-1 (x=427..530)
-    page.draw_line(pymupdf.Point(190.0, 986.5), pymupdf.Point(460.0, 986.5), color=SOLAR_BLUE, width=1.4)
-    page.draw_line(pymupdf.Point(460.0, 986.5), pymupdf.Point(460.0, 900.0), color=SOLAR_BLUE, width=1.2, dashes="[3 2]")
-    page.insert_text(pymupdf.Point(194.0, 984.8), "<- WATER INLET (1\" Municipal -> UGWT-1)", fontname="hebo", fontsize=5.2, color=SOLAR_BLUE)
-    # Brown/Red Main Street Sewage Outlet (6" Sewer flowing East->West exiting Left -X) + MH-1 + Separate Kitchen Grease/Gully Trap!
+    # 6. G0 Street Water Inlet + Sewage Outlet + Exterior Kitchen Sullage Route (clean clearances: labels start x=232 right of vertical line!)
+    _redact_text_rect(page, pymupdf.Rect(160.0, 976.0, 635.0, 1018.0))
+    page.draw_rect(pymupdf.Rect(188.0, 978.0, 628.0, 1015.0), color=CARD_BORDER, fill=(241 / 255, 245 / 255, 249 / 255), width=0.7)
+    # Blue Municipal Water Inlet from Left (-X) feeding UGWT-1
+    page.draw_line(pymupdf.Point(190.0, 985.5), pymupdf.Point(460.0, 985.5), color=SOLAR_BLUE, width=1.4)
+    page.draw_line(pymupdf.Point(460.0, 985.5), pymupdf.Point(460.0, 900.0), color=SOLAR_BLUE, width=1.2, dashes="[3 2]")
+    page.insert_text(pymupdf.Point(232.0, 984.0), "<- MUNICIPAL WATER INLET (1\" Main -> UGWT-1)", fontname="hebo", fontsize=5.1, color=SOLAR_BLUE)
+    # Main 6" Street Sewer Outlet + MH-1 + Exterior Kitchen Grease/Gully Trap
     page.draw_line(pymupdf.Point(190.0, 999.0), pymupdf.Point(604.0, 999.0), color=RED_DARK, width=1.6)
     page.draw_rect(pymupdf.Rect(216.0, 994.5, 226.0, 1003.5), color=RED_DARK, fill=TEAK_LIGHT, width=0.9)
-    page.insert_text(pymupdf.Point(229.0, 997.5), "MH-1  <- 6\" STREET SEWER OUTLET (Flows W to Main)  <-  R13/OW2 IC Stack", fontname="hebo", fontsize=5.1, color=RED_DARK)
+    page.insert_text(pymupdf.Point(232.0, 997.5), "MH-1  <- 6\" STREET SEWER OUTLET (Flows W to Main)  <-  R13/OW2 IC Stack", fontname="hebo", fontsize=5.0, color=RED_DARK)
     page.draw_line(pymupdf.Point(598.0, 999.0), pymupdf.Point(598.0, 912.0), color=RED_DARK, width=1.1, dashes="[3 2]")
-    # Roach-proof R7 Kitchen external sullage line down left R9 side wall -> External Grease Trap + Water-Seal Gully Trap -> MH-1!
     page.draw_line(pymupdf.Point(213.0, 560.0), pymupdf.Point(213.0, 946.0), color=(180 / 255, 83 / 255, 9 / 255), width=1.0, dashes="[4 2]")
     page.draw_rect(pymupdf.Rect(208.0, 568.0, 218.0, 578.0), color=(180 / 255, 83 / 255, 9 / 255), fill=WHITE, width=0.7)
     page.draw_line(pymupdf.Point(213.0, 946.0), pymupdf.Point(221.0, 994.5), color=(180 / 255, 83 / 255, 9 / 255), width=1.0, dashes="[4 2]")
-    page.insert_text(pymupdf.Point(228.0, 1006.8), "Kitchen Greywater: Separate R9 Wall Line + Ext. Grease/Gully Trap -> MH-1 (Zero Roaches Inside!)", fontname="hebo", fontsize=4.9, color=(154 / 255, 52 / 255, 18 / 255))
+    page.insert_text(pymupdf.Point(232.0, 1011.2), "R7/F-R7 Sullage: Dedicated Exterior Line -> Grease & Water-Seal Gully Trap -> MH-1 (Odor/Pest Isolated)", fontname="hebo", fontsize=4.8, color=(154 / 255, 52 / 255, 18 / 255))
 
 
 def _fix_page2(page: pymupdf.Page) -> None:
@@ -363,12 +375,26 @@ def _fix_page2(page: pymupdf.Page) -> None:
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
 
-    _redact_text_rect(page, pymupdf.Rect(40.0, 1400.0, 780.0, 1423.0))
+    _redact_text_rect(page, pymupdf.Rect(40.0, 1378.0, 780.0, 1446.0))
+    page.insert_text(
+        pymupdf.Point(44.5, 1394.0),
+        "FIRST FLOOR STRUCTURAL, ARCHITECTURAL & MEP ENGINEERING NOTES:",
+        fontname="hebo",
+        fontsize=7.6,
+        color=GREEN_DARK,
+    )
     page.insert_text(
         pymupdf.Point(44.5, 1416.0),
-        "1. Wall Load Path + Transfer Beams (TB-1/2/3): Primary 9\" walls sit on GF beams; aligned 4.5\" AAC walls (F-L1 & F-R6) rest on 1F RCC Transfer Beams (Page 7) - zero point loads.",
+        "1. Structural Frame: Primary 9\" walls stack over GF gridlines (G-3/G-4/G-5/G-C/OW2/OW4); light 4.5\" AAC partitions rest on slab-flush bands (Page 7).",
         fontname="helv",
-        fontsize=7.3,
+        fontsize=7.2,
+        color=GREEN_DARK,
+    )
+    page.insert_text(
+        pymupdf.Point(44.5, 1438.0),
+        "2. Aligned Front Envelope: Flush [F-R7] + [F-L1] + [F-ST] front wing paired with F-D7 (6'-0\") sliding glass portal opening onto sunny F-T1 terrace.",
+        fontname="helv",
+        fontsize=7.2,
         color=GREEN_DARK,
     )
 
@@ -562,7 +588,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
         _draw_pill(page, pymupdf.Rect(px2(64.0), st_y_out + 2.5, px2(106.0), st_y_out + 12.5), "F-V3 (2'-10\")", (3 / 255, 105 / 255, 161 / 255), (3 / 255, 105 / 255, 161 / 255), fontsize=4.8)
         page.draw_rect(pymupdf.Rect(px2(18.0), st_y_in, px2(54.0), st_y_out), color=(194 / 255, 65 / 255, 12 / 255), fill=(254 / 255, 215 / 255, 170 / 255), width=0.8)
         _draw_pill(page, pymupdf.Rect(px2(15.0), st_y_out + 2.5, px2(60.0), st_y_out + 12.5), "LPG-1F (Out)", (194 / 255, 65 / 255, 12 / 255), (194 / 255, 65 / 255, 12 / 255), fill_col=(1.0, 247 / 255, 237 / 255), fontsize=4.8)
-        page.insert_textbox(pymupdf.Rect(fl_x0 + 3.0, fl_y_so + 34.0, fl_x1 - 3.0, st_y_in - 2.0), "[F-ST] STORE ROOM\n9'-6\" W × 6'-6\" D (61.8 sf)\n4.5\" AAC on TB-C4C5 (0\" Drop, No POP)", fontname="hebo", fontsize=5.2, color=(91 / 255, 33 / 255, 182 / 255), align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(fl_x0 + 3.0, fl_y_so + 34.0, fl_x1 - 3.0, st_y_in - 2.0), "[F-ST] STORE ROOM\n9'-6\" W × 6'-6\" D (61.8 sf)\n4.5\" AAC on TB-C4C5 (0\" Slab-Flush)", fontname="hebo", fontsize=5.2, color=(91 / 255, 33 / 255, 182 / 255), align=pymupdf.TEXT_ALIGN_CENTER)
         st_x0, st_xw, st_x1 = px2(14.0), px2(44.0), px2(98.0)
         st_yn, st_ym, st_ys = py2(324.0), py2(290.0), py2(256.0)
         page.draw_rect(pymupdf.Rect(st_x0, st_yn, st_x1, st_ys), color=RED_DARK, fill=OHT_BLUE, width=1.1)
@@ -576,7 +602,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
         # INV-BAT-1F: ONE clean weatherproof box OUTSIDE [F-ST] East Wall (X=137..161", Y=120..186", >=8' from LPG-1F!) — NO duplicate pill box!
         page.draw_rect(pymupdf.Rect(px2(137.0), py2(186.0), px2(161.0), py2(120.0)), color=RED_DARK, fill=(1.0, 237 / 255, 213 / 255), width=1.0)
         page.insert_textbox(pymupdf.Rect(px2(137.5), py2(184.0), px2(160.5), py2(122.0)), "INV\n+BAT\n(Out)\n5.5'×\n2.0'", fontname="hebo", fontsize=4.6, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(px2(163.0), py2(170.0), px2(236.0), py2(138.0)), "<- INV-BAT-1F (Out)\n5'-6\"×2'-0\"×6'-6\"H\nBlast-Safe + Chhajja", fontname="hebo", fontsize=4.6, color=RED_DARK, align=pymupdf.TEXT_ALIGN_LEFT)
+        page.insert_textbox(pymupdf.Rect(px2(163.0), py2(170.0), px2(236.0), py2(138.0)), "<- INV-BAT-1F (Ext.)\n5'-6\"×2'-0\"×6'-6\"H\nVentilated Outdoor Hood", fontname="hebo", fontsize=4.6, color=RED_DARK, align=pymupdf.TEXT_ALIGN_LEFT)
 
         page.insert_textbox(pymupdf.Rect(216.0, 835.0, 326.0, 862.0), "(F-T1 Left: 9'-6\"×8'-6\" Clear)", fontname="helv", fontsize=5.8, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(374.0, 692.0, 462.0, 728.0), "FUTURE Study\n(FUT-R10: 7'-11\"×14')", fontname="helv", fontsize=6.0, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
@@ -602,14 +628,14 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.insert_text(pymupdf.Point(330.0, 1273.0), "6'-6\"×1'-10\"×10'-0\" H", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(464.0, 1265.0, 810.0, 1288.0))
         page.insert_text(pymupdf.Point(465.8, 1280.0), "MS-STAIR Stacked in [F-L1] Shed", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
-        page.insert_text(pymupdf.Point(672.0, 1280.0), "Over R9 (Blast-Safe Ext. Inv/Bat)", fontname="hebo", fontsize=6.8, color=DARK_SLATE)
+        page.insert_text(pymupdf.Point(672.0, 1280.0), "Over R9 (Ext. INV-BAT-1F Cab)", fontname="hebo", fontsize=6.8, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(464.0, 1295.0, 810.0, 1315.0))
-        page.insert_text(pymupdf.Point(465.8, 1307.0), "F-D7 Wide Glass Slider (Removes w/ Zero Cuts!)", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(465.8, 1307.0), "F-D7 Wide Glass Slider (Demountable Frame)", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(710.0, 1307.0), "6'-0\" W × 7'-0\" H", fontname="hebo", fontsize=7.2, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(40.0, 1446.0, 780.0, 1468.0))
         page.insert_text(
             pymupdf.Point(44.5, 1460.0),
-            "3. Zero-Drop No-POP Build: F-ST South (G-2: C4-C5) & F-L1 use 4.5\" AAC on 18\"×6\" flush slab bands (0\" drop); F-R6 WC stacks 100% over G0 R3!",
+            "3. Slab-Flush Support (0\" Drop Soffit): F-ST (G-2: C4-C5) & F-L1 use 4.5\" AAC on 18\"×6\" slab-flush bands; F-R6 WC core stacks over G0 R3.",
             fontname="helv",
             fontsize=6.8,
             color=GREEN_DARK,
@@ -687,7 +713,7 @@ def _fix_page3(page: pymupdf.Page) -> None:
     _redact_text_rect(page, pymupdf.Rect(350.0, 1061.0, 775.0, 1086.0))
     page.insert_textbox(
         pymupdf.Rect(352.0, 1062.0, 770.0, 1086.0),
-        "Mounted on G+1 Upper Chhat (28 deg True South (+Y) tilt for Bhiwani 28.8 deg N, zero Dec 21 noon shading) + 8 kW Inv & 8(+4) Bat Cab mounted OUTSIDE [F-ST] East wall (blast-safe, shaded hood).",
+        "Mounted on G+1 Upper Chhat (28 deg True South (+Y) tilt for Bhiwani 28.8 deg N, zero Dec 21 noon shading) + 8 kW Inv & 8(+4) Bat Cab mounted outside [F-ST] East wall (ventilated outdoor weatherproof hood).",
         fontname="helv",
         fontsize=7.2,
         color=SLATE_TEXT,
@@ -722,7 +748,7 @@ def _fix_page7(page: pymupdf.Page) -> None:
     page.draw_rect(pymupdf.Rect(370.0, 488.0, 606.0, 505.0), color=None, fill=WHITE)
     _redact_text_rect(page, pymupdf.Rect(405.0, 440.0, 535.0, 468.0))
     page.insert_textbox(pymupdf.Rect(402.0, 442.0, 535.0, 466.0), "20'-8\" Hall Span\n(9\"×18\" Heavy Beams HB2/HB3)", fontname="hebo", fontsize=6.0, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-    # Draw TB-L1 (18"x6" flush band @ Y=193") + TB-C4C5 (18"x6" flush slab band @ G-2 C4-C5 for F-ST -> 0" drop even WITHOUT POP!)
+    # Draw TB-L1 (18"x6" flush band @ Y=193") + TB-C4C5 (18"x6" flush slab band @ G-2 C4-C5 for F-ST -> 0" drop soffit)
     _redact_text_rect(page, pymupdf.Rect(245.0, 545.0, 362.0, 563.0))
     page.draw_line(pymupdf.Point(250.0, 610.0), pymupdf.Point(364.0, 610.0), color=RED_DARK, width=2.2)
     page.draw_line(pymupdf.Point(250.0, 560.0), pymupdf.Point(364.0, 560.0), color=RED_DARK, width=2.2)
@@ -735,23 +761,23 @@ def _fix_page7(page: pymupdf.Page) -> None:
     page.draw_rect(pymupdf.Rect(74.0, 1444.0, 430.0, 1484.0), color=None, fill=(1.0, 245 / 255, 245 / 255))
     page.insert_text(
         pymupdf.Point(79.0, 1455.5),
-        "G0 CEILING BEAM & NO-POP AUDIT (0\" Visible Drop Beams Across R9/Hall):",
+        "G0 SLAB & TRANSFER BEAM SPECIFICATION (ZERO-DROP SOFFIT):",
         fontname="hebo",
-        fontsize=6.6,
+        fontsize=6.5,
         color=RED_DARK,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1465.5),
-        "1. Master Bed/Wardrobe/Bath sit on G-3/G-4/G-5/G-C/OW2 -> ELIMINATES old TB-1/2/3 (48' beams)!",
+        "1. Primary 1F walls ([F-H1], [F-DR], [F-R6], [F-R7]) stack directly on GF grid beams (G-3/G-4/G-5/G-C/OW2).",
         fontname="helv",
-        fontsize=6.2,
+        fontsize=6.1,
         color=SLATE_TEXT,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1475.5),
-        "2. F-ST (G-2 C4-C5) & F-L1 use 4.5\" AAC + 18\"×6\" flush slab bands inside 6\" RCC slab -> 0\" Drop (No POP!).",
+        "2. [F-ST] (G-2: C4-C5) & [F-L1] use 4.5\" AAC walls on 18\"×6\" slab-flush bands (0\" drop below slab soffit).",
         fontname="helv",
-        fontsize=6.2,
+        fontsize=6.1,
         color=SLATE_TEXT,
     )
 
@@ -1021,11 +1047,11 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
 
     rows = [
         ("Street Crown -> Driveway -> Flat GF", "+0'-0\" -> +1'-0\" (0 Steps)", "Barrier-free flat +1'-0\" GF/Porch/D8/Garden; R9 3-turn stair @ W4 + D9 only; Bullnose ramps G1 & G2."),
-        ("Ground Floor (12'-6\" F2F)", "+1'-0\" to +13'-6\" (10'-0\" POP)", "12'-1\" soffit (25\" POP+HVAC plenum); R5 open to R8 -> wide 4'-0\" D5; R6 D7 unblocked + 6'-6\" Alm_R6."),
-        ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-L1 (14'-8\" flush w/ F-R6); F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing + R9 stair cutout rain hood."),
+        ("Ground Floor (12'-6\" F2F)", "+1'-0\" to +13'-6\" (10'-0\" POP)", "12'-1\" soffit (25\" HVAC/services plenum); R5 open alcoves to R8 -> wide 4'-0\" D5; R6 D7 (3'-0\") + 6'-6\" Alm_R6."),
+        ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-L1 + F-ST (9'-6\"×6'-6\"); F-H1 w/ F-D7 6'-0\" slider; F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing."),
         ("OHT-1 & SWH-1 (LEFT Rear)", "+26'-0\" to +33'-10\" Top", "OHT-1 (2,500 L curved arched RCC roof) + SWH-1 (300 LPD, 32° True South) side-by-side on LEFT."),
         ("7.7 kWp Solar PV + Front Screen", "+26'-0\" to +30'-10\" Parapet", "14×550 Wp panels at 28° True South (+Y, Bhiwani 28.8°N), cleanly screened behind 4'-10\" grooved parapet."),
-        ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-ST)", "MS-STAIR stacked over R9 shaft in [F-L1]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) outside [F-ST] East wall (blast-safe)."),
+        ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-ST)", "MS-STAIR stacked over R9 shaft in [F-L1]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) outside [F-ST] East wall (ventilated outdoor hood)."),
     ]
     for idx, (c1, c2, c3) in enumerate(rows):
         ry0 = tbl_y + hdr_h + idx * row_h
@@ -1183,13 +1209,13 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
     _draw_two_render_page(
         p15,
         "PAGE 15: SYNCED BLENDER 3D RENDERS - VIEW 4: R9 3-TURN STAIR @ W4 & SINGLE D9 DOOR",
-        "Compact 3-Turn Staircase Starting Adjacent to W4  |  17'-8\"×9'-6\" SUV Car Parking  |  D13 Removed (D9 Only)",
+        "Compact 3-Turn Staircase Starting Adjacent to W4  |  17'-8\"×9'-6\" Car Parking  |  Single Entry Door D9 (3'-6\")",
         "VIEW 4A (CLEAN) - R9 3-TURN STAIR @ W4, 17'-8\" CLEAR CAR PARKING, SINGLE D9 DOOR & R7 CHIMNEY",
         rdir / "page15_view4a_driveway_entry.png",
         "Eye-level entry inside G1 looking North into R9 Driveway: shows the compact 3-turn (4-flight, 20×7.5\") staircase starting right beside W4 kitchen window (leaving 17'-8\"×9'-6\" full-width SUV parking in front + 30\" side aisle to single D9 door), walled LPG-R7 bay, MDB/EV point, and NE R7 6\" chimney cowl.",
         "VIEW 4B (LABELED) - CONTRACTOR DIMENSIONED R9 3-TURN STAIRCASE & 17'-8\" PARKING BAY",
         rdir / "page15_view4b_driveway_entry_labeled.png",
-        "Contractor-labeled driveway view marking 3-turn stair @ W4 (17'-8\" clear car parking), single driveway door D9 (D13 removed per floor map), R7 6\" chimney cowl (+8'-7\"), W4 (4'-0\"), LPG-R7 bay, MDB + Net Meter + EV 16A pier, and W5 (4'-0\").",
+        "Contractor-labeled driveway view marking 3-turn stair @ W4 (17'-8\" clear car parking), single driveway door D9 (3'-6\"), R7 6\" chimney cowl (+8'-7\"), W4 (4'-0\"), LPG-R7 bay, MDB + Net Meter + EV 16A pier, and W5 (4'-0\").",
     )
 
     _draw_two_render_page(
@@ -1206,11 +1232,11 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
 
     _draw_two_render_page(
         p17,
-        "PAGE 17: SYNCED BLENDER 3D RENDERS - VIEW 6: R6 BEDROOM UNBLOCKED D7 & ORIGINAL ALMIRAH",
-        "Alm_R6 Reverted to Original IW2 South Wall (6'-6\"×2'-0\"×10'H) Clear East of Unblocked D7 Doorway",
-        "VIEW 6 (CLEAN) - R6 BEDROOM (12'-0\"×12'-0\") LOOKING SOUTH AT UNBLOCKED D7 (3'-0\") & ORIGINAL ALMIRAH",
+        "PAGE 17: SYNCED BLENDER 3D RENDERS - VIEW 6: R6 BEDROOM (12'-0\"×12'-0\") D7 & FLUSH ALMIRAH",
+        "Alm_R6 Built-in Flush on IW2 South Wall (6'-6\"×2'-0\"×10'H) East of D7 (3'-0\") Doorway",
+        "VIEW 6 (CLEAN) - R6 BEDROOM (12'-0\"×12'-0\") LOOKING SOUTH AT D7 (3'-0\") & IW2 FLUSH ALMIRAH",
         rdir / "page17_view6_r6_tv_almirah.png",
-        "Interior render of R6 Bedroom (12'-0\"×12'-0\"): Bed_R6 restored to North wall facing South; D7 (3'-0\") reverted to original X=248..284\" completely unblocked; and 6'-6\"×2'-0\"×10'-0\"H flush Alm_R6 reverted to its original IW2 South wall position east of D7.",
+        "Interior render of R6 Bedroom (12'-0\"×12'-0\"): Bed_R6 centered on North wall facing South; D7 (3'-0\" clear at X=248..284\"); and 6'-6\"×2'-0\"×10'-0\"H flush Alm_R6 built into IW2 South wall east of D7.",
     )
 
     with tempfile.NamedTemporaryFile(dir=pdf_p.parent, suffix=".pdf", delete=False) as tmp:
