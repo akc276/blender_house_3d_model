@@ -804,3 +804,20 @@
   - Placed weatherproof louvered **`INV-BAT-1F (Out)`** (`5'-6" W × 2'-0" D × 6'-6" H`, `X=137..161"`, `Y=120..186"`) on `[F-ST]` exterior East wall (`IW10` vertical conduit spine to `G0 MDB`, `>=8'-0"` around fire-wall corner from `LPG-1F (Out)` on South wall, shaded by `2'-6"` RCC chhajja).
 - **`Page 3` & `Page 11` (`pdf_sync.py` + `outputs/plans/svg/`):** Updated Row 1 Solar note & Page 11 elevation table row 6.
 - **Docs & Rules:** Updated `docs/PROJECT_FAQ.md` and `.agents/project_specific/synced_mep_and_plumbing_standards.md`.
+
+---
+
+## 2026-12-13 04:02 IST — Unified `G0`/`G+1` Door Swing CAD Style, Fixed `INV-BAT-1F` Visual Duplicate & Added `1C` Drafting Rule
+
+### User Directives
+1. Fix visual appearance of two `Inv+Bat` boxes on `Page 2` (duplicate bordered pill beside cabinet box).
+2. Enforce identical `G0` swing-door & sliding-door CAD symbols across `G+1` (`Page 2`).
+3. Codify strict anti-drift CAD drafting rules in `.agents/` so this cannot recur.
+
+### Changes Applied
+- **Agent Rule (`labeling_dimensions_and_git_sop.md` Section 1C):** Mandated uniform swing-door helper (`G0 == G+1`), dual-track slider symbol, one-footprint-one-box rule (borderless leader text instead of duplicate callout boxes), and cross-sheet stale-text sweeps.
+- **`Page 2` (`pdf_sync.py` & `outputs/plans/svg/page02_first_floor_plan.svg`):**
+  - Added `_draw_swing_door` (1.5pt `#B45309` leaf + 90° quarter-circle swing arc) to **`F-D4`, `F-D5`, `F-D6`, `F-D8`, `F-D9`, `F-D10`**, plus `_draw_sliding_door` 2-track glass panels for **`F-D7`**.
+  - Replaced duplicate `INV-BAT-1F` pill box with one crisp `5'-6" × 2'-0"` exterior box + borderless leader label.
+- **`Page 3` (`pdf_sync.py` & `outputs/plans/svg/page03_roof_solar_plan.svg`):**
+  - Removed stale rear-right `MS-STAIR Behind F-R6` staircase & synced Legend Row 4 to `[F-L1]` over `R9`.

@@ -16,6 +16,13 @@ All generated deliverables MUST live cleanly under `outputs/` (with PDF page pre
 
 ---
 
+## 1C. Identical CAD Drafting Style & Single-Object Rule Across All Floors
+- **Uniform Door & Slider Symbol Standard (`G0 == G+1`):** Every swing door on every floor (`D1..D14`, `F-D4..F-D10`) MUST use the exact same shared helper (`#FFFBEB` wall cutout + `1.4pt` `#B45309` perpendicular leaf + solid `0.9pt` 90° quarter-circle swing arc into the room). Every sliding glass door (`F-D7`) MUST render overlapping dual slider panes. Never draw bare rectangular gaps without swing arcs.
+- **One Footprint = One Visual Box (`No Duplicate Callout Boxes`):** Never place a large bordered/colored pill box beside a physical equipment rectangle (`INV-BAT-1F`, `LPG`, `OHT-1`, `SWH-1`, `UGWT-1`) where it looks like two units. Put the label inside the single scaled box or use plain borderless text/leader line.
+- **Cross-Sheet Stale Sweep & Visual PNG Audit:** Whenever any component moves (`INV-BAT-1F`, `MS-STAIR`, `F-ST`), remove/redact all prior silhouettes and old legend text across Pages 1–7 & 11, and visually inspect rendered page PNGs (`read_file`) before committing.
+
+---
+
 ## 2. Structured Project Docs & PDF Synchronization
 Maintain clean Markdown knowledge files inside `docs/` and update the PDF in lockstep:
 - `docs/PROJECT_FAQ.md`: Every architectural, structural beam/cost, plumbing, greywater, and electrical FAQ resolved during design discussions.
