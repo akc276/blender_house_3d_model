@@ -32,7 +32,7 @@ This repository uses a **Two-Tier Agent Customization System**:
 
 ## Agent Precedence & Maintenance SOP
 1. **Generic Rules Primacy:** Global agent standards in `global_agent_standards/AGENTS.md` define core agent behavior and must never be overridden by project code.
-2. **Knowledge-Graph Traversal Mandatory:** Before modifying any floor, wall, utility, or script, check [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md) and update every downstream dependent sheet, legend, future plan (`FUT-*`), doc, SVG, and elevation.
+2. **Knowledge-Graph Traversal & Living Updates Mandatory:** Before modifying any floor, wall, utility, camera, or script, check [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md) and update every downstream dependent sheet, legend, future plan (`FUT-*`), doc, SVG, and elevation. Whenever new rooms, beams, cameras, scripts, or dependencies are introduced, **update `docs/KNOWLEDGE_GRAPH.md` in the same change** so the graph never goes stale.
 3. **Preserve User Directives:** Never alter core user design constraints without explicit user approval first.
 4. **Commit Every Change Locally (`Never Push`):** Run `pytest` and commit every completed change locally (`git add` + `git commit`). NEVER run `git push`.
 5. **No Hardcoded Absolute Paths:** Never hardcode user-specific absolute paths in version-controlled markdown or code files.

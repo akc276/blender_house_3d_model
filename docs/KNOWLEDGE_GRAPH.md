@@ -13,11 +13,13 @@ flowchart TD
     G0_WALL --> G1_ACT["1F Active Built Rooms & Walls (Page 2: F-H1, F-DR, F-R6, F-R7, F-L1, F-ST)"]
 
     G1_ACT --> G1_FUT["1F Phase-2 Future Plan & Area Legend (Page 2 FUT-*, FUTURE_PLAN_ROADMAP.md)"]
-    G1_ACT --> BEAMS["0-Drop Slab-Flush Bands & Beams (Page 7: TB-L1, TB-C4C5)"]
+    G1_ACT --> BEAMS["1F Wall Support Beams (Page 7: TB-C4C5, TB-L1, TB-POCK, TB-GAL, TB-DR)"]
     G1_ACT --> CHHAT["+26'-0 Built Chhat Roof Polygon (Page 3)"]
-    G1_ACT --> ELEV["North Front Elevation (Page 11)"]
+    G1_ACT --> ELEV["North Front Elevation (Page 11 - Optional Vector Datum Sheet)"]
+    G1_ACT --> MEP2["MEP 2: Electrical, LAN & PoE CCTV (Page 6: CAM1..4,6; 5 Nos.)"]
+    G0 --> MEP2
 
-    CHHAT --> ROOF_EQ["Rooftop Utilities & Solar Shading (Page 3: OHT-1, SWH-1, LA, MS-STAIR, 14x PV)"]
+    CHHAT --> ROOF_EQ["Rooftop Utilities & Compact Solar (Page 3: OHT-1, SWH-1, LA, MS-STAIR, 13x East PV)"]
     ROOF_EQ --> MEP_VERT["Vertical Stacks, OW2 Shaft & LA->E1 Earthing (Page 5, Page 6, FAQ, SOP)"]
     ROOF_EQ --> ELEV
 
@@ -47,9 +49,11 @@ flowchart TD
 | Changed Node | Mandatory Downstream Targets to Check & Update |
 | :--- | :--- |
 | **`G0` Room, Wall, Door or Street Utility** (`Page 1`, `dimensions.py`) | 1. **`Page 1`** (`D*`/`W*` swing arcs via `_draw_swing_door`, Room Legend, Street Water/Sewer strip)<br>2. **`Page 5` & `Page 6`** (`MEP1` Plumbing/Sullage slopes, `MEP2` Electrical/LAN)<br>3. **`Page 7`** (`C1..C23` column grid & heavy beams `HB1..HB3`)<br>4. **`Page 2`** (aligned `1F` stacking walls, `F-R6` WC over `R3`, `[F-L1]/[F-ST]` over `R9`)<br>5. **`Page 11`** (`Elevation`) & **`Blender 3D`** (`builder.py`, `cad_export.py`) |
-| **`G+1` Active Room, Wall, Door or Window** (`Page 2`) | 1. **`Page 2` Active Floor & Left Legend** (Section `1E` 5-layer CAD Z-order, `F-D*` dashed swing arcs, `L`-legs dimensioned)<br>2. **`Page 2` Future Expansion (`FUT-*`) & Right Legend** (deduct built areas like `F-ST`/`F-R6 WC`, check dashed `FUT-*` overlap & future door/utility impact)<br>3. **`Page 3` Built `+26'-0"` Chhat Roof Polygon** (recompute exact roof boundary from Page 2 active walls — zero floating tanks/PV!)<br>4. **`Page 7` Beam Audit** (verify wall-on-wall stacking or slab-flush bands `TB-L1` / `TB-C4C5`)<br>5. **`Page 11` Front Elevation** + **`docs/FUTURE_PLAN_ROADMAP.md`** + **`outputs/plans/svg/page02,03,07,11_*.svg`** |
+| **`G+1` Active Room, Wall, Door or Window** (`Page 2`) | 1. **`Page 2` Active Floor & Left Legend** (Section `1E` 5-layer CAD Z-order, `F-D*` dashed swing arcs, `L`-legs dimensioned)<br>2. **`Page 2` Future Expansion (`FUT-*`) & Right Legend** (deduct built areas like `F-ST`/`F-R6 WC`, check dashed `FUT-*` overlap & future door/utility impact)<br>3. **`Page 3` Built `+26'-0"` Chhat Roof Polygon** (recompute exact roof boundary from Page 2 active walls — zero floating tanks/PV!)<br>4. **`Page 7` Structural Beam Audit** (verify EVERY `1F` wall stacks on `G0` grid beams or explicit `TB-*` bands: `TB-C4C5`, `TB-L1`, `TB-POCK`, `TB-GAL`, `TB-DR`)<br>5. **`Page 6` Electrical / LAN / CCTV Schedule** (`F-R6`, `INV-BAT-1F`, camera sight cones & circuit loads)<br>6. **`Page 11` Front Elevation** + **`docs/FUTURE_PLAN_ROADMAP.md`** + **`outputs/plans/svg/page02,03,06,07,11_*.svg`** |
+| **`Page 6` Electrical, LAN or PoE CCTV** (`CAM1..4, 6`) | 1. **`Page 6` Plan Diagram** (erase full camera icon + sight-cone wedge/fan together; restore crossed wall lines & room labels e.g. `R2 Back Lobby`, `R5 Open Alcove`)<br>2. **`Page 6` Legend & Circuit Schedule Table** (exact camera count `PoE CCTV (5 Nos.)`, Row `1` `F-R6`, Row `2` `R4 Back Bed L`, Row `7` `2-Turn Stair @ D9` + `8kW INV-BAT-1F Ext. East of [F-ST]`)<br>3. **`docs/KNOWLEDGE_GRAPH.md`** + **`outputs/plans/svg/page06_*.svg`** |
+| **`Page 7` Structural Grid & `1F` Support Beams** (`HB1..3`, `TB-*`) | 1. **`Page 7` Column Grid (`G-A..G-D`, `G-1..G-6`) & Transfer Bands**: redact prior beam lines/text cleanly before drawing `TB-C4C5` (`9'-6"`), `TB-L1` (`9'-6"`), `TB-POCK` (`4'-9"`), `TB-GAL` (`14'-0"` `12"×10"` shallow rib between `HB2`–`HB3`), `TB-DR` (`12'-0"` `18"×6"` flush band between `F-DR` & `F-R6`)<br>2. **`Page 7` Bottom Structural Audit Box** + **`docs/KNOWLEDGE_GRAPH.md`** + **`outputs/plans/svg/page07_*.svg`** |
 | **Phase-2 Future Plan (`FUT-R1..11`, `FUT-BAL`)** (`Page 2`, `Roadmap`) | 1. **`Page 2` Faded Dashed Overlays & Right Legend** (exact remaining `sq. ft.` + Phase-1 column/slider hooks like `F-D7`)<br>2. **Verify no Active Utility Clash** (`INV-BAT-1F` clearance from `FUT-R10`; `FUT-R4` clear of removed `OHT-1/SWH-1` labels)<br>3. **`docs/FUTURE_PLAN_ROADMAP.md`** |
-| **Rooftop Item (`OHT-1`, `SWH-1`, `14 PV`, `LA`, `MS-STAIR`)** (`Page 3`) | 1. **`Page 3` Built Chhat Polygon + Legend Table Rows 1–6 + Sync Note**<br>2. **Structural Load & Shadow Check** (`OHT-1` over `4`-wall WC core `G0 R3`; `>=52"` Dec 21 Bhiwani PV pitch)<br>3. **`Page 11` Front Elevation** (`X` positions of `OHT-1`, `SWH-1`, `LA`)<br>4. **`Page 6` / `MEP` Docs** (`LA -> E1`, `OHT-1 -> OW2`, `INV-BAT-1F -> MDB`) |
+| **Rooftop Item (`OHT-1`, `SWH-1`, `13x Compact PV`, `LA`, `MS-STAIR`)** (`Page 3`) | 1. **`Page 3` Built Chhat Polygon + Legend Table Rows 1–6 + Sync Note**<br>2. **Structural Load & Shadow Check** (`OHT-1` over `4`-wall WC core `G0 R3`; single `~385 sf` `19'-0"×25'-10"` East Chhat PV cluster `7'-6"×3'-9"` per panel = `7.15-7.61 kWp`; `[F-ST]` panel-free)<br>3. **`Page 11` Front Elevation** (`X` positions of `OHT-1`, `SWH-1`, `LA`)<br>4. **`Page 6` / `MEP` Docs** (`LA -> E1`, `OHT-1 -> OW2`, `INV-BAT-1F -> MDB`) |
 | **Outdoor Mechanical (`INV-BAT-1F`, `LPG-1F`)** (`Page 2`) | 1. **`Page 2`** (Single scaled footprint + borderless leader text — never 2 boxes; `>=8'` LPG-to-Battery clearance; clear of stair exits)<br>2. **`Page 3`** Row 1/4 legend note · **`Page 11`** facade · **`docs/PROJECT_FAQ.md`** · **`synced_mep_and_plumbing_standards.md`** |
 | **Any Python / Export Change** (`src/house_model/`) | 1. Re-run **`sync_pdf(...)`** -> [`outputs/plans/digitalized_floor_plan_LABELED.pdf`](../outputs/plans/digitalized_floor_plan_LABELED.pdf)<br>2. Re-run **`export_pdf_pages_svg(...)`** -> `outputs/plans/svg/page01..11_*.svg`<br>3. Visually inspect **`250-DPI` cropped zoom PNGs** via `read_file`<br>4. Run **`PYTHONPATH=src ./.venv/bin/pytest -v tests`** + update **`.agents/LOGBOOK.md`** + **local `git commit`** (`never push`) |
 
@@ -63,3 +67,6 @@ flowchart TD
 - **Page-to-Output File Index:** [`docs/OUTPUT_PAGE_MAP.md`](./OUTPUT_PAGE_MAP.md)
 - **Design Rationale FAQ:** [`docs/PROJECT_FAQ.md`](./PROJECT_FAQ.md)
 - **Phase-2 Future Expansion Spec:** [`docs/FUTURE_PLAN_ROADMAP.md`](./FUTURE_PLAN_ROADMAP.md)
+- **Page 11 Note:** [`Page 11`](../outputs/plans/svg/page11_front_elevation_vector.svg) is an optional 2D orthographic height-datum elevation sheet (`+0'-0"` to `+33'-10"`), redundant visually with Blender `Page 12 View 1B` once the `3D` model is rebuilt (pending user keep/remove decision).
+
+> **Living Document Rule (`.agents/AGENTS.md` SOP #2):** Whenever any room, utility, beam, camera, or page is added/removed/relocated, update both the impacted outputs AND this graph in the same commit.

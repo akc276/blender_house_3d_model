@@ -650,8 +650,8 @@ def _fix_page3(page: pymupdf.Page) -> None:
     _redact_text_rect(page, pymupdf.Rect(21.0, 15.0, page.rect.width - 21.0, 80.5))
     _draw_header(
         page,
-        "PAGE 3 / MAP 3: G+1 UPPER CHHAT (ROOF) UTILITY & 7.7 kW SOLAR PLAN",
-        "7.7 kWp Solar on Built +26'-0\" Chhat (F-T1 Unshaded)  |  OHT-1 + LA on SE [F-R6] WC  |  SWH-1 on NW [F-R7]",
+        "PAGE 3 / MAP 3: G+1 UPPER CHHAT (ROOF) UTILITY & COMPACT SOLAR PLAN",
+        "Clustered 13-Panel Array on East Chhat (7.15-7.61 kWp) | OHT-1 + LA on SE [F-R6] WC | SWH-1 on NW [F-R7]",
     )
 
     def px3(inx: float) -> float:
@@ -664,6 +664,8 @@ def _fix_page3(page: pymupdf.Page) -> None:
     _redact_text_rect(page, pymupdf.Rect(195.0, 148.0, 628.0, 929.0))
     _redact_text_rect(page, pymupdf.Rect(350.0, 1058.0, 800.0, 1365.0))
     _redact_text_rect(page, pymupdf.Rect(40.0, 1438.0, 760.0, 1465.0))
+    # Clear Front/F-ST old Chhat labels & optional strip note cleanly
+    page.draw_rect(pymupdf.Rect(px3(16.0), py3(226.0), px3(135.0), py3(110.0)), color=None, fill=WHITE)
 
     # --- LAYER 1: UNBUILT OPEN TERRACES (@ +13'-6" BELOW ROOF SLAB) ---
     # Base plot slab border & open terrace slate
@@ -698,9 +700,9 @@ def _fix_page3(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(px3(154.0), py3(114.0), px3(372.0), py3(50.0)),
-        "OPTIONAL FUTURE SOLAR ZONE\n(+2.2 kW / 4 Panels East Strip)\nKeep Clear Today for Winter Sun",
+        "F-T1 / [F-ST] PANEL-FREE UTILITY ZONE\nAll Solar Clustered on East Chhat (Zero Spread!)\nOptional +2 Panels (+1.17 kW) on [F-ST] Only If Needed",
         fontname="hebo",
-        fontsize=6.4,
+        fontsize=6.2,
         color=BLUE_HDR,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
@@ -762,26 +764,52 @@ def _fix_page3(page: pymupdf.Page) -> None:
         xk = px3(34.0 + k * 9.0)
         page.draw_line(pymupdf.Point(xk, py3(324.0)), pymupdf.Point(xk, py3(256.0)), color=ASPHALT, width=0.5)
 
-    # 4) 14 x 550 Wp Solar PV Array (7.7 kWp, 28° True South +Y) -> 3 + 6 + 2 + 3 = 14 PANELS 100% INSIDE BUILT CHHAT!
-    # Portrait rows (38.5"W x 76"D) on [F-DR], [F-H1], [F-ST]; Landscape 28° South (76"W x 39"D) on [F-L1] South & C9 Pocket (zero overhang!)
+    # 4) SINGLE CONGESTED EAST CHHAT SOLAR CLUSTER (ZERO SPREAD ONTO [F-L1] / [F-ST]!)
+    # Real Indian 550W / 585W TOPCon 144-cell module: 2278 x 1134 mm = 89.7" x 44.65" (7'-6" x 3'-9", 27.8 sq. ft. each)
+    # Mounted coplanar @ 12 deg True South (+Y) with 1" mid-clamp gaps -> projected footprint 87.7" x 44.65" (Portrait) / 89.7" x 43.7" (Landscape P13)
+    # Allocated Array Block: 19'-0" W x 25'-10" L (~385 sq. ft. rack inside 483 sq. ft. East Chhat slab [F-H1]+[F-DR]+[F-R6 West])
+    # Dashed magenta/blue bounding zone around the single array setup space
+    setup_poly = [
+        pymupdf.Point(px3(139.0), py3(285.0)),
+        pymupdf.Point(px3(373.0), py3(285.0)),
+        pymupdf.Point(px3(373.0), py3(466.0)),
+        pymupdf.Point(px3(326.0), py3(466.0)),
+        pymupdf.Point(px3(326.0), py3(600.0)),
+        pymupdf.Point(px3(231.0), py3(600.0)),
+        pymupdf.Point(px3(231.0), py3(466.0)),
+        pymupdf.Point(px3(139.0), py3(466.0)),
+        pymupdf.Point(px3(139.0), py3(285.0)),
+    ]
+    page.draw_polyline(setup_poly, color=RED_DARK, width=1.1, dashes="[4 2]")
+
     pv_specs = [
-        # (num, x0_in, y0_in, w_in, d_in)
-        (12, 242.0, 462.0, 40.0, 76.0), (13, 286.0, 462.0, 40.0, 76.0), (14, 330.0, 462.0, 40.0, 76.0),  # Row 4: [F-DR]
-        (6, 140.0, 334.0, 38.5, 76.0), (7, 180.5, 334.0, 38.5, 76.0), (8, 221.0, 334.0, 38.5, 76.0),    # Row 3: Gallery + [F-H1]
-        (9, 261.5, 334.0, 38.5, 76.0), (10, 302.0, 334.0, 38.5, 76.0), (11, 342.5, 334.0, 38.5, 76.0),
-        (5, 103.0, 234.0, 76.0, 39.0),  # Row 2E: C9 Pocket (Landscape 28°S, 100% inside Wing D1 X=14..185, Y=228..334!)
-        (4, 18.0, 203.0, 76.0, 39.0),   # Row 2W: [F-L1] South (Landscape 28°S, 100% clear South of MS-STAIR hatch!)
-        (1, 16.0, 115.0, 37.5, 76.0), (2, 55.5, 115.0, 37.5, 76.0), (3, 95.0, 115.0, 37.5, 76.0),     # Row 1: [F-ST]
+        # Row 1 (North edge over [F-H1]+Gallery, Y=287..374.7): 5 Portrait cols edge-to-edge (1" clamps)
+        (1, 142.0, 287.0, 44.65, 87.73),
+        (2, 187.65, 287.0, 44.65, 87.73),
+        (3, 233.3, 287.0, 44.65, 87.73),
+        (4, 278.95, 287.0, 44.65, 87.73),
+        (5, 324.6, 287.0, 44.65, 87.73),
+        # Row 2 (Mid over [F-H1]+Gallery, Y=375.7..463.5): 5 Portrait cols edge-to-edge
+        (6, 142.0, 375.73, 44.65, 87.73),
+        (7, 187.65, 375.73, 44.65, 87.73),
+        (8, 233.3, 375.73, 44.65, 87.73),
+        (9, 278.95, 375.73, 44.65, 87.73),
+        (10, 324.6, 375.73, 44.65, 87.73),
+        # Row 3 (Over [F-DR] West, clear West of OHT-1, Y=464.5..552.2): 2 Portrait cols
+        (11, 233.3, 464.46, 44.65, 87.73),
+        (12, 278.95, 464.46, 44.65, 87.73),
+        # Row 4 (Over [F-R6] Bath West, Y=553.2..596.9): 1 Landscape panel (single cluster tail)
+        (13, 233.3, 553.2, 89.69, 43.7),
     ]
     for pnum, px0_in, ry0, pw, pd in pv_specs:
         pr = pymupdf.Rect(px3(px0_in), py3(ry0 + pd), px3(px0_in + pw), py3(ry0))
-        page.draw_rect(pr, color=WHITE, fill=BLUE_HDR, width=0.7)
+        page.draw_rect(pr, color=WHITE, fill=BLUE_HDR, width=0.8)
         tpad = max(6.0, 0.25 * pr.height)
         page.insert_textbox(
             pymupdf.Rect(pr.x0 + 1.0, pr.y0 + tpad, pr.x1 - 1.0, pr.y1 - 4.0),
-            f"P{pnum} 550W" if pd < 50.0 else f"P{pnum}\n550W",
+            f"P{pnum} (7'-6\"×3'-9\" L)" if pd < 50.0 else f"P{pnum}\n550/585W",
             fontname="hebo",
-            fontsize=5.5 if pd < 50.0 else 5.8,
+            fontsize=5.2 if pd < 50.0 else 5.6,
             color=WHITE,
             align=pymupdf.TEXT_ALIGN_CENTER,
         )
@@ -791,11 +819,19 @@ def _fix_page3(page: pymupdf.Page) -> None:
         page.insert_text(pymupdf.Point(wx, wy), wtag, fontname="hebo", fontsize=4.8, color=WHITE)
 
     page.insert_textbox(
-        pymupdf.Rect(px3(120.0), py3(466.0), px3(230.0), py3(420.0)),
-        "BUILT +26'-0\" CHHAT\n(~748 sq. ft. Total Roof)\nExact Sync w/ Page 2!",
+        pymupdf.Rect(px3(120.0), py3(540.0), px3(228.0), py3(480.0)),
+        "BUILT +26'-0\" CHHAT\n(~748 sf Total Roof)\nExact Sync w/ Page 2",
         fontname="hebo",
         fontsize=6.0,
         color=SLATE_TEXT,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    page.insert_textbox(
+        pymupdf.Rect(px3(16.0), py3(220.0), px3(134.0), py3(114.0)),
+        "[F-ST] ROOF CLEAR\n(10'-3\"×10'-2\", 104 sf)\nKept Free of Scattered PV\n(Optional +2 Panels)",
+        fontname="hebo",
+        fontsize=5.6,
+        color=GREEN_DARK,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
     page.insert_textbox(
@@ -832,20 +868,20 @@ def _fix_page3(page: pymupdf.Page) -> None:
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
     page.insert_textbox(
-        pymupdf.Rect(px3(140.0), py3(332.0), px3(382.0), py3(316.0)),
-        "7.7 kWp SOLAR PV (14 × 550W = 3 + 6 + 2 + 3 on Solid Built Chhat, 52\"+ Dec 21 Pitch)",
+        pymupdf.Rect(px3(138.0), py3(280.0), px3(384.0), py3(244.0)),
+        "SINGLE CLUSTER: 13× (550/585W) = 7.15 / 7.61 kWp\n1 Panel: 7'-6\"×3'-9\" (89.7\"×44.6\" / 27.8 sf) | Setup Space: 19'-0\"×25'-10\" (~385 sf)",
         fontname="hebo",
-        fontsize=5.6,
-        color=BLUE_HDR,
+        fontsize=5.2,
+        color=RED_DARK,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
 
     # Legend Table Specs (Rows 1..6) + Bottom Sync Check
     page.insert_textbox(
         pymupdf.Rect(388.0, 1061.0, 785.0, 1085.0),
-        "14×550W (28° True South +Y, >=52\" Dec 21 pitch) arranged strictly on built Chhat: 3 [F-DR] + 6 [F-H1] + 2 [F-L1] + 3 [F-ST]; Ext. INV-BAT-1F east of [F-ST].",
+        "13 Panels (7'-6\"×3'-9\" / 2278×1134mm) = 7.15 kWp (@550W) or 7.61 kWp (@585W TOPCon); packed 12°S in ONE ~385 sf East Chhat block (19'-0\"×25'-10\").",
         fontname="helv",
-        fontsize=7.0,
+        fontsize=6.7,
         color=SLATE_TEXT,
     )
     page.insert_textbox(
@@ -871,25 +907,118 @@ def _fix_page3(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(388.0, 1281.0, 785.0, 1306.0),
-        "Front F-T1 (~960 sf) & Open Rear Terrace FUT-R1/2/4/5 remain 100% open & unshaded because all 14 PV panels sit strictly on active built Chhat slabs.",
+        "Front F-T1 (~960 sf), [F-ST] (104 sf) & Rear FUT-R1/2/4/5 remain 100% open & unshaded; zero scattered PV frames across minor roof bays.",
         fontname="helv",
         fontsize=7.0,
         color=SLATE_TEXT,
     )
     page.insert_textbox(
         pymupdf.Rect(388.0, 1336.0, 785.0, 1361.0),
-        "Reserved East front-terrace strip (+2.2 kW / 4 panels) if future EV charging or Phase-2 expansion rooms raise site load.",
+        "Strictly 12-panel (6.60/7.02 kWp) avoids any AM OHT-1 shade on P13; or add +2 panels (+1.17 kW) on [F-ST] if max 8.25-8.78 kWp needed.",
         fontname="helv",
-        fontsize=7.0,
+        fontsize=6.9,
         color=SLATE_TEXT,
     )
     page.insert_text(
         pymupdf.Point(44.5, 1455.0),
-        "SYNC CHECK: OHT-1 + LA on SE [F-R6] WC (OW2 shaft), SWH-1 on NW [F-R7], MS-STAIR hatch in [F-L1], and 14 Solar PV 100% on built Chhat — synced w/ Page 2 & 11!",
+        "SYNC CHECK: Single ~385 sf East Chhat cluster (13×550/585W = 7.15/7.61 kWp; 7'-6\"×3'-9\" each), OHT-1 SE [F-R6], SWH-1 NW [F-R7], [F-ST] panel-free!",
         fontname="hebo",
-        fontsize=6.9,
+        fontsize=6.8,
         color=(120 / 255, 53 / 255, 15 / 255),
     )
+
+
+def _fix_page6(page: pymupdf.Page) -> None:
+    """Erase legacy CAM5 Rear Lobby sight wedge, clean R5 stairs note, and sync Page 6 Electrical/CCTV schedule."""
+    # 1) Completely erase CAM5: Rear camera badge, icon & lavender sight-cone fan inside R2 Back Lobby!
+    _redact_text_rect(page, pymupdf.Rect(340.0, 114.0, 444.0, 206.0))
+    page.draw_rect(pymupdf.Rect(340.0, 114.0, 443.0, 145.4), color=None, fill=WHITE)
+    page.draw_rect(pymupdf.Rect(340.0, 146.5, 443.0, 206.0), color=None, fill=WHITE)
+    page.draw_line(pymupdf.Point(340.0, 145.9), pymupdf.Point(443.0, 145.9), color=CARD_BORDER, width=0.9)
+    page.insert_textbox(
+        pymupdf.Rect(345.0, 168.0, 438.0, 186.0),
+        "R2 Back Lobby",
+        fontname="hebo",
+        fontsize=8.2,
+        color=ASPHALT,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+
+    # 2) Clean stale "R5 Stairs" label in R5 Open Alcove (stairs are in R9 Driveway)
+    _redact_text_rect(page, pymupdf.Rect(374.0, 275.0, 418.0, 326.0))
+    page.draw_rect(pymupdf.Rect(376.0, 276.0, 416.0, 324.0), color=None, fill=WHITE)
+    page.draw_line(pymupdf.Point(374.0, 297.5), pymupdf.Point(418.0, 297.5), color=SOLAR_BLUE, width=1.1, dashes="[3 2]")
+    page.insert_textbox(
+        pymupdf.Rect(372.0, 278.0, 420.0, 296.0),
+        "R5 Open\nAlcove",
+        fontname="hebo",
+        fontsize=6.5,
+        color=ASPHALT,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+
+    # 3) Cleanly redraw MDB + NetMeter + EV box (erase overlapping legacy white cut at y=608..622)
+    _redact_text_rect(page, pymupdf.Rect(225.0, 608.0, 299.0, 634.0))
+    page.draw_rect(pymupdf.Rect(225.0, 608.0, 299.0, 634.0), color=None, fill=WHITE)
+    page.draw_rect(
+        pymupdf.Rect(227.8, 612.2, 296.6, 631.7),
+        color=(0.851, 0.467, 0.024),
+        fill=(1.0, 0.984, 0.922),
+        width=0.9,
+    )
+    page.insert_textbox(
+        pymupdf.Rect(228.5, 613.2, 296.0, 630.8),
+        "MDB + NetMeter + EV\n(X=10.5', Y=20.8')",
+        fontname="hebo",
+        fontsize=5.2,
+        color=(146 / 255, 64 / 255, 14 / 255),
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+
+    # 4) Confirm Legend "PoE CCTV (5 Nos.)" + sync 7-column Electrical/CCTV Table Rows cleanly
+    _redact_text_rect(page, pymupdf.Rect(555.0, 972.0, 640.0, 990.0))
+    page.insert_text(pymupdf.Point(557.9, 984.0), "PoE CCTV (5 Nos.)", fontname="hebo", fontsize=7.6, color=SLATE_TEXT)
+
+    _redact_text_rect(page, pymupdf.Rect(40.0, 1056.0, 130.0, 1074.0))
+    page.insert_text(pymupdf.Point(43.0, 1066.5), "R1, R3, R13, F-R6", fontname="hebo", fontsize=7.0, color=(76 / 255, 29 / 255, 149 / 255))
+
+    _redact_text_rect(page, pymupdf.Rect(40.0, 1096.0, 130.0, 1114.0))
+    page.insert_text(pymupdf.Point(43.0, 1107.0), "R4 Back Bed L", fontname="hebo", fontsize=7.0, color=(76 / 255, 29 / 255, 149 / 255))
+
+    # Redact full Row 3 (R7 / F-R7 Kitchen) & Row 7 (R9 Driveway) across all 7 columns so zero overlaps remain
+    for y_row, rbg, cols_data in (
+        (
+            1174.0,
+            ROW_ALT,
+            [
+                (43.0, "R7 / F-R7 Kitchen", "hebo", 7.0, (76 / 255, 29 / 255, 149 / 255)),
+                (169.2, "Chimney | RO | Fridge | 6\" Exh", "helv", 6.8, (15 / 255, 23 / 255, 42 / 255)),
+                (335.7, "OW4 / IW2", "helv", 6.8, (30 / 255, 41 / 255, 59 / 255)),
+                (397.6, "1.5' / 5.5'", "hebo", 6.8, (15 / 255, 23 / 255, 42 / 255)),
+                (471.2, "34.0' / 37.5'", "hebo", 6.4, (15 / 255, 23 / 255, 42 / 255)),
+                (548.6, "Cnt 3'-9\" | Chim 7'-0\" | RO 5'-6\"", "hebo", 6.0, (3 / 255, 105 / 255, 161 / 255)),
+                (708.9, "16A ×3 + 6A ×3", "hebo", 6.2, (185 / 255, 28 / 255, 28 / 255)),
+            ],
+        ),
+        (
+            1255.0,
+            ROW_ALT,
+            [
+                (43.0, "R9 Drive + [F-ST] Ext.", "hebo", 6.9, (76 / 255, 29 / 255, 149 / 255)),
+                (169.2, "MDB+EV | Ext. 8kW INV-BAT-1F", "helv", 6.7, (15 / 255, 23 / 255, 42 / 255)),
+                (335.7, "IW10 / F-ST E", "helv", 6.6, (30 / 255, 41 / 255, 59 / 255)),
+                (397.6, "10.5' / 12.4'", "hebo", 6.8, (15 / 255, 23 / 255, 42 / 255)),
+                (471.2, "20.8' / 12.0'", "hebo", 6.4, (15 / 255, 23 / 255, 42 / 255)),
+                (548.6, "MDB 5'-6\" | INV-BAT 1F Ext.", "hebo", 6.0, (3 / 255, 105 / 255, 161 / 255)),
+                (708.9, "3-Ph 63A / 16A", "hebo", 6.2, (185 / 255, 28 / 255, 28 / 255)),
+            ],
+        ),
+    ):
+        rrect = pymupdf.Rect(33.0, y_row, page.rect.width - 33.0, y_row + 24.0)
+        _redact_text_rect(page, rrect)
+        page.draw_rect(rrect, color=CARD_BORDER, fill=rbg, width=0.5)
+        for cx, ctxt, cfnt, csz, ccol in cols_data:
+            page.insert_text(pymupdf.Point(cx, y_row + 15.0), ctxt, fontname=cfnt, fontsize=csz, color=ccol)
 
 
 def _fix_page7(page: pymupdf.Page) -> None:
@@ -909,46 +1038,132 @@ def _fix_page7(page: pymupdf.Page) -> None:
         color=SLATE_TEXT,
     )
 
-    # Update 1F Transfer Beam Audit on Page 7:
-    # Old TB-1/TB-2/TB-3 (48 ft mid-span) are ELIMINATED because F-H1/F-R6 now stack directly on G-3/G-4/G-5/G-C/OW2!
-    # Replaced cleanly with ONE 9'-6" Trimmer/Front Beam TB-L1 (G-A -> G-B at F-L1 Y=202"/256") + light 4.5" AAC partitions!
-    _redact_text_rect(page, pymupdf.Rect(422.0, 265.0, 580.0, 445.0))
-    _redact_text_rect(page, pymupdf.Rect(422.0, 488.0, 580.0, 510.0))
-    page.draw_rect(pymupdf.Rect(516.0, 268.0, 535.0, 520.0), color=None, fill=WHITE)
-    page.draw_rect(pymupdf.Rect(468.0, 268.0, 520.0, 285.0), color=None, fill=WHITE)
-    page.draw_rect(pymupdf.Rect(370.0, 488.0, 606.0, 505.0), color=None, fill=WHITE)
-    _redact_text_rect(page, pymupdf.Rect(405.0, 440.0, 535.0, 468.0))
-    page.insert_textbox(pymupdf.Rect(402.0, 442.0, 535.0, 466.0), "20'-8\" Hall Span\n(9\"×18\" Heavy Beams HB2/HB3)", fontname="hebo", fontsize=6.0, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-    # Draw TB-L1 (18"x6" flush band @ Y=193") + TB-C4C5 (18"x6" flush slab band @ G-2 C4-C5 for F-ST -> 0" drop soffit)
-    _redact_text_rect(page, pymupdf.Rect(245.0, 545.0, 362.0, 563.0))
-    page.draw_line(pymupdf.Point(250.0, 610.0), pymupdf.Point(364.0, 610.0), color=RED_DARK, width=2.2)
-    page.draw_line(pymupdf.Point(250.0, 560.0), pymupdf.Point(364.0, 560.0), color=RED_DARK, width=2.2)
-    page.insert_text(pymupdf.Point(252.0, 556.0), "TB-L1 (18\"×6\" Flush, 0\" Drop)", fontname="hebo", fontsize=5.4, color=RED_DARK)
-    page.draw_line(pymupdf.Point(250.0, 711.0), pymupdf.Point(364.0, 711.0), color=(91 / 255, 33 / 255, 182 / 255), width=2.4)
-    page.draw_rect(pymupdf.Rect(246.0, 718.0, 372.0, 728.0), color=None, fill=WHITE)
-    page.insert_text(pymupdf.Point(248.0, 725.5), "TB-C4C5: 18\"×6\" Flush Band (F-ST, 0\" Drop)", fontname="hebo", fontsize=5.4, color=(91 / 255, 33 / 255, 182 / 255))
+    # Clear old transfer beam drafts, stray red stubs (y=560/610, x=412, x=523.8, y=504) & labels cleanly
+    for rect_clear in (
+        pymupdf.Rect(243.0, 554.0, 366.0, 566.0),
+        pymupdf.Rect(243.0, 604.0, 366.0, 616.0),
+        pymupdf.Rect(243.0, 618.0, 366.0, 636.0),
+        pymupdf.Rect(243.0, 718.0, 366.0, 732.0),
+        pymupdf.Rect(356.0, 707.0, 368.0, 717.0),
+        pymupdf.Rect(408.0, 382.0, 417.0, 603.0),
+        pymupdf.Rect(360.0, 595.0, 418.0, 605.0),
+        pymupdf.Rect(518.0, 234.0, 528.0, 541.0),
+        pymupdf.Rect(422.0, 265.0, 588.0, 445.0),
+        pymupdf.Rect(356.0, 498.0, 594.0, 512.0),
+        pymupdf.Rect(356.0, 440.0, 555.0, 475.0),
+        pymupdf.Rect(465.0, 285.0, 622.0, 330.0),
+        pymupdf.Rect(356.0, 585.0, 425.0, 606.0),
+    ):
+        _redact_text_rect(page, rect_clear)
+        page.draw_rect(rect_clear, color=None, fill=WHITE)
 
-    _redact_text_rect(page, pymupdf.Rect(74.0, 1444.0, 430.0, 1484.0))
-    page.draw_rect(pymupdf.Rect(74.0, 1444.0, 430.0, 1484.0), color=None, fill=(1.0, 245 / 255, 245 / 255))
+    # Restore continuous Light-Pink Standard Grid Beams (G-A..G-D, G-2..G-5) & Heavy Red Beams (HB1, HB2, HB3)
+    # Exact Column Centers measured from Column Fill Boxes:
+    # G-A=235.2, G-B=348.3, G-C=450.9, G-D=595.2 | G-6=147.1, G-5=232.5, G-4=379.6, G-3=543.6, G-2=712.1, G-1=807.6
+    pink = (0.99, 0.65, 0.65)
+    for gx in (235.2, 348.3, 450.9, 595.2):
+        page.draw_line(pymupdf.Point(gx, 147.1), pymupdf.Point(gx, 807.6), color=pink, width=2.2)
+    for gy in (147.1, 232.5, 379.6, 543.6, 712.1, 807.6):
+        page.draw_line(pymupdf.Point(235.2, gy), pymupdf.Point(595.2, gy), color=pink, width=2.2)
+    # Heavy beams HB1 (G-1: G-A..G-C), HB2 (G-4: G-B..G-D), HB3 (G-3: G-B..G-D)
+    page.draw_line(pymupdf.Point(235.2, 807.6), pymupdf.Point(450.9, 807.6), color=(0.73, 0.11, 0.11), width=3.8)
+    page.draw_line(pymupdf.Point(348.3, 379.6), pymupdf.Point(595.2, 379.6), color=(0.73, 0.11, 0.11), width=3.6)
+    page.draw_line(pymupdf.Point(348.3, 543.6), pymupdf.Point(595.2, 543.6), color=(0.73, 0.11, 0.11), width=3.6)
+
+    page.insert_textbox(
+        pymupdf.Rect(425.0, 444.0, 565.0, 468.0),
+        "20'-8\" Hall Span\n(9\"×18\" Heavy Beams HB2/HB3)",
+        fontname="hebo",
+        fontsize=5.8,
+        color=RED_DARK,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+
+    purple = (91 / 255, 33 / 255, 182 / 255)
+    # 1) TB-C4C5: [F-ST] South Wall (G-2: C4 <-> C5 @ y=712.1) -> 18"x6" Slab-Flush Band (0" Drop)
+    page.draw_line(pymupdf.Point(235.2, 712.1), pymupdf.Point(348.3, 712.1), color=purple, width=2.5)
+    page.insert_text(pymupdf.Point(242.0, 725.5), "TB-C4C5: 18\"×6\" Flush (F-ST, 0\" Drop)", fontname="hebo", fontsize=5.1, color=purple)
+
+    # 2) TB-L1: [F-L1]/[F-ST] Divider Wall (G-A <-> G-B @ y=629.3) -> 18"x6" Slab-Flush Band (0" Drop)
+    page.draw_line(pymupdf.Point(235.2, 629.3), pymupdf.Point(348.3, 629.3), color=purple, width=2.4)
+    page.insert_text(pymupdf.Point(242.0, 624.5), "TB-L1: 18\"×6\" Flush (F-L1/ST)", fontname="hebo", fontsize=5.1, color=purple)
+
+    # 3) TB-POCK: [F-L1] East Entry Pocket (G-B 348.3 -> 396.4 @ y=600.2 -> G-3 543.6) -> 18"x6" Slab-Flush Band
+    page.draw_polyline(
+        [pymupdf.Point(348.3, 600.2), pymupdf.Point(396.4, 600.2), pymupdf.Point(396.4, 543.6)],
+        color=purple,
+        width=2.2,
+    )
+    page.insert_text(pymupdf.Point(354.0, 595.0), "TB-POCK (Flush)", fontname="hebo", fontsize=4.8, color=purple)
+
+    # 4) TB-GAL: [F-H1] West Gallery Wall (x=396.4 from G-3 HB3 y=543.6 to G-4 HB2 y=379.6, 14'-0" span!)
+    page.draw_line(pymupdf.Point(396.4, 543.6), pymupdf.Point(396.4, 379.6), color=RED_DARK, width=2.5)
+    page.draw_rect(pymupdf.Rect(353.0, 444.0, 394.5, 474.0), color=None, fill=WHITE)
+    page.insert_textbox(
+        pymupdf.Rect(353.0, 444.0, 394.5, 474.0),
+        "TB-GAL\n14'-0\" Span\n(12\"×10\")",
+        fontname="hebo",
+        fontsize=4.6,
+        color=RED_DARK,
+        align=pymupdf.TEXT_ALIGN_RIGHT,
+    )
+
+    # 5) TB-DR: [F-DR]/[F-R6] Bath Divider (G-C 450.9 <-> G-D 595.2 @ y=309.7 over R6) -> 18"x6" Flush Band (0" Drop)
+    page.draw_line(pymupdf.Point(450.9, 309.7), pymupdf.Point(595.2, 309.7), color=purple, width=2.5)
+    page.draw_rect(pymupdf.Rect(458.0, 297.5, 588.0, 307.5), color=None, fill=WHITE)
+    page.insert_text(pymupdf.Point(460.0, 305.5), "TB-DR: 18\"×6\" Flush (F-DR/R6, 0\" Drop)", fontname="hebo", fontsize=5.0, color=purple)
+
+    # Restore solid RCC Column Caps (9"x15") over restored grid beams so Z-order junctions are crisp!
+    col_stroke = (0.498, 0.114, 0.114)
+    col_fill = (0.863, 0.149, 0.149)
+    for gx in (235.2, 348.3, 450.9, 595.2):
+        for gy in (232.5, 379.6, 543.6, 712.1):
+            if (gx, gy) == (450.9, 712.1):
+                # Check if C6 is at (450.9, 712.1) — yes, C4(235.2), C5(348.3), C6(450.9), C7(595.2) are on G-2!
+                pass
+            page.draw_rect(
+                pymupdf.Rect(gx - 7.3, gy - 10.6, gx + 7.3, gy + 10.6),
+                color=col_stroke,
+                fill=col_fill,
+                width=1.2,
+            )
+
+    # Key Swatch for Purple 1F Flush Bands above bottom audit box
+    page.draw_line(pymupdf.Point(44.0, 1423.0), pymupdf.Point(65.0, 1423.0), color=purple, width=2.5)
+    page.insert_text(
+        pymupdf.Point(78.6, 1426.0),
+        "1F Flush Bands TB-* (18\"×6\" 0\" Drop) & Shallow Rib TB-GAL (Maroon 12\"×10\", 14' Span)",
+        fontname="hebo",
+        fontsize=6.3,
+        color=purple,
+    )
+
+    _redact_text_rect(page, pymupdf.Rect(74.0, 1444.0, 456.0, 1486.0))
+    page.draw_rect(
+        pymupdf.Rect(74.0, 1444.0, 455.0, 1485.0),
+        color=(0.76, 0.14, 0.10),
+        fill=(1.0, 0.96, 0.95),
+        width=0.9,
+    )
     page.insert_text(
         pymupdf.Point(79.0, 1455.5),
-        "G0 SLAB & TRANSFER BEAM SPECIFICATION (ZERO-DROP SOFFIT):",
+        "G0 SLAB & ALL 1F WALL SUPPORT BEAMS (PAGE 2 SYNCED):",
         fontname="hebo",
         fontsize=6.5,
         color=RED_DARK,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1465.5),
-        "1. Primary 1F walls ([F-H1], [F-DR], [F-R6], [F-R7]) stack directly on GF grid beams (G-3/G-4/G-5/G-C/OW2).",
+        "1. [F-ST]/[F-L1]/[F-POCK]/[F-DR] (4.5\" AAC) -> TB-C4C5, TB-L1, TB-POCK, TB-DR (18\"×6\" slab-flush, 0\" drop).",
         fontname="helv",
-        fontsize=6.1,
+        fontsize=6.0,
         color=SLATE_TEXT,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1475.5),
-        "2. [F-ST] (G-2: C4-C5) & [F-L1] use 4.5\" AAC walls on 18\"×6\" slab-flush bands (0\" drop below slab soffit).",
+        "2. [F-H1] West wall (14' HB2->HB3) -> TB-GAL (12\"×10\" shallow/4.5\" AAC); [F-R6] WC & [F-R7] stack on G-5/OW2/OW4.",
         fontname="helv",
-        fontsize=6.1,
+        fontsize=6.0,
         color=SLATE_TEXT,
     )
 
@@ -1106,7 +1321,7 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
     page.draw_line(pymupdf.Point(px(0.1), py(29.2)), pymupdf.Point(px(33.15), py(29.2)), color=ASPHALT, width=1.1)
     page.insert_textbox(
         pymupdf.Rect(px(0.5), py(30.4), px(32.8), py(26.3)),
-        "4'-10\" FRONT SCREEN PARAPET (+30'-10\")\nScreens 7.7 kWp Solar PV (14×550W, 28° True South on Active Built Chhat)",
+        "4'-10\" FRONT SCREEN PARAPET (+30'-10\")\nScreens 7.15/7.61 kWp Compact East Solar Array (13×550/585W, 12° South)",
         fontname="hebo",
         fontsize=6.2,
         color=BLUE_HDR,
@@ -1221,7 +1436,7 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
         ("Ground Floor (12'-6\" F2F)", "+1'-0\" to +13'-6\" (10'-0\" POP)", "12'-1\" soffit (25\" HVAC/services plenum); R5 open alcoves to R8 -> wide 4'-0\" D5; R6 D7 (3'-0\") + 6'-6\" Alm_R6."),
         ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-L1 + F-ST (9'-6\"×6'-6\"); F-H1 w/ F-D7 6'-0\" slider; F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing."),
         ("OHT-1 (Right SE) & SWH-1 (Left)", "+26'-0\" to +33'-10\" Top", "OHT-1 (2,500 L) + LA (-> E1) stacked over [F-R6] WC/G0 R3/OW2; SWH-1 (300L, 32°S) over [F-R7]."),
-        ("7.7 kWp Solar PV + Front Screen", "+26'-0\" to +30'-10\" Parapet", "14×550 Wp panels at 28° True South (+Y, Bhiwani 28.8°N), cleanly screened behind 4'-10\" grooved parapet."),
+        ("7.15/7.61 kWp Solar + Screen", "+26'-0\" to +30'-10\" Parapet", "13×(7'-6\"×3'-9\" / 550-585W) packed in 1 ~385 sf East Chhat cluster (12°S); screened behind 4'-10\" parapet."),
         ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-ST)", "MS-STAIR stacked over R9 shaft in [F-L1]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) outside [F-ST] East wall (ventilated outdoor hood)."),
     ]
     for idx, (c1, c2, c3) in enumerate(rows):
@@ -1319,6 +1534,7 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
     _fix_page1(doc[0])
     _fix_page2(doc[1])
     _fix_page3(doc[2])
+    _fix_page6(doc[5])
     _fix_page7(doc[6])
     _rebuild_page11_elevation(doc[10])
 

@@ -40,6 +40,7 @@ All generated deliverables MUST live cleanly under `outputs/` (with PDF page pre
 1. **Exact `+26'-0"` Built Chhat Polygon Required:** Never leave a legacy rectangular slab on `Page 3` (`Chhat Plan`) after `Page 2` (`1F`) rooms change. Trace the exact active `+26'-0"` built roof boundary directly from `Page 2`'s built rooms (`leave FUT-* unbuilt terraces hatched outside the roof`).
 2. **Zero Floating Rooftop Loads:** Verify mathematically that `OHT-1` (`2.5 tonnes`, ideally over the tightest 4-wall/column WC wet core + `OW2` shaft), `SWH-1`, `LA`, `MS-STAIR` hatch, and **every single Solar PV module** lie `100%` within the built `+26'-0"` Chhat perimeter.
 3. **Bhiwani (`28.8° N`) Winter Shade & Elevation Sync:** Verify `>=52"` Dec 21 pitch between True-South PV rows (`+Y`), zero Dec 21 noon shadows from `OHT-1`/`SWH-1`, and update `Page 11` elevation to reflect exact `X`-positions of `OHT-1`, `SWH-1`, `F-ST`, and `MS-STAIR`.
+4. **Living Knowledge Graph (`Always Keep Synced`):** Whenever any subsequent change introduces or alters a component dependency (`Page 6` CCTV/electrical, `Page 7` beams, `FUT-*` areas, new SVG/3D files), immediately update [`docs/KNOWLEDGE_GRAPH.md`](../../docs/KNOWLEDGE_GRAPH.md).
 
 ---
 

@@ -884,3 +884,23 @@
     - `FUT-R10 Future Study (Over R10; INV-BAT Moves)` (`110.8 sf`)
     - `FUT-R1/R2 Future Wash L + Rear Lobby (No R3)` (`166.6 sf`)
   - Cleared stale `SWH-1 / OHT-1 Above Shed` note from `FUT-R4` Rear Terrace and added `INV-BAT-1F` forward relocation callout (`F-T1 West`) on `FUT-R10`.
+
+---
+
+## 2026-12-13 04:30 IST — Living Knowledge Graph, `Page 6` `CAM5` Cleanup & `Page 7` `1F` Support Beams (`TB-*`)
+
+### User Directives
+- Keep `docs/KNOWLEDGE_GRAPH.md` continuously updated whenever future updates happen.
+- Remove leftover `CAM5` sight-cone symbol in `R2 Back Lobby` on `Page 06` (`MEP 2`).
+- Update `Page 07` (`ENG 1`) structural beams to support all restructured `G+1` walls from `Page 2`.
+- Explain the purpose of `Page 11` (`Dimensioned Vector G+1 Front Elevation`) and whether it is really required.
+
+### Changes Applied
+- **Living Knowledge Graph Enforcement (`.agents/AGENTS.md` SOP #2, `labeling_dimensions_and_git_sop.md` Section `1F.4`, `docs/KNOWLEDGE_GRAPH.md`):**
+  - Updated SOP & Knowledge Graph with explicit `Page 6` CCTV/electrical edge (`CAM1..4, 6`, `5 Nos.`, `R5 Open Alcove`, `F-R6`, `INV-BAT-1F`), `Page 7` complete `1F` wall-to-beam table (`TB-C4C5`, `TB-L1`, `TB-POCK`, `TB-GAL`, `TB-DR`), and `Page 11` optional orthographic elevation status.
+- **`Page 6` Electrical / LAN / CCTV Sync (`src/house_model/pdf_sync.py` -> `_fix_page6`):**
+  - Cleared leftover lavender `CAM5` sight-cone wedge in `R2 Back Lobby`, restored `R2` border wall & label, renamed stale `R5 Stairs` -> `R5 Open Alcove`, updated CCTV legend to `PoE CCTV (5 Nos.)`, and updated Circuit Rows `1`, `2`, `7` (`F-R6`, `2-Turn Stair @ D9`, `8kW INV-BAT-1F Ext. East of [F-ST]`).
+- **`Page 7` Structural Beam Grid (`src/house_model/pdf_sync.py` -> `_fix_page7`):**
+  - Redacted old stacked beam labels/lines and drew exact grid-synced `1F` wall support beams: `TB-C4C5` (`9'-6"`, `18"×6"` flush), `TB-L1` (`9'-6"`, `18"×6"` flush), `TB-POCK` (`4'-9"` + `3'-0"`, `18"×6"` flush), `TB-GAL` (`14'-0"` span between `HB2` & `HB3`, `12"×10"` shallow rib for `[F-H1]` West Gallery wall), and `TB-DR` (`12'-0"`, `18"×6"` flush between `[F-DR]` & `[F-R6]`), plus restored continuous grid beams & column caps.
+- **Compact Single-Cluster Solar PV Layout (`Page 3`, `Page 11`, `docs/PROJECT_FAQ.md`, `docs/KNOWLEDGE_GRAPH.md`):**
+  - Eliminated scattered panels across `[F-L1]` and `[F-ST]`; packed **13 standard Indian panels (`7'-6" × 3'-9"` / `2278 × 1134 mm` = `27.8 sq. ft.` each)** tightly at `12°` South in **ONE contiguous East Chhat cluster (`19'-0" × 25'-10"` L-footprint = `~385 sq. ft.` allocated inside `483 sq. ft.` `[F-H1]+[F-DR]+[F-R6 West]`)** yielding **`7.15 kWp (@550W)` / `7.61 kWp (@585W TOPCon)`** (`12` panels = `6.60/7.02 kWp` strict zero AM `OHT-1` shade; optional `+2` on `[F-ST]` = `8.25/8.78 kWp`).
