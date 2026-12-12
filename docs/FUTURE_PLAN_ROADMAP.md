@@ -11,19 +11,21 @@ This document records all **future-ready provisions** engineered into Phase 1 (`
 ---
 
 ## 2. Zero-Destruction Phase 2 First Floor Expansion Zones (`PDF Page 2`)
-1. **`FUT-R8` / `FUT-R11` / `FUT-R10` (`Front Right & Center Over R8/R10/R11`):**
-   - `F-H1` Master Suite (`Y = 283..460"`) already uses **`F-D7` (`6'-0"` Glass Slider)** on `G-3`. In Phase 2, unbolt `F-D7` **without cutting concrete** to extend seamlessly forward over `R10` & `R11` into **`FUT-R10` (`7'-11"×14'-0"` Study)** and **`FUT-R11` (`12'-0"×14'-0"` Front Master Suite)**!
-2. **`FUT-BAL` & `FUT-R9` (`Front Balcony Over R12 Porch, Y = 14..106"` + Front Strip `9'-6" × 8'-6"`):**
-   - With **`[F-ST]` Store Room** (`9'-6" × 6'-6"`, `Y = 115..193"`) built up to `G-2`, the remaining `9'-6" × 8'-6"` terrace pocket directly ahead of `[F-ST]` (`Y = 14..106"`) aligns flush with **`FUT-BAL` (`30'-11" × 7'-8"`)** along `F-P3` railing (`3'-6"` Teak/WPC + Charcoal MS), keeping `F-P3` intact during Phase 2.
-3. **`FUT-R4` / `FUT-R5` / `FUT-R1` / `FUT-R2` (`Rear Terrace Over R4/R5/R1/R2`):**
-   - Open Rear Terrace waterproofed with brick-bat coba (`1:80` slope to rear RWP) can be enclosed in lightweight `4.5"` AAC walls over `G0` beams whenever an extra `12'×12'` Bedroom (`FUT-R4`) + Common Wash (`FUT-R1` directly over `G0 R1`!) is desired.
+1. **`FUT-R10` & `FUT-R11` (`Front Center & Right Over G0 R10/R11` = `278.8 sq. ft.`):**
+   - **`FUT-R11` (`12'-0" × 14'-0"` = `168.0 sq. ft.`):** Unbolt **`F-D7` (`6'-0"` Demountable Slider)** in `[F-H1]` without cutting concrete to extend straight over `R11`.
+   - **`FUT-R10` (`7'-11" × 14'-0"` = `110.8 sq. ft.`):** Front Study over `R10` (`F-W1B` stays ventilated to front passage; outdoor `INV-BAT-1F` shifts straight forward 6 ft onto **`F-T1 West`** exterior `[F-ST]` South bay `8'-6"` front apron so batteries remain outdoors).
+2. **`FUT-BAL` (`Front Balcony Over R12 Porch + F-T1 West`, `Y = 14..106"`):**
+   - `F-P3` (`3'-6"` Teak/WPC + Charcoal MS railing) remains intact at `Y = 0..6"` along `OW3`; the `9'-6" × 8'-6"` `F-T1 West` strip ahead of `[F-ST]` aligns flush with **`FUT-BAL` (`30'-11" × 7'-8"`, `237 sq. ft.`)**.
+3. **`FUT-R4` / `FUT-R5` (`209.0 sq. ft.`) + `FUT-R1` / `FUT-R2` (`166.6 sq. ft.`) (`Open Rear Terrace = 375.6 sq. ft.`):**
+   - Built over **`G0 R4`, `R5`, `R1`, `R2`** (`[F-R6]` WC already occupies `R3`, so **`FUT-R1`** stacks over `G0 R1`!). Lightweight `4.5"` AAC walls enter straight through **`F-D8 (3'-0")`** with zero structural modification to active `[F-H1]` / `[F-R7]` / `[F-R6]`! *(Note: `OHT-1` is on SE `[F-R6]` WC and `SWH-1` is on NW `[F-R7]` Kitchen, leaving Rear Terrace 100% clear of overhead tanks.)*
 
 ---
 
 ## 3. Roof Utility & Future Solar Expansion (`PDF Page 3`)
-- **Primary `7.7 kWp` Solar PV (`14 × 550 Wp`):** Fixed at `28°` True South on `+26'-0"` Shed Roof (`zero shading from North-side [F-L1] MS-STAIR mumty`).
-- **Reserved Future Solar Strip (`+3.3 kW / 6 Panels`):** Front parapet strip on `F-T1` / future roof if EV fast charging or heat-pump loads are added.
-- **Battery Bank Growth:** `8 kW Hybrid Inverter` rack includes **8 active + 4 empty expansion trays** inside `[F-L1]` (`no cabinet rebuild needed`).
+- **`OHT-1 (2,500 L)` & `SWH-1 (300 LPD)`:** `OHT-1` + `LA` sit over **`[F-R6]` WC / `G0 R3` / `OW2`** (`4`-wall column stack + straight `OW2` plumbing/earthing drops); `SWH-1` (`32°` True South) sits over **`[F-R7]` Kitchen** (zero `OHT-1` shadow, feeds `R7`/`F-R7` + insulated header along `F-IW2` to `[F-R6]`).
+- **Primary `7.7 kWp` Solar PV (`14 × 550 Wp`, `28°` True South):** Laid strictly across active built `+26'-0"` Chhat slabs (`3 [F-DR] + 6 [F-H1] + 2 [F-L1] + 3 [F-ST]`, `>=52"` Dec 21 shade-free pitch, `zero` overhang over unbuilt terraces `FUT-R1..R5`).
+- **Reserved Future Solar Strip (`+2.2 kW / 4 Panels`):** East front-terrace strip (`F-T1`) if EV fast charging or heat-pump loads are added.
+- **Battery Bank Growth:** `8 kW Hybrid Inverter` rack (`INV-BAT-1F` outdoors on `[F-ST]` East wall) includes **8 active + 4 empty expansion trays**.
 
 ---
 

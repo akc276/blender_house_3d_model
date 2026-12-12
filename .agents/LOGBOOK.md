@@ -848,3 +848,39 @@
   - Erased orphaned empty window pill rectangle + stray leaf lines in `R2`/`R5` around `D5`, restored `D2 (2'-6")` pill, drew dashed 90° swing arcs (`_draw_swing_door`) on both `D5 (4'-0" WIDE)` and `D7 (3'-0")`, erased `R6` inner hairline remnants, healed `IW10` wall corner notch, and detoured `R7` exterior sullage pipe west (`x=178`) around `"G1: 13'-0\"..."` text.
 - **`Page 2` (`pdf_sync.py` & `outputs/plans/svg/page02_first_floor_plan.svg`):**
   - Refactored `_fix_page2` to strict 5-layer CAD Z-order so ALL 6 dashed 90° swing door arcs & pills (`F-D4`, `F-D5`, `F-D6`, `F-D8`, `F-D9`, `F-D10`) + `F-D7` dual-track slider sit cleanly on top of walls/fills; nudged `F-W1B` north (`Y=204..226"`) clear of corner wall & `[F-R7]` text left clear of `F-D4`.
+
+---
+
+## 2026-12-13 04:18 IST — Rebuilt `Page 3` Chhat Roof & `Page 11` Elevation to Sync Vertically w/ Page 2 + Added Section `1F` Rule
+
+### User Directive
+- Re-check placement of Solar PV, `OHT-1`, and `SWH-1` on `G+1` roof after Page 2 restructuring; add rule to agent config so rooftop-vs-1F desync never gets missed.
+
+### Audit Findings
+- Prior `Page 3` drew `OHT-1`, `SWH-1`, and half of `7.7 kWp` Solar PV over the removed `FUT-R1/R4/R5` unbuilt Open Rear Terrace (floating off active `+26'-0"` roof), while `Page 11` still placed `OHT-1` on the Left and `MS-STAIR` behind `F-R6`.
+
+### Changes Applied
+- **Agent Rules (`architectural_persona_and_pushback.md` Rule #2 + `labeling_dimensions_and_git_sop.md` Section `1F`):** Mandatory Cross-Floor Vertical Projection Gate (`Page 2` room/wall edits MUST immediately recompute `Page 3`'s active `+26'-0"` built Chhat polygon & re-verify zero floating rooftop loads, Dec 21 shade clearances, and `Page 11` alignment).
+- **Rebuilt `Page 3` (`pdf_sync.py` & `outputs/plans/svg/page03_roof_solar_plan.svg`):**
+  - Rendered exact `+26'-0"` built Chhat polygon (`~748 sq. ft.`) synced 1:1 with Page 2 active rooms; marked `FUT-R1..R5` & `F-T1` open terraces (`@ +13'-6"`).
+  - Relocated **`OHT-1 (2,500 L RCC)` + `LA` spike (`-> OW2 -> E1`)** onto **SE `[F-R6]` WC Core (`X=318..384"`, `Y=636..702"`, stacked on `G0 R3`/columns/`OW2` shaft)**.
+  - Placed **`SWH-1 (300 LPD, 32° S)`** over **NW `[F-R7]` Kitchen (`X=18..114"`, `Y=392..456"`)** + **`MS-STAIR` Low Hatch** in `[F-L1]` (`<=18"` tall) + **`14 × 550 Wp` Solar PV (`3 [F-DR] + 6 [F-H1] + 2 [F-L1] + 3 [F-ST]`, `>=52"` Dec 21 pitch)** 100% inside built Chhat.
+- **Synced `Page 11`, `docs/PROJECT_FAQ.md`, `docs/FUTURE_PLAN_ROADMAP.md`, `synced_mep_and_plumbing_standards.md`.**
+
+---
+
+## 2026-12-13 04:22 IST — Created Ripple-Effect Knowledge Graph (`docs/KNOWLEDGE_GRAPH.md`) & Synced `Page 2` Phase-2 Future Plan
+
+### User Directives
+- Fix forgotten Phase-2 Future Expansion labels/legend on `Page 2` (`FUT-*`), and build a project **Knowledge Graph** so every dependency & ripple effect is checked automatically on future edits.
+
+### Changes Applied
+- **Dependency Knowledge Graph (`docs/KNOWLEDGE_GRAPH.md` + `.agents/AGENTS.md`):**
+  - Created Mermaid system topology + `Change X -> Must Update Y` impact matrix covering `G0`, `G+1 Active`, `G+1 Future (FUT-*)`, `Built +26' Chhat & Rooftop`, `Exterior Equipment`, and `CAD/3D/PDF/Test` verification, wired into `.agents/AGENTS.md` SOP Rule #2.
+- **`Page 2` Future Plan Sync (`pdf_sync.py`, `outputs/plans/svg/page02_first_floor_plan.svg`, `docs/FUTURE_PLAN_ROADMAP.md`):**
+  - Replaced stale Right Legend rows (`FUT-R8 289.3 sf`, `FUT-R9/10 244 sf`, `FUT-R2/R3 166.6 sf`) with accurate post-`F-ST`/`F-R6` deductions:
+    - `FUT-R4/R5 Future Rear Bedroom + Alcove` (`209.0 sf`)
+    - `FUT-R11 Future Front Suite (via F-D7 Slider)` (`168.0 sf`)
+    - `FUT-R10 Future Study (Over R10; INV-BAT Moves)` (`110.8 sf`)
+    - `FUT-R1/R2 Future Wash L + Rear Lobby (No R3)` (`166.6 sf`)
+  - Cleared stale `SWH-1 / OHT-1 Above Shed` note from `FUT-R4` Rear Terrace and added `INV-BAT-1F` forward relocation callout (`F-T1 West`) on `FUT-R10`.

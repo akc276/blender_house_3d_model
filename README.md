@@ -14,6 +14,7 @@
 │   ├── cad_export.py        # AutoCAD DXF & vector SVG exporters
 │   └── pdf_sync.py          # Syncs PDF floor plans, Page 11 elevation & Pages 12-14 Cycles renders
 ├── docs/
+│   ├── KNOWLEDGE_GRAPH.md     # Architectural dependency & ripple-effect graph (G0->G1->Roof->Outputs)
 │   ├── PROJECT_FAQ.md         # Structured architectural, beam/cost, greywater & MEP FAQ
 │   ├── FUTURE_PLAN_ROADMAP.md # Phase 2 expansion & maintenance roadmap (synced w/ Pages 2-3)
 │   └── OUTPUT_PAGE_MAP.md     # Master PDF Page (01-22) <-> output file mapping

@@ -22,6 +22,8 @@ This repository uses a **Two-Tier Agent Customization System**:
 
 ## Structured Project Knowledge & Memory Ledgers
 
+- [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md) - **Mandatory Dependency & Ripple-Effect Knowledge Graph** (`trace every outgoing edge before finishing any G0, G+1, FUT-*, Roof, MEP, or 3D update`).
+- [`docs/OUTPUT_PAGE_MAP.md`](../docs/OUTPUT_PAGE_MAP.md) - Master mapping of PDF Pages `01..22` <-> `outputs/` deliverables.
 - [`docs/PROJECT_FAQ.md`](../docs/PROJECT_FAQ.md) - Structured Q&A / FAQ ledger capturing every design rationale, cost/structural check, and plumbing decision.
 - [`docs/FUTURE_PLAN_ROADMAP.md`](../docs/FUTURE_PLAN_ROADMAP.md) - Staged Phase 2 future-expansion specifications (kept strictly in sync with PDF Page 2 & Page 3).
 - [`.agents/LOGBOOK.md`](./LOGBOOK.md) - Timestamped engineering session ledger tracking completed work, tests, and decision rationale.
@@ -30,6 +32,7 @@ This repository uses a **Two-Tier Agent Customization System**:
 
 ## Agent Precedence & Maintenance SOP
 1. **Generic Rules Primacy:** Global agent standards in `global_agent_standards/AGENTS.md` define core agent behavior and must never be overridden by project code.
-2. **Preserve User Directives:** Never alter core user design constraints without explicit user approval first.
-3. **Commit Every Change Locally (`Never Push`):** Run `pytest` and commit every completed change locally (`git add` + `git commit`). NEVER run `git push`.
-4. **No Hardcoded Absolute Paths:** Never hardcode user-specific absolute paths in version-controlled markdown or code files.
+2. **Knowledge-Graph Traversal Mandatory:** Before modifying any floor, wall, utility, or script, check [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md) and update every downstream dependent sheet, legend, future plan (`FUT-*`), doc, SVG, and elevation.
+3. **Preserve User Directives:** Never alter core user design constraints without explicit user approval first.
+4. **Commit Every Change Locally (`Never Push`):** Run `pytest` and commit every completed change locally (`git add` + `git commit`). NEVER run `git push`.
+5. **No Hardcoded Absolute Paths:** Never hardcode user-specific absolute paths in version-controlled markdown or code files.
