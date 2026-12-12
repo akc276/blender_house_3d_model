@@ -26,6 +26,7 @@ def test_svg_export_from_pdf(tmp_path: Path) -> None:
     if pdf_path.exists():
         svgs = export_pdf_pages_svg(pdf_path, tmp_path, pages=(1,))
         assert len(svgs) == 1
+        assert svgs[0].name == "page01_ground_floor_plan.svg"
         assert svgs[0].exists()
         assert "<svg" in svgs[0].read_text(encoding="utf-8")[:500]
 

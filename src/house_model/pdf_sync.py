@@ -922,17 +922,17 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
     pdf_p = Path(pdf_path)
     rdir = Path(renders_dir)
     required = [
-        "view1_front_elevation.png",
-        "view1_contractor_labeled.png",
-        "view2_east_garden.png",
-        "view2_east_garden_labeled.png",
-        "view3_rear_northeast.png",
-        "view3_rear_northeast_labeled.png",
-        "view4_driveway_entry.png",
-        "view4_driveway_entry_labeled.png",
-        "view5_1f_terrace.png",
-        "view5_1f_terrace_labeled.png",
-        "view6_r6_tv_almirah.png",
+        "page12_view1a_front_elevation.png",
+        "page12_view1b_front_elevation_labeled.png",
+        "page13_view2a_east_garden.png",
+        "page13_view2b_east_garden_labeled.png",
+        "page14_view3a_rear_northeast.png",
+        "page14_view3b_rear_northeast_labeled.png",
+        "page15_view4a_driveway_entry.png",
+        "page15_view4b_driveway_entry_labeled.png",
+        "page16_view5a_1f_terrace.png",
+        "page16_view5b_1f_terrace_labeled.png",
+        "page17_view6_r6_tv_almirah.png",
     ]
     for fname in required:
         if not (rdir / fname).exists():
@@ -970,10 +970,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "PAGE 12: SYNCED BLENDER 3D RENDERS - VIEW 1: NORTH FRONT ELEVATION",
         "Cycles Photorealistic 3D Model (Clean + Contractor-Labeled)  |  Bhiwani 28.8°N North Front  |  +26'-0\" G+1 Roof",
         "VIEW 1A (CLEAN) - G+1 NORTH FRONT ELEVATION (G1 & G2 13'-0\" GATES | BULLNOSE RAMPS | 4'-10\" SCREEN PARAPET)",
-        rdir / "view1_front_elevation.png",
+        rdir / "page12_view1a_front_elevation.png",
         "Clean street-level view looking South (+Y): G1 (13'-0\"×7'-0\" pillar-free) & G2 (13'-0\"×6'-0\") gates with flared bullnose turning ramps; flat +1'-0\" barrier-free ground level; flush F-L1 (14'-8\") + F-R7 facade; 3'-6\" Teak/WPC & Charcoal MS railing (F-P3); R9 stair rain hood; and 4'-10\" grooved front parapet screening 7.7 kWp solar.",
         "VIEW 1B (LABELED) - CONTRACTOR DIMENSIONED FRONT ELEVATION (+13'-6\" 1F | +26'-0\" ROOF | 12'-6\" F2F)",
-        rdir / "view1_contractor_labeled.png",
+        rdir / "page12_view1b_front_elevation_labeled.png",
         "Annotated contractor handoff render showing 60'-0\" plot (33'-3\" house + 26'-9\" garden), +13'-6\" 1F & +26'-0\" roof datums (12'-6\" F2F, 25\" POP+HVAC plenum), 12'-2\" OW3 compound wall, R13 washroom (+D14), 4\" RWH street exhaust, and solid dead-end street closure at X=60'-0\".",
     )
 
@@ -982,10 +982,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "PAGE 13: SYNCED BLENDER 3D RENDERS - VIEW 2: SOUTH-EAST GARDEN & EAST ELEVATION",
         "East OW2 Facade, Flat Zero-Step D8 Exit, Garden Room Exhausts & Kitchen Garden  |  Cycles 3D Model (Clean + Labeled)",
         "VIEW 2A (CLEAN) - EAST OW2 ELEVATION, ZERO-STEP D8 EXIT, GARDEN EXHAUSTS, 13'-0\" G2 GATE & PERGOLA",
-        rdir / "view2_east_garden.png",
+        rdir / "page13_view2a_east_garden.png",
         "Elevated North-East perspective showcasing 26'-9\"×60'-0\" Kitchen Garden (13'-0\" G2 gate, 4 brick-bordered veg beds, 10'×10' pergola, 6 root-safe fruit trees >=10' from OW2), teak-flanked zero-step D8 exit, Garden-side room exhaust cowls (R3/R6/R7/R8/R11/R13), green RWH pipes, and arched OHT-1 + 32° SWH-1.",
         "VIEW 2B (LABELED) - CONTRACTOR DIMENSIONED EAST & KITCHEN GARDEN PERSPECTIVE",
-        rdir / "view2_east_garden_labeled.png",
+        rdir / "page13_view2b_east_garden_labeled.png",
         "Contractor-labeled view marking 26'-9\" garden width, G1/G2 13'-0\" gates, 33'-3\" house width, F-P3 Teak/WPC & MS railing, F-L1 flush with F-R6 (14'-8\"), 7.7 kWp solar behind front screen parapet, OHT-1 (2,500 L curved roof), SWH-1 (300 LPD, 32° S), and RWH pit/exhaust.",
     )
 
@@ -994,10 +994,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "PAGE 14: SYNCED BLENDER 3D RENDERS - VIEW 3: NORTH-EAST REAR, ROOF SOLAR & MS-STAIR",
         "Blind Neighbor OW1 Wall, 2-Turn Open-East MS-STAIR, Locked Inv/Bat Cabinet & 28° South Solar  |  Clean + Labeled",
         "VIEW 3A (CLEAN) - REAR OW1, 2-TURN MS-STAIR BEHIND F-R6, LOCKED CABINET, 28° SOLAR & CURVED OHT-1",
-        rdir / "view3_rear_northeast.png",
+        rdir / "page14_view3a_rear_northeast.png",
         "Rear perspective showing blind OW1 boundary wall (zero openings toward neighbor), G+1 interior-terrace windows (F-W1/F-W2), compact 2-turn open-East MS-STAIR behind F-R6 (5'-5\" clear of OW1), waterproof locked inverter/battery cabinet underneath, 14×550W PV (28° True South), 32° SWH-1, and curved OHT-1.",
         "VIEW 3B (LABELED) - CONTRACTOR DIMENSIONED REAR, ROOFTOP SOLAR/SWH & UNDER-STAIR CABINET",
-        rdir / "view3_rear_northeast_labeled.png",
+        rdir / "page14_view3b_rear_northeast_labeled.png",
         "Annotated rear view highlighting blind OW1 rule, F-W1/F-W2 openings, 7.7 kWp PV (28° True South, Dec 21 shade-free pitch), SWH-1 (300 LPD, 32° S), OHT-1 (2,500 L curved roof + RWH drain), 2-turn MS-STAIR, locked cemented 8 kW Inv + 8(+4 spare) Bat cabinet, and compost/veg beds.",
     )
 
@@ -1006,10 +1006,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "PAGE 15: SYNCED BLENDER 3D RENDERS - VIEW 4: R9 3-TURN STAIR @ W4 & SINGLE D9 DOOR",
         "Compact 3-Turn Staircase Starting Adjacent to W4  |  17'-8\"×9'-6\" SUV Car Parking  |  D13 Removed (D9 Only)",
         "VIEW 4A (CLEAN) - R9 3-TURN STAIR @ W4, 17'-8\" CLEAR CAR PARKING, SINGLE D9 DOOR & R7 CHIMNEY",
-        rdir / "view4_driveway_entry.png",
+        rdir / "page15_view4a_driveway_entry.png",
         "Eye-level entry inside G1 looking North into R9 Driveway: shows the compact 3-turn (4-flight, 20×7.5\") staircase starting right beside W4 kitchen window (leaving 17'-8\"×9'-6\" full-width SUV parking in front + 30\" side aisle to single D9 door), walled LPG-R7 bay, MDB/EV point, and NE R7 6\" chimney cowl.",
         "VIEW 4B (LABELED) - CONTRACTOR DIMENSIONED R9 3-TURN STAIRCASE & 17'-8\" PARKING BAY",
-        rdir / "view4_driveway_entry_labeled.png",
+        rdir / "page15_view4b_driveway_entry_labeled.png",
         "Contractor-labeled driveway view marking 3-turn stair @ W4 (17'-8\" clear car parking), single driveway door D9 (D13 removed per floor map), R7 6\" chimney cowl (+8'-7\"), W4 (4'-0\"), LPG-R7 bay, MDB + Net Meter + EV 16A pier, and W5 (4'-0\").",
     )
 
@@ -1018,10 +1018,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "PAGE 16: SYNCED BLENDER 3D RENDERS - VIEW 5: FIRST FLOOR TERRACE (F-T1) & STAIR LANDING",
         "F-T1 3-Turn Stairwell Cutout + Rain Hood  |  Flush F-R7 + F-L1 (F-D7 6'-0\" Slider)  |  1F East Terrace Exhausts",
         "VIEW 5A (CLEAN) - F-T1 TERRACE LOOKING NW (3-TURN STAIR HOOD, F-W3, LPG-1F, F-D7 SLIDER & EAST EXHAUSTS)",
-        rdir / "view5_1f_terrace.png",
+        rdir / "page16_view5a_1f_terrace.png",
         "First Floor F-T1 terrace view showing the compact 3-turn stairwell cutout safety railing & glass rain hood tucked in the rear-left corner (leaving 20'-10\" open terrace in front), F-R7 Kitchen (F-W3 + LPG-1F bay + 6\" roof chimney), 14'-8\" F-L1 flush facade with F-D7 6'-0\" slider, and 1F East Terrace exhaust cowls.",
         "VIEW 5B (LABELED) - CONTRACTOR DIMENSIONED 1F TERRACE, STAIR LANDING & EAST EXHAUSTS",
-        rdir / "view5_1f_terrace_labeled.png",
+        rdir / "page16_view5b_1f_terrace_labeled.png",
         "Contractor-labeled 1F terrace view highlighting R9 3-turn stair landing & rain hood, F-R7 Kitchen (F-W3 + LPG-1F), F-D7 6'-0\" slider centered in 14'-8\" flush F-L1, and East Terrace exhaust cowls (F-R4/F-R7/F-L1/F-R6) discharging away from neighbor boundary walls.",
     )
 
@@ -1030,7 +1030,7 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "PAGE 17: SYNCED BLENDER 3D RENDERS - VIEW 6: R6 BEDROOM UNBLOCKED D7 & ORIGINAL ALMIRAH",
         "Alm_R6 Reverted to Original IW2 South Wall (6'-6\"×2'-0\"×10'H) Clear East of Unblocked D7 Doorway",
         "VIEW 6 (CLEAN) - R6 BEDROOM (12'-0\"×12'-0\") LOOKING SOUTH AT UNBLOCKED D7 (3'-0\") & ORIGINAL ALMIRAH",
-        rdir / "view6_r6_tv_almirah.png",
+        rdir / "page17_view6_r6_tv_almirah.png",
         "Interior render of R6 Bedroom (12'-0\"×12'-0\"): Bed_R6 restored to North wall facing South; D7 (3'-0\") reverted to original X=248..284\" completely unblocked; and 6'-6\"×2'-0\"×10'-0\"H flush Alm_R6 reverted to its original IW2 South wall position east of D7.",
     )
 

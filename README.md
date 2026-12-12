@@ -14,22 +14,24 @@
 │   ├── cad_export.py        # AutoCAD DXF & vector SVG exporters
 │   └── pdf_sync.py          # Syncs PDF floor plans, Page 11 elevation & Pages 12-14 Cycles renders
 ├── docs/
-│   ├── PROJECT_FAQ.md       # Structured architectural, beam/cost, greywater & MEP FAQ
-│   └── FUTURE_PLAN_ROADMAP.md # Phase 2 expansion & maintenance roadmap (synced w/ Pages 2-3)
+│   ├── PROJECT_FAQ.md         # Structured architectural, beam/cost, greywater & MEP FAQ
+│   ├── FUTURE_PLAN_ROADMAP.md # Phase 2 expansion & maintenance roadmap (synced w/ Pages 2-3)
+│   └── OUTPUT_PAGE_MAP.md     # Master PDF Page (01-22) <-> output file mapping
 ├── tests/
 │   └── unit/
 ├── outputs/
 │   ├── plans/
-│   │   ├── digitalized_floor_plan_LABELED.pdf   # 22-page synced dossier (Plans + Elev + Renders)
-│   │   ├── digitalized_floor_plan_LABELED.dxf   # Editable 1:1 multi-layer AutoCAD DXF
+│   │   ├── digitalized_floor_plan_LABELED.pdf # Master 22-page synced dossier
+│   │   ├── page01-03_floor_and_roof_plans.dxf # Editable 1:1 multi-layer AutoCAD DXF (Pages 01-03)
 │   │   └── svg/
-│   │       └── digitalized_floor_plan_page1.svg # Editable vector SVG (Pages 1–4)
+│   │       └── page01..07,11_*.svg            # Page-numbered vector SVGs matching PDF Pages
 │   ├── models_3d/
-│   │   ├── digitalized_house_3d_model.blend     # Labeled Blender scene
-│   │   ├── house_3d_model.blend                 # Base Blender scene
-│   │   ├── digitalized_house_3d_model.glb       # Universal glTF 2.0 3D model (PBR)
-│   │   └── digitalized_house_3d_model.fbx       # Universal FBX 3D model
-│   └── renders/             # Clean & contractor-labeled Cycles 3D PNG renders (Views 1-6)
+│   │   ├── page11-17_digitalized_house_3d_model.blend # Labeled Blender scene (drives Pages 11-17)
+│   │   ├── page11-17_house_3d_model.blend             # Base Blender scene
+│   │   ├── page11-17_digitalized_house_3d_model.glb   # Universal glTF 2.0 3D model (PBR)
+│   │   └── page11-17_digitalized_house_3d_model.fbx   # Universal FBX 3D model
+│   └── renders/
+│       └── page12..17_view1..6*.png           # Page-numbered Cycles 3D PNG renders (Views 1-6)
 ├── pyproject.toml
 └── .agents/                 # Global + Project-specific architectural SOPs & LOGBOOK.md
 ```

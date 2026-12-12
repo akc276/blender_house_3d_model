@@ -752,3 +752,23 @@
   - `outputs/models_3d/digitalized_house_3d_model.blend`, `house_3d_model.blend`, `.glb`, `.fbx`
   - `outputs/renders/` (tracked in `.gitignore`)
 - Updated `tests/unit/test_exports.py`, `README.md`, `.gitignore`, and `.agents/project_specific/labeling_dimensions_and_git_sop.md` (Section 1B) so all future runs and scripts write exclusively to `outputs/`.
+
+---
+
+## 2026-12-13 03:45 IST — Page-Numbered Output Filenames & PDF Page <-> Output Master Map (`docs/OUTPUT_PAGE_MAP.md`)
+
+### User Directives
+1. Question: Should `docs/` be moved into `outputs/`? (Push back: keep `docs/` as source-of-truth Markdown at repo root vs `outputs/` as compiled deliverables).
+2. Map which output file is used in every page of the PDF, and name output files by their PDF page numbers.
+
+### Changes Applied
+- **Page-Numbered Artifact Naming:**
+  - `outputs/plans/page01-03_floor_and_roof_plans.dxf`
+  - `outputs/plans/svg/page01_ground_floor_plan.svg` .. `page07_structural_columns_beams.svg`, `page11_front_elevation_vector.svg`
+  - `outputs/models_3d/page11-17_*` (`.blend`, `.glb`, `.fbx`)
+  - `outputs/renders/page12_view1a_front_elevation.png` .. `page17_view6_r6_tv_almirah.png`
+- **Exporter & Sync Code Updated:**
+  - Updated `cad_export.py` (`SVG_PAGE_SLUGS`, default `pages=(1,2,3,4,5,6,7,11)`), `pdf_sync.py` (page-prefixed PNG paths), `tests/unit/test_exports.py`, and `render_all.py`.
+- **Master Page Map Created:**
+  - Added `docs/OUTPUT_PAGE_MAP.md` mapping Pages `01..22` <-> `outputs/` files <-> `docs/` specs (also flagging legacy PDF Pages `18..22` for cleanup during the upcoming Blender sync).
+- Re-synced PDF (`sync_pdf`), exported all 8 vector SVGs, verified `7/7` pytest pass, and committed locally on `main`.

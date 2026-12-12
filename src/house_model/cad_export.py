@@ -287,8 +287,24 @@ def export_dxf(output_path: str | Path) -> Path:
     return out
 
 
-def export_pdf_pages_svg(pdf_path: str | Path, output_dir: str | Path, pages: tuple[int, ...] = (1, 2, 3, 4)) -> list[Path]:
-    """Export specified 1-based pages of the PDF floor plan dossier as editable vector SVG files."""
+SVG_PAGE_SLUGS: dict[int, str] = {
+    1: "ground_floor_plan",
+    2: "first_floor_plan",
+    3: "roof_solar_plan",
+    4: "kitchen_garden_plan",
+    5: "mep_plumbing_greywater_rwh",
+    6: "mep_electrical_lan_earthing",
+    7: "structural_columns_beams",
+    11: "front_elevation_vector",
+}
+
+
+def export_pdf_pages_svg(
+    pdf_path: str | Path,
+    output_dir: str | Path,
+    pages: tuple[int, ...] = (1, 2, 3, 4, 5, 6, 7, 11),
+) -> list[Path]:
+    """Export specified 1-based pages of the PDF dossier as page-numbered editable SVG files."""
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     doc = pymupdf.open(str(pdf_path))
@@ -296,7 +312,9 @@ def export_pdf_pages_svg(pdf_path: str | Path, output_dir: str | Path, pages: tu
     for pno in pages:
         page = doc[pno - 1]
         svg_text = page.get_svg_image(text_as_path=False)
-        target = out_dir / f"digitalized_floor_plan_page{pno}.svg"
+        slug = SVG_PAGE_SLUGS.get(pno)
+        fname = f"page{pno:02d}_{slug}.svg" if slug else f"page{pno:02d}.svg"
+        target = out_dir / fname
         target.write_text(svg_text, encoding="utf-8")
         exported.append(target)
     doc.close()

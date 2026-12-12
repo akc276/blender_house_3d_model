@@ -1,0 +1,31 @@
+# PDF Page <-> Output File Master Map
+
+**Master Dossier:** [`outputs/plans/digitalized_floor_plan_LABELED.pdf`](../outputs/plans/digitalized_floor_plan_LABELED.pdf) (22 pages)
+
+> **Why `docs/` Stays at Repository Root (`docs/` vs `outputs/`):**
+> `docs/` holds **source-controlled Markdown engineering specifications** (`PROJECT_FAQ.md`, `FUTURE_PLAN_ROADMAP.md`, `OUTPUT_PAGE_MAP.md`), just like `src/` holds Python source code. `outputs/` holds **generated/exported binary & vector artifacts** built from `src/` and synced with `docs/`. Keeping source specs separate from compiled outputs prevents accidental deletion or clutter when regenerating renders/exports.
+
+---
+
+## Page-by-Page Mapping (Pages 01–22)
+
+| PDF Page | Sheet Title & Scope | Page-Numbered Output File(s) | Multi-Page / 3D Sources & Synced Docs |
+| :--- | :--- | :--- | :--- |
+| **Page 01** | Ground Floor Plan (`G0`, `R1..R13`, `R9` 3-turn stair, Street `UGWT-1` & `MH-1`, Grease Trap) | [`outputs/plans/svg/page01_ground_floor_plan.svg`](../outputs/plans/svg/page01_ground_floor_plan.svg) | [`page01-03_floor_and_roof_plans.dxf`](../outputs/plans/page01-03_floor_and_roof_plans.dxf) · `docs/PROJECT_FAQ.md` (§2) |
+| **Page 02** | First Floor (`G+1`: `F-L1`, `F-R7`, `F-H1`, `F-DR`, L-shaped `F-R6`, `FUT-*` Phase 2) | [`outputs/plans/svg/page02_first_floor_plan.svg`](../outputs/plans/svg/page02_first_floor_plan.svg) | [`page01-03_floor_and_roof_plans.dxf`](../outputs/plans/page01-03_floor_and_roof_plans.dxf) · `docs/FUTURE_PLAN_ROADMAP.md` (§1) |
+| **Page 03** | Upper Chhat / Roof Utility (`OHT-1`, `32° SWH-1`, `7.7 kWp` Solar PV `28° S`, `LA`) | [`outputs/plans/svg/page03_roof_solar_plan.svg`](../outputs/plans/svg/page03_roof_solar_plan.svg) | [`page01-03_floor_and_roof_plans.dxf`](../outputs/plans/page01-03_floor_and_roof_plans.dxf) · `docs/FUTURE_PLAN_ROADMAP.md` (§1B) |
+| **Page 04** | Kitchen Garden (`26'-9" × 60'-0"`), `G2` Gate, Trees (`>=10'` from `OW2`), RWH | [`outputs/plans/svg/page04_kitchen_garden_plan.svg`](../outputs/plans/svg/page04_kitchen_garden_plan.svg) | Internal PDF vector + synced SVG |
+| **Page 05** | **MEP 1:** Plumbing, Sewage (`1:40`/`1:60`/`1:80`), Grease Trap, RWH, Gas | [`outputs/plans/svg/page05_mep_plumbing_greywater_rwh.svg`](../outputs/plans/svg/page05_mep_plumbing_greywater_rwh.svg) | `docs/PROJECT_FAQ.md` (§2) · `synced_mep_and_plumbing_standards.md` |
+| **Page 06** | **MEP 2:** Electrical, Washroom Circuits, `Cat6A` LAN, `E1..E3` Earthing, CCTV | [`outputs/plans/svg/page06_mep_electrical_lan_earthing.svg`](../outputs/plans/svg/page06_mep_electrical_lan_earthing.svg) | `docs/PROJECT_FAQ.md` (§3) · `mep_and_furniture.py` |
+| **Page 07** | **ENG 1:** `C1..C23` RCC Columns, `TB-L1` Concealed Beam Audit, Flush Almirah | [`outputs/plans/svg/page07_structural_columns_beams.svg`](../outputs/plans/svg/page07_structural_columns_beams.svg) | `docs/PROJECT_FAQ.md` (§1) · `docs/FUTURE_PLAN_ROADMAP.md` |
+| **Page 08** | **Annexure A:** RCC Columns vs. Gatar-Patthar, Anti-Rust & Concrete Mix Ratios | *(Embedded in master PDF)* | — |
+| **Page 09** | **Annexure B:** Marble vs. GVT Tiles Engineering & Site Checklist | *(Embedded in master PDF)* | — |
+| **Page 10** | **BOQ:** Material Samples & 3-Tier Cost Estimation (`INR 2026`) | *(Embedded raster + PDF table)* | — |
+| **Page 11** | **ELEV 1:** Dimensioned Vector G+1 North Front Elevation (`+0'-0"` to `+33'-10"`) | [`outputs/plans/svg/page11_front_elevation_vector.svg`](../outputs/plans/svg/page11_front_elevation_vector.svg) | [`page11-17_house_3d_model.blend`](../outputs/models_3d/page11-17_house_3d_model.blend) · `pdf_sync.py` |
+| **Page 12** | **VIEW 1:** North Front Elevation (Clean `1A` + Contractor Labeled `1B`) | [`page12_view1a_front_elevation.png`](../outputs/renders/page12_view1a_front_elevation.png) <br> [`page12_view1b_front_elevation_labeled.png`](../outputs/renders/page12_view1b_front_elevation_labeled.png) | [`page11-17_digitalized_house_3d_model.blend`](../outputs/models_3d/page11-17_digitalized_house_3d_model.blend) / `.glb` / `.fbx` |
+| **Page 13** | **VIEW 2:** South-East Garden & East `OW2` Elevation (Clean `2A` + Labeled `2B`) | [`page13_view2a_east_garden.png`](../outputs/renders/page13_view2a_east_garden.png) <br> [`page13_view2b_east_garden_labeled.png`](../outputs/renders/page13_view2b_east_garden_labeled.png) | [`page11-17_digitalized_house_3d_model.blend`](../outputs/models_3d/page11-17_digitalized_house_3d_model.blend) / `.glb` / `.fbx` |
+| **Page 14** | **VIEW 3:** Rear `OW1`, 2-Turn `MS-STAIR`, Solar & `OHT-1` (Clean `3A` + Labeled `3B`) | [`page14_view3a_rear_northeast.png`](../outputs/renders/page14_view3a_rear_northeast.png) <br> [`page14_view3b_rear_northeast_labeled.png`](../outputs/renders/page14_view3b_rear_northeast_labeled.png) | [`page11-17_digitalized_house_3d_model.blend`](../outputs/models_3d/page11-17_digitalized_house_3d_model.blend) / `.glb` / `.fbx` |
+| **Page 15** | **VIEW 4:** `R9` 3-Turn Stair @ `W4` & Single `D9` Door (Clean `4A` + Labeled `4B`) | [`page15_view4a_driveway_entry.png`](../outputs/renders/page15_view4a_driveway_entry.png) <br> [`page15_view4b_driveway_entry_labeled.png`](../outputs/renders/page15_view4b_driveway_entry_labeled.png) | [`page11-17_digitalized_house_3d_model.blend`](../outputs/models_3d/page11-17_digitalized_house_3d_model.blend) / `.glb` / `.fbx` |
+| **Page 16** | **VIEW 5:** First Floor Terrace `F-T1` & Stair Landing (Clean `5A` + Labeled `5B`) | [`page16_view5a_1f_terrace.png`](../outputs/renders/page16_view5a_1f_terrace.png) <br> [`page16_view5b_1f_terrace_labeled.png`](../outputs/renders/page16_view5b_1f_terrace_labeled.png) | [`page11-17_digitalized_house_3d_model.blend`](../outputs/models_3d/page11-17_digitalized_house_3d_model.blend) / `.glb` / `.fbx` |
+| **Page 17** | **VIEW 6:** `R6` Bedroom Unblocked `D7` & Original `Alm_R6` Interior | [`page17_view6_r6_tv_almirah.png`](../outputs/renders/page17_view6_r6_tv_almirah.png) | [`page11-17_digitalized_house_3d_model.blend`](../outputs/models_3d/page11-17_digitalized_house_3d_model.blend) / `.glb` / `.fbx` |
+| **Pages 18–22** | Legacy Conceptual Views (`VIEW 3`, `5`, `8`, `11`, `14`) *(Outdated pre-1F/stair drafts — pending replacement after 3D update)* | *(Embedded internally in legacy PDF pages)* | Pending cleanup/replacement when Blender 3D is updated for restructured `1F` |
