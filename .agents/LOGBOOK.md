@@ -772,3 +772,21 @@
 - **Master Page Map Created:**
   - Added `docs/OUTPUT_PAGE_MAP.md` mapping Pages `01..22` <-> `outputs/` files <-> `docs/` specs (also flagging legacy PDF Pages `18..22` for cleanup during the upcoming Blender sync).
 - Re-synced PDF (`sync_pdf`), exported all 8 vector SVGs, verified `7/7` pytest pass, and committed locally on `main`.
+
+---
+
+## 2026-12-13 03:54 IST — Added `[F-ST]` Front-of-Stairs Store Room (`9'-6"×6'-6"`, `No-POP 0"` Drop) to `Page 2`, `Page 3`, `Page 7`, and Docs
+
+### User Directives
+1. Evaluate placing a `G+1` Store Room `[F-ST]` directly in front (South) of `[F-L1]` stairs.
+2. Ensure **zero visible drop beam below `R9`** even **without POP** (`bare painted ceiling`).
+
+### Changes Applied
+- **`Page 2` (`pdf_sync.py` & `outputs/plans/svg/page02_first_floor_plan.svg`):**
+  - Added **`[F-ST]` Store Room** (`X=14..128"`, `Y=115..193"`, **`9'-6" × 6'-6"` = `61.8 sq. ft.`**) flush along `OW4` (West), `IW10` (East), and `G-2` (`C4–C5` South line).
+  - Added **`F-D10 (2'-6")`** door from `[F-L1]` stair landing, relocated **`F-W1B (3'-0")`** to `[F-L1]` East wall (`X=128"`, `Y=198..224"`) facing `F-T1` for bright stair daylight, and placed **`F-V3 (2'-10")`** + **`LPG-1F (Out)`** along `[F-ST]` South wall. Updated Legend Row 3 & Bottom Note 3.
+- **`Page 3` (`pdf_sync.py` & `outputs/plans/svg/page03_roof_solar_plan.svg`):**
+  - Added `[F-L1] + [F-ST]` front-left `+26'-0"` Chhat Roof Wing (`~692 sq. ft.` total roof, `0%` Solar PV shading).
+- **`Page 7` (`pdf_sync.py` & `outputs/plans/svg/page07_structural_columns_beams.svg`):**
+  - Added **`TB-C4C5` (`18"×6"` flush slab band on `G-2` `C4–C5`)** + updated **`TB-L1` (`18"×6"` flush band)** + `No-POP` Cost Audit noting **`4.5"` AAC walls + flush slab bands inside `6"` RCC slab = `0"` visible drop beam without POP**.
+- **Docs (`docs/PROJECT_FAQ.md`, `docs/FUTURE_PLAN_ROADMAP.md`):** Synced `[F-ST]` specs & no-POP `TB-C4C5` audit.

@@ -338,8 +338,9 @@ def _fix_page2(page: pymupdf.Page) -> None:
         def py2(iny: float) -> float:
             return 928.20 - iny * 1.07818
 
-        # --- COMPLETE 1F RESTRUCTURING: NO F-R1/F-V1, NO F-R4+F-R5; Master Suite (16'-10"x14'-9") + Big Master Washroom (12'-0"x7'-6" on OW2 & R6 wall!) + [F-R7] + [F-L1] Over R9 Stairs ---
+        # --- COMPLETE 1F RESTRUCTURING: NO F-R1/F-V1, NO F-R4+F-R5; Master Suite + Big Master Washroom + [F-R7] + [F-L1] + [F-ST] ---
         _redact_text_rect(page, pymupdf.Rect(195.0, 145.0, 610.0, 815.0))
+        _redact_text_rect(page, pymupdf.Rect(210.0, 815.0, 340.0, 865.0))
 
         # 0) Repaint ENTIRE plan floorplate interior (X=0..399", Y=106..706") clean open terrace Slate before drawing Active Built Shed Rooms!
         page.draw_rect(pymupdf.Rect(px2(14.0), py2(706.0), px2(385.0), py2(115.0)), color=None, fill=(0.945, 0.961, 0.976))
@@ -444,20 +445,35 @@ def _fix_page2(page: pymupdf.Page) -> None:
         _draw_pill(page, pymupdf.Rect(px2(342.0), py2(381.0), px2(383.0), py2(371.0)), "F-W4 (4')", (3 / 255, 105 / 255, 161 / 255), (3 / 255, 105 / 255, 161 / 255), fontsize=5.0)
         page.insert_textbox(pymupdf.Rect(px2(215.0), py2(412.0), px2(375.0), py2(335.0)), "[F-H1] MASTER BEDROOM SUITE\n16'-10\" × 14'-9\" (~248 sq. ft.)\nFlush Almirah + F-D6 to 12'×5'-6\" Wardrobe", fontname="hebo", fontsize=7.0, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
 
-        # 4) [F-L1] COVERED STAIR HUB OVER R9 STAIRS (X=14..128", Y=202..325" + East C9 Entry Pocket X=128..185", Y=228..283")
+        # 4) [F-L1] COVERED STAIR HUB (X=14..128", Y=202..325" + Pocket X=128..185", Y=228..283") + [F-ST] FRONT-OF-STAIRS STORE ROOM (X=14..128", Y=115..193" -> 9'-6"x6'-6" = 61.8 sf)
         fl_x0, fl_x1, fl_ex = px2(14.0), px2(128.0), px2(185.0)
         fl_y_n, fl_y_c9, fl_y_m, fl_y_s, fl_y_so = py2(325.0), py2(283.0), py2(228.0), py2(202.0), py2(193.0)
-        page.draw_rect(pymupdf.Rect(px2(0.0), fl_y_n, fl_x0, fl_y_so), color=None, fill=WALL_STROKE)
+        st_y_in, st_y_out = py2(115.0), py2(106.0)
+        st_ex = px2(137.0)
+        # OW4 outer left wall & interiors
+        page.draw_rect(pymupdf.Rect(px2(0.0), fl_y_n, fl_x0, st_y_out), color=None, fill=WALL_STROKE)
         page.draw_rect(pymupdf.Rect(fl_x0, fl_y_n, fl_x1, fl_y_s), color=None, fill=(240 / 255, 253 / 255, 244 / 255))
         page.draw_rect(pymupdf.Rect(fl_x1, fl_y_c9, fl_ex, fl_y_m), color=None, fill=(240 / 255, 253 / 255, 244 / 255))
-        page.draw_rect(pymupdf.Rect(fl_x0, fl_y_s, fl_x1 + 4.0, fl_y_so), color=None, fill=DARK_SLATE)
+        # [F-ST] Store Room fill (soft lavender-amber, Y=115..193", X=14..128")
+        page.draw_rect(pymupdf.Rect(fl_x0, fl_y_so, fl_x1, st_y_in), color=None, fill=(237 / 255, 233 / 255, 254 / 255))
+        # [F-L1] <-> [F-ST] divider wall (Y=193..202") + F-D10 (2'-6") door into Store Room
+        page.draw_rect(pymupdf.Rect(fl_x0, fl_y_s, st_ex, fl_y_so), color=None, fill=DARK_SLATE)
+        page.draw_rect(pymupdf.Rect(px2(82.0), fl_y_s, px2(112.0), fl_y_so), color=None, fill=(1.0, 0.984, 0.922))
+        _draw_pill(page, pymupdf.Rect(px2(78.0), fl_y_so + 2.0, px2(116.0), fl_y_so + 12.0), "F-D10 (2'-6\")", (180 / 255, 83 / 255, 9 / 255), (180 / 255, 83 / 255, 9 / 255), fontsize=4.8)
+        # C9 Pocket walls (Y=228") + East wall along IW10 down to G-2 (X=128..137", Y=106..228")
         page.draw_rect(pymupdf.Rect(fl_x1, fl_y_m - 4.0, fl_ex + 4.5, fl_y_m + 3.0), color=None, fill=DARK_SLATE)
         page.draw_rect(pymupdf.Rect(fl_ex, fl_y_c9, fl_ex + 4.5, fl_y_m + 3.0), color=None, fill=DARK_SLATE)
-        page.draw_rect(pymupdf.Rect(fl_x1, fl_y_m, fl_x1 + 4.5, fl_y_s), color=None, fill=DARK_SLATE)
-        page.draw_rect(pymupdf.Rect(px2(66.0), fl_y_s, px2(114.0), fl_y_so), color=(3 / 255, 105 / 255, 161 / 255), fill=(224 / 255, 242 / 255, 254 / 255), width=0.8)
-        _draw_pill(page, pymupdf.Rect(px2(68.0), fl_y_so + 3.0, px2(114.0), fl_y_so + 13.0), "F-W1B (4')", (3 / 255, 105 / 255, 161 / 255), (3 / 255, 105 / 255, 161 / 255), fontsize=5.2)
-        page.draw_rect(pymupdf.Rect(px2(18.0), fl_y_s, px2(54.0), fl_y_so), color=(194 / 255, 65 / 255, 12 / 255), fill=(254 / 255, 215 / 255, 170 / 255), width=0.8)
-        _draw_pill(page, pymupdf.Rect(px2(16.0), fl_y_so + 3.0, px2(62.0), fl_y_so + 13.0), "LPG-1F (Out)", (194 / 255, 65 / 255, 12 / 255), (194 / 255, 65 / 255, 12 / 255), fill_col=(1.0, 247 / 255, 237 / 255), fontsize=5.0)
+        page.draw_rect(pymupdf.Rect(fl_x1, fl_y_m, st_ex, st_y_out), color=None, fill=DARK_SLATE)
+        # Relocate F-W1B (3'-0") onto [F-L1] East Wall (X=128..137", Y=200..226") for direct F-T1 daylight & air!
+        page.draw_rect(pymupdf.Rect(fl_x1, py2(224.0), st_ex, py2(198.0)), color=(3 / 255, 105 / 255, 161 / 255), fill=(224 / 255, 242 / 255, 254 / 255), width=0.8)
+        _draw_pill(page, pymupdf.Rect(st_ex + 2.0, py2(219.0), st_ex + 44.0, py2(207.0)), "F-W1B (3')", (3 / 255, 105 / 255, 161 / 255), (3 / 255, 105 / 255, 161 / 255), fontsize=4.8)
+        # [F-ST] South Wall along G-2 (Y=106..115", 4.5" AAC on TB-C4C5 flush band -> 0" drop without POP!) + F-V3 Vent + LPG-1F (Out)
+        page.draw_rect(pymupdf.Rect(fl_x0, st_y_in, st_ex, st_y_out), color=None, fill=DARK_SLATE)
+        page.draw_rect(pymupdf.Rect(px2(68.0), st_y_in, px2(102.0), st_y_out), color=(3 / 255, 105 / 255, 161 / 255), fill=(224 / 255, 242 / 255, 254 / 255), width=0.8)
+        _draw_pill(page, pymupdf.Rect(px2(64.0), st_y_out + 2.5, px2(106.0), st_y_out + 12.5), "F-V3 (2'-10\")", (3 / 255, 105 / 255, 161 / 255), (3 / 255, 105 / 255, 161 / 255), fontsize=4.8)
+        page.draw_rect(pymupdf.Rect(px2(18.0), st_y_in, px2(54.0), st_y_out), color=(194 / 255, 65 / 255, 12 / 255), fill=(254 / 255, 215 / 255, 170 / 255), width=0.8)
+        _draw_pill(page, pymupdf.Rect(px2(15.0), st_y_out + 2.5, px2(60.0), st_y_out + 12.5), "LPG-1F (Out)", (194 / 255, 65 / 255, 12 / 255), (194 / 255, 65 / 255, 12 / 255), fill_col=(1.0, 247 / 255, 237 / 255), fontsize=4.8)
+        page.insert_textbox(pymupdf.Rect(fl_x0 + 3.0, fl_y_so + 14.0, fl_x1 - 3.0, st_y_in - 3.0), "[F-ST] STORE ROOM\n9'-6\" W × 6'-6\" D (61.8 sf)\n4.5\" AAC on TB-C4C5 (0\" Drop, No POP)", fontname="hebo", fontsize=5.2, color=(91 / 255, 33 / 255, 182 / 255), align=pymupdf.TEXT_ALIGN_CENTER)
         st_x0, st_xw, st_x1 = px2(14.0), px2(44.0), px2(98.0)
         st_yn, st_ym, st_ys = py2(324.0), py2(290.0), py2(256.0)
         page.draw_rect(pymupdf.Rect(st_x0, st_yn, st_x1, st_ys), color=RED_DARK, fill=OHT_BLUE, width=1.1)
@@ -471,7 +487,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.insert_textbox(pymupdf.Rect(px2(17.0), py2(226.0), px2(77.0), py2(205.0)), "8kW Inv + Bat Cab", fontname="hebo", fontsize=5.0, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(px2(80.0), py2(252.0), px2(182.0), py2(230.0)), "[F-L1] Stair Lobby\n(Over R9, In Shed)", fontname="hebo", fontsize=5.4, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
 
-        page.insert_textbox(pymupdf.Rect(216.0, 745.0, 326.0, 775.0), "(FUT-R9 Front: 9'-6\"×11')", fontname="helv", fontsize=6.0, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(216.0, 835.0, 326.0, 862.0), "(F-T1 Left: 9'-6\"×8'-6\" Clear)", fontname="helv", fontsize=5.8, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(344.0, 725.0, 440.0, 760.0), "FUTURE Study\n(FUT-R10: 7'-11\"×14')", fontname="helv", fontsize=6.0, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(450.0, 705.0, 598.0, 745.0), "FUTURE Master Front\n(FUT-R11: 12'×14')", fontname="helv", fontsize=6.2, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(365.0, 780.0, 480.0, 795.0), "Terrace Slope 1:80 -> RWH", fontname="hebo", fontsize=6.0, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
@@ -482,8 +498,9 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.insert_text(pymupdf.Point(322.0, 1066.0), "~112 sf (Over G0 R3)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         page.insert_text(pymupdf.Point(78.6, 1100.5), "F-H1  Master Bedroom Suite (to OW2)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1100.5), "16'-10\"×14'-9\" (248 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
-        page.insert_text(pymupdf.Point(78.6, 1135.0), "Open Rear Terrace (F-R1/4/5 Removed)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
-        page.insert_text(pymupdf.Point(330.0, 1135.0), "Unbuilt Open Rear Deck", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
+        page.draw_rect(pymupdf.Rect(43.0, 1123.9, 64.6, 1140.4), color=(91 / 255, 33 / 255, 182 / 255), fill=(237 / 255, 233 / 255, 254 / 255), width=0.8)
+        page.insert_text(pymupdf.Point(78.6, 1135.0), "F-ST  Store Room (Front of Stairs)", fontname="hebo", fontsize=7.0, color=(91 / 255, 33 / 255, 182 / 255))
+        page.insert_text(pymupdf.Point(330.0, 1135.0), "9'-6\"×6'-6\" (61.8 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         page.insert_text(pymupdf.Point(78.6, 1169.5), "F-R7  First Floor Kitchen (Stacked)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1169.5), "9'-6\"×9'-9\" (92.6 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         page.insert_text(pymupdf.Point(78.6, 1204.0), "F-DR  Walk-in Wardrobe Buffer (R6)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
@@ -501,9 +518,9 @@ def _fix_page2(page: pymupdf.Page) -> None:
         _redact_text_rect(page, pymupdf.Rect(40.0, 1446.0, 780.0, 1468.0))
         page.insert_text(
             pymupdf.Point(44.5, 1460.0),
-            "3. Synced & Cost-Neutral: Wardrobe (12'×5'-6\") separates Room & Washroom; Washroom WC stacks 100% over G0 R3; Master walls sit on G-3/G-4/OW2!",
+            "3. Zero-Drop No-POP Build: F-ST South (G-2: C4-C5) & F-L1 use 4.5\" AAC on 18\"×6\" flush slab bands (0\" drop); F-R6 WC stacks 100% over G0 R3!",
             fontname="helv",
-            fontsize=6.9,
+            fontsize=6.8,
             color=GREEN_DARK,
         )
 
@@ -512,9 +529,58 @@ def _fix_page3(page: pymupdf.Page) -> None:
     _redact_text_rect(page, pymupdf.Rect(300.0, 188.0, 520.0, 217.0))
     page.insert_textbox(
         pymupdf.Rect(305.0, 189.0, 452.0, 216.0),
-        "G+1 UPPER CHHAT SLAB\n(~630 sq. ft. Roof Area)",
+        "G+1 UPPER CHHAT SLAB\n(~692 sq. ft. Roof Area)",
         fontname="hebo",
         fontsize=8.0,
+        color=SLATE_TEXT,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    # Draw [F-L1] + [F-ST] Front-Left +26'-0" Roof Wing (X=0..137", Y=106..334") on Page 3 synced with Page 2!
+    def px3(inx: float) -> float:
+        return 195.07 + inx * 1.0828
+
+    def py3(iny: float) -> float:
+        return 927.96 - iny * 1.0828
+
+    # Cleanly repaint F-T1 Open Terrace east of [F-L1]+[F-ST] Wing so ZERO text clips behind the roof wing!
+    _redact_text_rect(page, pymupdf.Rect(205.0, 582.0, 615.0, 912.0))
+    page.draw_rect(pymupdf.Rect(344.5, 585.0, 611.5, 909.8), color=GREEN_DARK, fill=(0.941, 0.992, 0.957), width=0.8, dashes="[3 2]")
+    page.draw_rect(pymupdf.Rect(353.0, 770.0, 602.0, 876.0), color=SOLAR_BLUE, fill=(224 / 255, 242 / 255, 254 / 255), width=0.8, dashes="[2 2]")
+    page.insert_textbox(
+        pymupdf.Rect(350.0, 588.0, 605.0, 605.0),
+        "Roof Gutter -> Garden Recharge Pit (Zero Link to UGWT!)",
+        fontname="hebo",
+        fontsize=6.6,
+        color=GREEN_DARK,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    page.insert_textbox(
+        pymupdf.Rect(350.0, 672.0, 605.0, 718.0),
+        "FIRST FLOOR OPEN FRONT TERRACE (F-T1)\n~960 sq. ft. - 100% OPEN, SUNNY & COLUMN-FREE!",
+        fontname="hebo",
+        fontsize=7.6,
+        color=GREEN_DARK,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    page.insert_textbox(
+        pymupdf.Rect(356.0, 800.0, 598.0, 855.0),
+        "OPTIONAL FUTURE SOLAR ZONE\n(+2.2 kW / 4 Panels East Strip)\nKeep Clear Today for Winter Sun",
+        fontname="hebo",
+        fontsize=6.8,
+        color=BLUE_HDR,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    page.draw_rect(
+        pymupdf.Rect(px3(0.0), py3(334.0), px3(137.0), py3(106.0)),
+        color=WALL_STROKE,
+        fill=(0.886, 0.910, 0.941),
+        width=1.0,
+    )
+    page.insert_textbox(
+        pymupdf.Rect(px3(6.0), py3(260.0), px3(132.0), py3(120.0)),
+        "[F-L1] + [F-ST]\nCHHAT ROOF WING\n(X=14..128\", Y=115..325\")\n\nIncludes 9'-6\"×6'-6\" Over\nF-ST Store (@ +26'-0\")\nZero Solar PV Shading!",
+        fontname="hebo",
+        fontsize=5.8,
         color=SLATE_TEXT,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
@@ -547,30 +613,34 @@ def _fix_page7(page: pymupdf.Page) -> None:
     page.draw_rect(pymupdf.Rect(370.0, 488.0, 606.0, 505.0), color=None, fill=WHITE)
     _redact_text_rect(page, pymupdf.Rect(405.0, 440.0, 535.0, 468.0))
     page.insert_textbox(pymupdf.Rect(402.0, 442.0, 535.0, 466.0), "20'-8\" Hall Span\n(9\"×18\" Heavy Beams HB2/HB3)", fontname="hebo", fontsize=6.0, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-    # Draw TB-L1 (9"x15") across G-A -> G-B around Y=202"/256" in G0 ceiling (inside 25" POP plenum)
+    # Draw TB-L1 (18"x6" flush band @ Y=193") + TB-C4C5 (18"x6" flush slab band @ G-2 C4-C5 for F-ST -> 0" drop even WITHOUT POP!)
+    _redact_text_rect(page, pymupdf.Rect(245.0, 545.0, 362.0, 563.0))
     page.draw_line(pymupdf.Point(250.0, 610.0), pymupdf.Point(364.0, 610.0), color=RED_DARK, width=2.2)
     page.draw_line(pymupdf.Point(250.0, 560.0), pymupdf.Point(364.0, 560.0), color=RED_DARK, width=2.2)
-    page.insert_text(pymupdf.Point(254.0, 556.0), "TB-L1 (9\"×15\", F-L1 Shed)", fontname="hebo", fontsize=5.8, color=RED_DARK)
+    page.insert_text(pymupdf.Point(252.0, 556.0), "TB-L1 (18\"×6\" Flush, 0\" Drop)", fontname="hebo", fontsize=5.4, color=RED_DARK)
+    page.draw_line(pymupdf.Point(250.0, 711.0), pymupdf.Point(364.0, 711.0), color=(91 / 255, 33 / 255, 182 / 255), width=2.4)
+    page.draw_rect(pymupdf.Rect(246.0, 718.0, 372.0, 728.0), color=None, fill=WHITE)
+    page.insert_text(pymupdf.Point(248.0, 725.5), "TB-C4C5: 18\"×6\" Flush Band (F-ST, 0\" Drop)", fontname="hebo", fontsize=5.4, color=(91 / 255, 33 / 255, 182 / 255))
 
     _redact_text_rect(page, pymupdf.Rect(74.0, 1444.0, 430.0, 1484.0))
     page.draw_rect(pymupdf.Rect(74.0, 1444.0, 430.0, 1484.0), color=None, fill=(1.0, 245 / 255, 245 / 255))
     page.insert_text(
         pymupdf.Point(79.0, 1455.5),
-        "G0 CEILING BEAM & COST AUDIT (25\" POP Plenum · Cost-Neutral vs Old TB-1/2/3):",
+        "G0 CEILING BEAM & NO-POP AUDIT (0\" Visible Drop Beams Across R9/Hall):",
         fontname="hebo",
         fontsize=6.6,
         color=RED_DARK,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1465.5),
-        "1. Master Bed/Wardrobe/Bath now rest directly on G-3/G-4/G-5/G-C/OW2 -> ELIMINATES TB-1/2/3 (48' beams)!",
+        "1. Master Bed/Wardrobe/Bath sit on G-3/G-4/G-5/G-C/OW2 -> ELIMINATES old TB-1/2/3 (48' beams)!",
         fontname="helv",
         fontsize=6.2,
         color=SLATE_TEXT,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1475.5),
-        "2. Adds ONLY TB-L1 (9\"×15\" @ G-A->G-B for F-L1 stair/shed) + light 4.5\" AAC Gallery & Wardrobe dividers.",
+        "2. F-ST (G-2 C4-C5) & F-L1 use 4.5\" AAC + 18\"×6\" flush slab bands inside 6\" RCC slab -> 0\" Drop (No POP!).",
         fontname="helv",
         fontsize=6.2,
         color=SLATE_TEXT,

@@ -31,14 +31,23 @@ Structured record of key engineering questions, pushbacks, and design decisions 
 
 ---
 
-## 3. Does Moving `F-H1` / `F-R6` / `F-L1` Increase `G0` Ceiling Beam Cost? (`Page 7`)
-- **Engineering Audit:** **No — net structural cost is cost-neutral to slightly lower.**
+## 3. Does Moving `F-H1` / `F-R6` / `F-L1` + `[F-ST]` Increase `G0` Ceiling Beam Cost or Show Drop Beams Without POP? (`Page 7`)
+- **Engineering Audit (`No-POP Zero-Drop Solution`):** **Net structural cost stays cost-neutral vs old `TB-1/2/3`, with `0"` hanging drop beam even without a POP false ceiling.**
   - **Savings:** Extending `F-H1` & `F-R6` onto `OW2`, `G-3`, `G-4`, `G-5`, and `G-C` **eliminates ~48 ft of off-grid mid-span transfer beams (`TB-1`, `TB-2`, `TB-3`)** AND omits `[F-R1]` + `[F-R4]` + `[F-R5]` brickwork/roofing.
-  - **Addition:** Adds only **one `9'-6"` concealed trimmer/front beam (`TB-L1`: `9"×15"` across `G-A -> G-B` inside the `25"` `G0` POP plenum)** to carry `[F-L1]` over `R9` Driveway + light `4.5"` AAC partitions (`Entry Gallery` & `Wardrobe/Washroom divider`).
+  - **No-POP Flush Slab Bands (`TB-L1` & `TB-C4C5`):** Both `[F-L1]` (`Y = 193"`) and `[F-ST]` South wall (`G-2` line `C4 <-> C5`, `9'-6"` span) MUST be built in **lightweight `4.5"` AAC blocks** carried by **`18" W × 6" D` flush concealed RCC slab bands** poured **100% inside the `6"` `G0` slab** (`0"` drop/`latkan` hanging below the ceiling soffit, so bare painted concrete stays flat even with no POP).
 
 ---
 
-## 4. `R9` Driveway Staircase & `[F-L1]` Stacked Stair Hub (`Pages 1 & 2`)
+## 4. `[F-ST]` Front-of-Stairs Store Room (`9'-6" × 6'-6"`, `61.8 sq. ft.`) (`Pages 2 & 3`)
+- **Q:** *Where should a dedicated `G+1` Store Room go without shrinking `F-R7` Kitchen ventilation or breaking `F-H1`?*
+- **Design Resolution:**
+  - Placed **directly South (front) of `[F-L1]` stairs** (`X = 14..128"`, `Y = 115..193"`, aligning its front wall flush with `G-2` / `R10` Study front wall line), with West wall stacked on `OW4` and East wall stacked on `G0 IW10`.
+  - Entered straight from `[F-L1]` stair landing via **`F-D10 (2'-6")`**; keeps `[F-R7]` Kitchen (`F-W2` + `F-W3`), `[F-H1]` Master Suite, and `OHT-1`/`SWH-1`/`7.7 kWp` Solar PV (`0%` shade) untouched, leaving **`8'-6"` front terrace strip** ahead of `[F-ST]` (`22'-5"` deep front `F-T1` intact on East `22'-9"`).
+  - **Daylight Fix:** Since `[F-ST]` covers `[F-L1]`'s old South wall, **`F-W1B (3'-0")`** relocates to `[F-L1]`'s East wall (`X = 128"`, `Y = 198..224"`) facing open `F-T1` terrace, plus **`F-V3 (2'-10")`** ventilator & **`LPG-1F (Out)`** sit along `[F-ST]`'s South terrace wall (`Y = 106..115"`).
+
+---
+
+## 5. `R9` Driveway Staircase & `[F-L1]` Stacked Stair Hub (`Pages 1 & 2`)
 - **Q:** *Why move `R5` stairs to `R9` Driveway, orient them facing `D9` parallel to `W4`, and stack `MS-STAIR` inside `[F-L1]`?*
 - **Design Resolution:**
   - Opening `R5` (`5'-5" × 12'-0"`) into `R8` Middle Hall + widening `D5` to `4'-0"` gives step-free indoor circulation on `G0` (and keeps `R6` Almirah on `IW2` clear of `D7`).
@@ -47,7 +56,7 @@ Structured record of key engineering questions, pushbacks, and design decisions 
 
 ---
 
-## 5. Electrical, Structured `Cat6A` LAN, Lightning & Earthing Maintainability
+## 6. Electrical, Structured `Cat6A` LAN, Lightning & Earthing Maintainability
 - `MDB`, Net Meter, Solar ACDB & EV `16A` point mount on `R9` `IW10`; `8 kW Hybrid Inv + 8(+4) Bat Cab` lock inside `[F-L1]` shed.
 - Dedicated `Cat6A` low-voltage PVC conduit loops connect **`R9`/`R10`** to **`R4`, `R6`, `R8`, `R11`, `F-R7`, and `F-H1`** (separate from AC conduits).
 - Copper/GI `LA` spike on `OHT-1` crown bonds to 3 dedicated Garden earthing pits (`E1`: LA, `E2`: Solar, `E3`: Home DB) in `OW2` soil.

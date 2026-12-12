@@ -13,8 +13,8 @@ This document records all **future-ready provisions** engineered into Phase 1 (`
 ## 2. Zero-Destruction Phase 2 First Floor Expansion Zones (`PDF Page 2`)
 1. **`FUT-R8` / `FUT-R11` / `FUT-R10` (`Front Right & Center Over R8/R10/R11`):**
    - `F-H1` Master Suite (`Y = 283..460"`) already uses **`F-D7` (`6'-0"` Glass Slider)** on `G-3`. In Phase 2, unbolt `F-D7` **without cutting concrete** to extend seamlessly forward over `R10` & `R11` into **`FUT-R10` (`7'-11"×14'-0"` Study)** and **`FUT-R11` (`12'-0"×14'-0"` Front Master Suite)**!
-2. **`FUT-BAL` (`Front Balcony Over R12 Porch, Y = 14..106"`):**
-   - Existing `F-P3` (`3'-6"` Teak/WPC + Charcoal MS railing) remains intact at `Y = 0..6"` as the front balcony parapet when Phase 2 encloses `FUT-R9/R10/R11`.
+2. **`FUT-BAL` & `FUT-R9` (`Front Balcony Over R12 Porch, Y = 14..106"` + Front Strip `9'-6" × 8'-6"`):**
+   - With **`[F-ST]` Store Room** (`9'-6" × 6'-6"`, `Y = 115..193"`) built up to `G-2`, the remaining `9'-6" × 8'-6"` terrace pocket directly ahead of `[F-ST]` (`Y = 14..106"`) aligns flush with **`FUT-BAL` (`30'-11" × 7'-8"`)** along `F-P3` railing (`3'-6"` Teak/WPC + Charcoal MS), keeping `F-P3` intact during Phase 2.
 3. **`FUT-R4` / `FUT-R5` / `FUT-R1` / `FUT-R2` (`Rear Terrace Over R4/R5/R1/R2`):**
    - Open Rear Terrace waterproofed with brick-bat coba (`1:80` slope to rear RWP) can be enclosed in lightweight `4.5"` AAC walls over `G0` beams whenever an extra `12'×12'` Bedroom (`FUT-R4`) + Common Wash (`FUT-R1` directly over `G0 R1`!) is desired.
 
