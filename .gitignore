@@ -4,6 +4,6 @@ __pycache__/
 .pytest_cache/
 *.blend1
 *.blend2
-renders/
+outputs/renders/
 data/local/
 .DS_Store

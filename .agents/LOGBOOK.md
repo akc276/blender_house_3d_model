@@ -737,3 +737,18 @@
 - **Synced Page 2 Dimensions & Wall Labels (`pdf_sync.py`):**
   - Added explicit dimension callouts on both L-legs of `[F-R6]` Master Washroom (`12'-0" × 6'-1"` = `73 sf` + `5'-7½" × 7'-0"` = `39.4 sf`, `13'-10" Total` along `OW2`), `[F-DR]` Wardrobe (`12'-0" × 5'-6"`), wall ID tags (`OW1`, `OW4`, `OW2`, `F-IW2`), and `F-R7` greywater exit label.
 - Regenerated `digitalized_floor_plan_LABELED.pdf` & `page1..4.svg`; passed **`7/7`** tests (`PYTHONPATH=src ./.venv/bin/pytest -v tests`); committed all project files locally on `main` (no push).
+
+---
+
+## 2026-12-13 03:41 IST — Organized Deliverable Artifacts out of Repo Root into `outputs/`
+
+### User Directive
+- Move loose floor plans, SVGs, `.blend`/`.glb`/`.fbx` models, and `renders/` out of the repository root into a clean directory structure.
+
+### Changes Applied
+- Reorganized all artifacts under `outputs/` via `git mv` (`renders/` moved to `outputs/renders/`, removed stale `.blend1` backups):
+  - `outputs/plans/digitalized_floor_plan_LABELED.pdf`, `outputs/plans/digitalized_floor_plan_LABELED.dxf`
+  - `outputs/plans/svg/digitalized_floor_plan_page1..4.svg`
+  - `outputs/models_3d/digitalized_house_3d_model.blend`, `house_3d_model.blend`, `.glb`, `.fbx`
+  - `outputs/renders/` (tracked in `.gitignore`)
+- Updated `tests/unit/test_exports.py`, `README.md`, `.gitignore`, and `.agents/project_specific/labeling_dimensions_and_git_sop.md` (Section 1B) so all future runs and scripts write exclusively to `outputs/`.

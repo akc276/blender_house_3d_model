@@ -2,7 +2,16 @@
 
 ## 1. Synced Labels, Color Coding & Explicit Dimensions Everywhere
 - **Every Entity Labeled & Dimensioned:** Every room (`R1..R13`, `F-R6`, `F-R7`, `F-H1`, `F-DR`, `F-L1`), every structural wall (`OW1..OW4`, `IW1..IW12`, `F-IW...`), every door/window (`D1..D14`, `W1..W7`, `F-D*`, `F-W*`, `F-V*`), every utility pit/line (`UGWT-1`, `MH-1`, `Grease Trap`, `E1..E3`, `RWP-1..3`, `TB-L1`), and **every leg of non-rectangular (`L-shaped`) spaces** must display explicit dimensions (`ft-in` & `sq. ft.`) right on the drawing — never leave a multi-segment room unlabeled.
-- **Uniform Color Legend Sync:** Room fill colors, border styles, and legend key swatches must stay 100% consistent across `digitalized_floor_plan_page1..4.svg`, `digitalized_floor_plan_LABELED.pdf`, DXF layers, and Blender `materials.py` / `annotations.py`.
+- **Uniform Color Legend Sync:** Room fill colors, border styles, and legend key swatches must stay 100% consistent across `outputs/plans/svg/digitalized_floor_plan_page1..4.svg`, `outputs/plans/digitalized_floor_plan_LABELED.pdf`, `outputs/plans/digitalized_floor_plan_LABELED.dxf`, and Blender `materials.py` / `annotations.py`.
+
+---
+
+## 1B. Canonical Artifact Directory Structure (`Never Clutter Root`)
+All generated deliverables MUST live cleanly under `outputs/` (never loose in repository root):
+- `outputs/plans/` -> `digitalized_floor_plan_LABELED.pdf`, `digitalized_floor_plan_LABELED.dxf`
+- `outputs/plans/svg/` -> `digitalized_floor_plan_page1..4.svg`
+- `outputs/models_3d/` -> `digitalized_house_3d_model.blend`, `house_3d_model.blend`, `digitalized_house_3d_model.glb`, `digitalized_house_3d_model.fbx`
+- `outputs/renders/` -> `view1..6*.png` Cycles clean + contractor-labeled renders (gitignored per `.gitignore`)
 
 ---
 

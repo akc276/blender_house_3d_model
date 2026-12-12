@@ -1,6 +1,6 @@
 # G+1 Residential House — Dimension-Accurate 3D Model (Blender MCP)
 
-100% dimension-accurate 3D architectural model of a **G+1 contemporary Indian residence** on a **60'-0" × 60'-0"** plot (`33'-3" × 60'-0"` house on the left + `26'-9" × 60'-0"` kitchen garden on the right + `15'-0"` dead-end front street), built directly from `digitalized_floor_plan_LABELED.pdf` (Pages 1–7) and project overrides via **Blender MCP**.
+100% dimension-accurate 3D architectural model of a **G+1 contemporary Indian residence** on a **60'-0" × 60'-0"** plot (`33'-3" × 60'-0"` house on the left + `26'-9" × 60'-0"` kitchen garden on the right + `15'-0"` dead-end front street), built directly from `outputs/plans/digitalized_floor_plan_LABELED.pdf` (Pages 1–7) and project overrides via **Blender MCP**.
 
 ## Project Structure
 
@@ -18,13 +18,18 @@
 │   └── FUTURE_PLAN_ROADMAP.md # Phase 2 expansion & maintenance roadmap (synced w/ Pages 2-3)
 ├── tests/
 │   └── unit/
-├── renders/                 # Clean & contractor-labeled Cycles 3D PNG renders (Views 1-6)
-├── digitalized_floor_plan_LABELED.pdf   # 22-page synced dossier (Plans + Elev + Renders)
-├── digitalized_floor_plan_LABELED.dxf   # Editable 1:1 multi-layer AutoCAD DXF
-├── digitalized_floor_plan_page1.svg     # Editable vector SVG (Pages 1–4)
-├── digitalized_house_3d_model.blend     # Native Blender scene
-├── digitalized_house_3d_model.glb       # Universal glTF 2.0 3D model (PBR)
-├── digitalized_house_3d_model.fbx       # Universal FBX 3D model
+├── outputs/
+│   ├── plans/
+│   │   ├── digitalized_floor_plan_LABELED.pdf   # 22-page synced dossier (Plans + Elev + Renders)
+│   │   ├── digitalized_floor_plan_LABELED.dxf   # Editable 1:1 multi-layer AutoCAD DXF
+│   │   └── svg/
+│   │       └── digitalized_floor_plan_page1.svg # Editable vector SVG (Pages 1–4)
+│   ├── models_3d/
+│   │   ├── digitalized_house_3d_model.blend     # Labeled Blender scene
+│   │   ├── house_3d_model.blend                 # Base Blender scene
+│   │   ├── digitalized_house_3d_model.glb       # Universal glTF 2.0 3D model (PBR)
+│   │   └── digitalized_house_3d_model.fbx       # Universal FBX 3D model
+│   └── renders/             # Clean & contractor-labeled Cycles 3D PNG renders (Views 1-6)
 ├── pyproject.toml
 └── .agents/                 # Global + Project-specific architectural SOPs & LOGBOOK.md
 ```

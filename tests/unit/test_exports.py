@@ -22,7 +22,7 @@ def test_dxf_export_layers_and_d14(tmp_path: Path) -> None:
 
 
 def test_svg_export_from_pdf(tmp_path: Path) -> None:
-    pdf_path = Path("digitalized_floor_plan_LABELED.pdf")
+    pdf_path = Path("outputs/plans/digitalized_floor_plan_LABELED.pdf")
     if pdf_path.exists():
         svgs = export_pdf_pages_svg(pdf_path, tmp_path, pages=(1,))
         assert len(svgs) == 1
@@ -31,7 +31,7 @@ def test_svg_export_from_pdf(tmp_path: Path) -> None:
 
 
 def test_synced_pdf_contains_all_6_renders_and_page11_elevation() -> None:
-    pdf_path = Path("digitalized_floor_plan_LABELED.pdf")
+    pdf_path = Path("outputs/plans/digitalized_floor_plan_LABELED.pdf")
     assert pdf_path.exists()
     doc = pymupdf.open(str(pdf_path))
     assert len(doc) == 22
