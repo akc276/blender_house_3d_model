@@ -29,6 +29,13 @@ All generated deliverables MUST live cleanly under `outputs/` (with PDF page pre
 
 ---
 
+## 1E. Strict CAD Layering, Orphan-Graphics Cleanup & 250-DPI Zoom Verification
+- **Strict Rendering Z-Order (`Never Paint Rooms Over Doors/Arcs`):** All 2D plan drawing code MUST execute in strict back-to-front layer order: `(1) Room fills -> (2) Walls -> (3) Furniture & Equipment -> (4) Doors, Sliders, Windows & 90° Swing Arcs -> (5) Pills & Dimension Annotations`.
+- **Clean Up Vector Orphans After Text Redaction:** `_redact_text_rect` (`graphics=0`) deletes text only and leaves old pill borders and door leaves behind (`empty D5/D2 boxes`, `stray leaves`). Whenever modifying or widening any opening or label, always erase/repaint the enclosing floor/wall zone first so zero empty rectangles or stray door strokes remain.
+- **250-DPI Cropped Zoom Audit:** Full-page PNGs hide small defects (`empty badges`, `missing door arcs`, `stray hairlines`). Before committing plan changes, render `250 DPI` zoomed crops of modified regions and inspect every door pill, swing arc, wall corner, and street utility line via `read_file`.
+
+---
+
 ## 2. Structured Project Docs & PDF Synchronization
 Maintain clean Markdown knowledge files inside `docs/` and update the PDF in lockstep:
 - `docs/PROJECT_FAQ.md`: Every architectural, structural beam/cost, plumbing, greywater, and electrical FAQ resolved during design discussions.

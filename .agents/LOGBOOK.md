@@ -834,3 +834,17 @@
 - **PDF & SVG Cleanup (`pdf_sync.py`):**
   - **`Page 1`:** Removed stale `"under stair"` from `D6 (3'-0")`, shifted `Street` utility labels right of vertical kitchen sullage pipe (`x=232`) with clean box clearances, and replaced casual text with `"Odor/Pest Isolated"`, `"2-Turn Stair @ D9"`, and municipal street specs.
   - **`Page 2`, `Page 3`, `Page 7`, `Page 11`, `Page 15`, `Page 17`:** Updated all labels, bottom engineering notes, transfer-beam boxes, and render captions to formal contractor-ready architectural language.
+
+---
+
+## 2026-12-13 04:12 IST — Enforced Section `1E` Z-Order CAD Layering, Orphan Vector Cleanup & 250-DPI Zoom Audit
+
+### User Directives
+- Fix empty pill box + stray vertical line under `D5` on `Page 1`, and add strict project rules so small graphical details (`hidden door arcs`, `empty badges`, `stray lines`) are never missed again.
+
+### Changes Applied
+- **Agent Rule (`labeling_dimensions_and_git_sop.md` Section `1E`):** Enforced strict 5-layer CAD Z-order (`room fills -> walls -> furniture -> doors/windows/arcs -> pills/labels`), mandatory orphan-graphics erasure after redacting base vector PDF objects, and `250 DPI` cropped zoom visual audits before commits.
+- **`Page 1` (`pdf_sync.py` & `outputs/plans/svg/page01_ground_floor_plan.svg`):**
+  - Erased orphaned empty window pill rectangle + stray leaf lines in `R2`/`R5` around `D5`, restored `D2 (2'-6")` pill, drew dashed 90° swing arcs (`_draw_swing_door`) on both `D5 (4'-0" WIDE)` and `D7 (3'-0")`, erased `R6` inner hairline remnants, healed `IW10` wall corner notch, and detoured `R7` exterior sullage pipe west (`x=178`) around `"G1: 13'-0\"..."` text.
+- **`Page 2` (`pdf_sync.py` & `outputs/plans/svg/page02_first_floor_plan.svg`):**
+  - Refactored `_fix_page2` to strict 5-layer CAD Z-order so ALL 6 dashed 90° swing door arcs & pills (`F-D4`, `F-D5`, `F-D6`, `F-D8`, `F-D9`, `F-D10`) + `F-D7` dual-track slider sit cleanly on top of walls/fills; nudged `F-W1B` north (`Y=204..226"`) clear of corner wall & `[F-R7]` text left clear of `F-D4`.
