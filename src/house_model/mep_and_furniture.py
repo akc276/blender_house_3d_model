@@ -512,7 +512,28 @@ def _build_plumbing_mep(mats: dict, col: bpy.types.Collection) -> None:
     _box("RWH_FirstFlush_Filter", 454.0, 490.0, 415.0, 439.0, -24.0, d.Z_GARDEN_FFL_IN + 1.2, mats["rcc_concrete"], col)
     _box("RWH_FirstFlush_LidHandle", 468.0, 476.0, 424.0, 430.0, d.Z_GARDEN_FFL_IN + 1.2, d.Z_GARDEN_FFL_IN + 1.8, mats["pipe_rwh_green"], col)
 
-    # 5. PNG Gas Pipe (32mm GI Sleeve Yellow along OW4 into R7 & F-R7)
+    # 5. Street Water Supply Nozzle (WN-1) & Street Sewage Manhole (MH-1) + External R7 Grease/Gully Trap (GT-1 inside R9 edge)
+    _box("Street_Water_Nozzle_Pit_WN1", 260.0, 276.0, -60.0, -44.0, -4.0, 0.5, mats["rcc_concrete"], col)
+    _box("Street_Water_Nozzle_Cap_WN1", 262.0, 274.0, -58.0, -46.0, 0.5, 1.8, mats["pipe_cold_blue"], col)
+    _box("Street_Water_Nozzle_Stem_WN1", 266.0, 270.0, -54.0, -50.0, 1.8, 7.5, mats["brass_lock"], col)
+    _box("Street_Water_Nozzle_Wheel_WN1", 264.0, 272.0, -56.0, -48.0, 7.5, 8.8, mats["pipe_cold_blue"], col)
+    _add_pipe_run("Municipal_Water_Main_Street", [(-120.0, -52.0, -14.0), (268.0, -52.0, -14.0), (268.0, -52.0, 2.0)], 0.9, mats["pipe_cold_blue"], col)
+    _add_pipe_run("Municipal_Inlet_To_UGWT1", [(268.0, -52.0, -14.0), (268.0, 48.0, -14.0), (268.0, 48.0, 8.0)], 0.8, mats["pipe_cold_blue"], col)
+
+    _box("Street_Sewer_MH1_Collar", 14.0, 42.0, -86.0, -58.0, -2.0, 0.4, mats["rcc_concrete"], col)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=in_to_m(11.0), depth=in_to_m(1.2), location=(in_to_m(28.0), in_to_m(-72.0), in_to_m(0.8)))
+    mh1_lid = bpy.context.active_object
+    mh1_lid.name = "Street_Sewer_MH1_Cover"
+    _link(mh1_lid, col)
+    _mat_assign(mh1_lid, mats["ms_charcoal"])
+    _add_pipe_run("Sewer_Street_Main_West", [(406.0, -72.0, -30.0), (28.0, -72.0, -32.0), (-120.0, -72.0, -34.0)], 3.0, mats["pipe_sewer_brown"], col)
+    _box("R7_Ext_GreaseTrap_GT1", 15.0, 27.0, 304.0, 320.0, -6.0, d.Z_DRIVE_PORCH_IN + 0.4, mats["ss_brushed"], col)
+    _add_pipe_run("R7_FR7_Sullage_To_GT1_MH1", [
+        (21.0, 340.0, d.Z_FF_FFL_IN + 8.0), (21.0, 312.0, d.Z_DRIVE_PORCH_IN - 4.0),
+        (21.0, -72.0, -24.0), (28.0, -72.0, -32.0),
+    ], 1.5, mats["pipe_hot_red"], col)
+
+    # 6. PNG Gas Pipe (32mm GI Sleeve Yellow along OW4 into R7 & F-R7)
     _add_pipe_run("PNG_Gas_Line", [
         (3.0, 0.0, 24.0), (3.0, 350.0, 24.0), (16.0, 350.0, 24.0),
         (3.0, 350.0, 24.0), (3.0, 350.0, d.Z_FF_FFL_IN + 36.0), (16.0, 350.0, d.Z_FF_FFL_IN + 36.0),

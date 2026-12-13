@@ -130,6 +130,7 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
     col_drive = _get_col("Anno_Driveway_Terrace", col_root)
     navy = mats["anno_navy"]
     red = mats["anno_red"]
+    white = mats["anno_white"]
 
     # 1. Key Overall Width & Height Dimension Bars (Front Elevation & Site)
     _add_dim_line_x("Dim_Plot_60ft", 0.0, d.PLOT_W_IN, -36.0, 8.0, "60'-0\" OVERALL PLOT (33'-3\" HOUSE + 26'-9\" GARDEN)", red, red, col_front)
@@ -156,6 +157,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Tag_R9", "R9 DRIVE (+1'-0\" FLAT)", (70.0, 40.0, 142.0), (90.0, 0.0, 0.0), 6.5, navy),
         ("Tag_R12", "R12 PORCH (0 STEPS TO GF/D8)", (222.0, 40.0, 142.0), (90.0, 0.0, 0.0), 6.2, navy),
         ("Tag_NorthFront", "FRONT FACES NORTH (BHIWANI 28.8N)", (225.0, -130.0, 10.0), (90.0, 0.0, 0.0), 6.8, red),
+        ("Tag_StreetWN1", "WN-1: MUNICIPAL 1\" WATER NOZZLE", (268.0, -76.0, 14.0), (90.0, 0.0, 0.0), 4.6, white),
+        ("Tag_StreetMH1", "MH-1: 6\" SEWER MANHOLE", (54.0, -76.0, 14.0), (90.0, 0.0, 0.0), 4.6, white),
         ("Tag_RWHExhaust", "RWH 4\" EXHAUST -> STREET DRAIN", (414.0, -14.0, 22.0), (90.0, 0.0, 0.0), 4.8, navy),
         ("Tag_StreetEnd", "15' DEAD-END CLOSES AT X=60'", (555.0, -68.0, 28.0), (90.0, 0.0, 0.0), 6.8, red),
     ]
@@ -206,7 +209,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Drv_W5", "W5 (4'-0\")", (124.0, 165.0, 104.0), (90.0, 0.0, -90.0), 4.0, navy),
         ("Drv_Stair", "3-TURN STAIR (17'-8\" CAR)", (52.0, 222.0, 34.0), (90.0, 0.0, 0.0), 4.0, red),
         ("Ter_FR9S", "[F-R9S] STORE + LPG-1F + F-V3", (96.0, 104.0, 272.0), (90.0, 0.0, 15.0), 4.6, red),
-        ("Ter_FW1B", "[F-R9] STAIRS + F-W1B", (142.0, 210.0, 248.0), (90.0, 0.0, 75.0), 4.4, navy),
+        ("Ter_FW1B", "[F-R9] STAIRS + F-W1B", (134.0, 210.0, 248.0), (90.0, 0.0, 75.0), 4.2, navy),
+        ("Ter_FD11", "F-D11 (3' TO F-T1/FUT-R10)", (168.0, 220.0, 276.0), (90.0, 0.0, 0.0), 3.6, red),
         ("Ter_InvBat", "INV-BAT-1F (@ F-IW4)", (224.0, 254.0, 246.0), (90.0, 0.0, 0.0), 4.2, red),
         ("Ter_FD7", "[F-R8] SUITE + F-D7 6'-0\" SLIDER", (296.0, 276.0, 260.0), (90.0, 0.0, 0.0), 4.6, navy),
         ("Plan_RoomExh", "GARDEN-SIDE ROOM EXHAUSTS (R3/R6/R7/R8/R11/R13/F-R6/F-R8)", (405.0, 460.0, 138.0), (90.0, 0.0, -90.0), 5.2, red),

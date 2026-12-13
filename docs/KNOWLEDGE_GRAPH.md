@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     G0["G0 Floor Plan & Grid (Page 1, dimensions.py)"] --> G0_WALL["GF Walls & Columns C1..C23 (Page 7)"]
-    G0 --> G0_MEP["Street Inlet, 6-in Sewer MH-1 & R7 Grease Trap (Page 1, Page 5)"]
+    G0 --> G0_MEP["Street WN-1 Water Nozzle, 6-in MH-1 Manhole & R7 GT-1 Grease Trap (Page 1, Page 5, 3D)"]
     G0_WALL --> G1_ACT["1F Active Built Rooms & Walls (Page 2: F-R8, F-R6D, F-R6, F-R7, F-R9, F-R9S; F-IW*)"]
 
     G1_ACT --> G1_FUT["1F Phase-2 Future Plan & Area Legend (Page 2 FUT-*, FUTURE_PLAN_ROADMAP.md)"]

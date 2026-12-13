@@ -84,6 +84,7 @@ def test_critical_overrides() -> None:
     assert d.PV_MOD_W_IN == 44.65 and d.PV_MOD_L_IN == 89.69
     assert d.MS_STAIR_X0 == d.X_FR9_START == 14.0 and d.MS_STAIR_X1 == 98.0
     assert d.MS_STAIR_Y_START == 256.0 and d.MS_STAIR_Y_END == 324.0
+    assert d.FD11_DOOR_X0 == 140.0 and d.FD11_DOOR_X1 == 176.0
     assert d.INV_CAB_X0 >= d.X_FR9_POCKET_X1 + 1.0
     assert d.INV_CAB_X1 <= d.FD7_SLIDER_X0 - 6.0
     assert d.INV_CAB_Y1 == d.Y_FR8_SOUTH_WALL0 == 283.0

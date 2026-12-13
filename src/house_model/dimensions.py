@@ -190,6 +190,8 @@ FD7_SLIDER_X1 = 330.0            # 72" (6'-0") Wide Glass Slider <-> F-T1 Open T
 X_FR9_START = 14.0
 X_FR9_END = 128.0                # 114" (9'-6") aligns G0 IW10 (128..137")
 X_FR9_POCKET_X1 = 185.0          # Entry pocket Y=228..283" joining 3'-6" Gallery
+FD11_DOOR_X0 = 140.0             # F-D11 (3'-0") exterior door on FF_FR9_Pocket_S opening onto F-T1 / FUT-R10!
+FD11_DOOR_X1 = 176.0
 Y_FR9S_FRONT_Y0 = 106.0          # F-C4C5 4.5" AAC over G-2 (C4<->C5) on TB-C4C5 (0" flush)
 Y_FR9S_START = 115.0
 Y_FR9S_END = 193.0               # 78" (6'-6") Store Room depth

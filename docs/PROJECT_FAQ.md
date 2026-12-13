@@ -9,13 +9,13 @@ Structured record of key engineering questions, pushbacks, and design decisions 
 - **Engineering Answer & Pushback:**
   - **Do NOT link Kitchen directly to indoor WC blackwater pipes:** Sewer gas & cockroaches travel back up floor traps into kitchens.
   - **Do NOT run a `35 ft` horizontal `2"` kitchen pipe across `R9`/`R10`/`R12` slabs to `R13`:** Long shallow indoor runs accumulate congealed cooking oil/ghee and cause hard-to-fix slab blockages.
-  - **Adopted Design (Documented on PDF Page 1 & Street Strip):**
+  - **Adopted Design (Documented on PDF Page 1, Page 5 & 3D Street):**
     1. Keep a **water-sealed SS floor trap (`Nahani Trap + roach mesh`)** inside `R7`/`F-R7` Kitchen.
-    2. Exit immediately outside `R7`/`R9` West (`OW4` side) into a cleanable **External Grease Interceptor (`1'-6" × 1'-6"`) + Water-Sealed Gully Trap** — 100% outdoors so cockroaches and grease stay outside the living envelope.
-    3. Run the straight `3"` exterior sullage pipe along `OW4`/`R9` edge to **`MH-1` Street Manhole** (`joining Garden OW2/R13 blackwater stack only outdoors at MH-1`).
-- **Street Utilities (`15'-0"` Dead-End Street, Closed at `X = 60'-0"`):**
-  - **Water Supply Inlet (`1"` Municipal Main):** Enters from Left open street (`-X`) -> NRV & meter -> **`UGWT-1 (7,000 L)`** under `R12 Front Porch`.
-  - **Sewage Outlet (`6"` Municipal Sewer):** Collects `OW2/R13` blackwater + exterior Kitchen sullage at **`MH-1`**, draining **East -> West (`-X`)** toward the main collector.
+    2. Exit into flush **External Grease Interceptor (`GT-1`, `1'-6" × 1'-6"`) + Water-Sealed Gully Trap** along `R9`/`OW4` inside edge — 100% outdoors so cockroaches and grease stay outside indoor rooms.
+    3. Run the straight `3"` exterior sullage pipe along `OW4`/`R9` driveway border to **`MH-1` Street Sewage Manhole** (`joining Garden OW2/R13/IC1..IC4 blackwater stack only outdoors at MH-1`).
+- **Street Utilities (`15'-0"` Dead-End Street, Closed at `X = 60'-0"`, `Page 1` & `Page 5`):**
+  - **Water Supply Nozzle (`WN-1`, `1"` Municipal Main):** Enters from Left open street (`-X`) -> **Street Nozzle & Isolation Valve (`WN-1`)** + NRV -> **`UGWT-1 (7,000 L)`** under `R12 Front Porch`.
+  - **Sewage Manhole (`MH-1`, `6"` Municipal Sewer):** Collects `OW2/R13/IC1..IC4` blackwater + exterior Kitchen `GT-1` sullage at cast-iron **`MH-1` (`Ø 2'-0"`, `IL -2'-6"`)**, draining **East -> West (`-X`)** toward the main collector.
 
 ---
 
@@ -43,7 +43,7 @@ Structured record of key engineering questions, pushbacks, and design decisions 
 - **Design Resolution:**
   - Placed **directly South (front) of `[F-R9]` stairs** (`X = 14..128"`, `Y = 115..193"`, aligning its front wall `F-C4C5` flush with `G-2` / `R10` Study front wall line), with West wall stacked on `OW4` and East wall stacked on `G0 IW10`.
   - Entered straight from `[F-R9]` stair landing via **`F-D10 (2'-6")`**; keeps `[F-R7]` Kitchen (`F-W2` + `F-W3`), `[F-R8]` Master Suite, and `OHT-1`/`SWH-1`/compact East Solar PV (`0%` spread onto `[F-R9S]`) untouched, leaving **`8'-6"` front terrace strip** ahead of `[F-R9S]` (`22'-5"` deep front `F-T1` intact on East `22'-9"`).
-  - **Daylight Fix:** Since `[F-R9S]` covers `[F-R9]`'s old South wall, **`F-W1B (3'-0")`** sits on `[F-R9]`'s East wall (`X = 128"`, `Y = 198..224"`) facing open `F-T1` terrace, plus **`F-V3 (2'-10")`** ventilator & **`LPG-1F (Out)`** sit along `[F-R9S]`'s South terrace wall (`Y = 106..115"`).
+  - **Daylight & Direct Terrace Exit (`F-W1B` + `F-D11`):** Since `[F-R9S]` covers `[F-R9]`'s old South wall, **`F-W1B`** sits on `[F-R9]`'s East wall (`X = 128"`) facing open `F-T1`, AND **`F-D11 (3'-0")` exterior door** sits in `[F-R9]`'s pocket South wall (`X = 140..176", Y = 228..234"`) opening `[F-R9]` Stair Lobby directly onto `F-T1` today & **`FUT-R10`** Study tomorrow (`F-V3` + `LPG-1F` sit along `[F-R9S]` South).
 
 ---
 

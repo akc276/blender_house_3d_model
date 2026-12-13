@@ -966,3 +966,18 @@
 ### Changes Applied
 - **`src/house_model/dimensions.py` & `src/house_model/builder.py`:** Lowered `SOLAR_RAIL_BASE_IN` (`24.0"` -> `6.0"`) and `SOLAR_TILT_DEG` (`12.0°` -> `8.0°`), bringing the North array ridge to `50.1"` (`4'-2.1"`, `+30'-2.1"`) — strictly `8.4"` below `Roof_Parapet_FrontCap_Master` (`58.5"`).
 - **Synced Exports & Docs:** Updated projected footprints (`88.82"×44.65"`, `SOLAR_D_IN = 313.7"`), `cad_export.py` Sheet 3 DXF, `pdf_sync.py` (Pages `03/11/12/13/14`), `annotations.py` (`Tag_SolarCompact`, `Rear_SolarCompact`, `Tag_SWH1`), `tests/unit/test_dimensions.py`, `docs/PROJECT_FAQ.md`, `docs/FUTURE_PLAN_ROADMAP.md`, and `README.md`; rebuilt `.blend`/`.fbx`/`.glb`/`.dxf`/`PDF`/`SVGs` and visually verified zero PV protrusion in `View 1A/B` and tucked profile in `View 2A/B` & `View 3A/B`.
+
+---
+
+## 2026-12-13 09:26 IST — Added Street `WN-1` Water Nozzle & `MH-1` Sewage Manhole (`Page 1/5/3D`) + `[F-R9]` Exterior Door `F-D11` to `F-T1 / FUT-R10`
+
+### User Directives
+- Show municipal street water supply nozzle and street sewage manhole clearly on the sewage & plumbing maps (`Page 5` + `Page 1` + `3D`).
+- Open `[F-R9]` 1F staircase lobby directly to the outside (`F-T1` / future `FUT-R10`) with a door.
+
+### Changes Applied
+- **`F-D11 (3'-0")` Exterior Stair-Lobby Door (`dimensions.py`, `builder.py`, `cad_export.py`, `pdf_sync.py` Page 2/16, `annotations.py`):**
+  - Cut `3'-0"` exterior door `F-D11` (`X=140..176"`, `Y=228..234"`) in `FF_FR9_Pocket_S` with weather chajja (`FD11_Chajja`), swinging inward into `[F-R9]` pocket and opening straight onto sunny `F-T1` / future `FUT-R10` (renamed Phase-2 `FUT-R10 <-> FUT-R11` connector door pill from `FUT-D11` to `FUT-D12`).
+- **Street `WN-1` Nozzle, `MH-1` Sewage Manhole & Exterior `OW4` Grease Trap (`pdf_sync.py` Page 1/5, `mep_and_furniture.py`, `annotations.py`):**
+  - Added `_fix_page5(doc[4])` adding the dedicated `15'-0"` North Street Utility Corridor on Page 5 (`MEP 1`) with prominent **Municipal 1" Water Nozzle & Valve (`WN-1`)**, **Cast-Iron Street Sewage Manhole (`MH-1`, `Ø 2'-0"`, `IL -2'-6"`)**, synced SE `OHT-1` over `R3/[F-R6]`, and exterior `OW4`/`R9` **Grease & Water-Seal Gully Trap (`GT-1`) -> `MH-1`** (replacing the stale indoor `R8 -> IC2` kitchen waste trace).
+  - Synced `WN-1` & `MH-1` icons onto `Page 1` street strip and added 3D street fixtures (`Street_Water_Nozzle_*_WN1`, `Street_Sewer_MH1_*`, `R7_Ext_GreaseTrap_GT1`) + `View 1B` callouts.

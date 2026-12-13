@@ -237,7 +237,8 @@ def export_dxf(output_path: str | Path) -> Path:
     _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_IW10_END, d.Y_FR9S_FRONT_Y0, d.Y_FR9S_START, [(68.0, 102.0, "window")], "A-WALL-INTR")  # F-C4C5
     _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_FR9_END, d.Y_FR9_DIV_Y0, d.Y_FR9_DIV_Y1, [(82.0, 112.0, "door")], "A-WALL-INTR")       # F-IW12
     _add_wall_y_2d(msp, ox2 + d.X_FR9_END, ox2 + d.X_IW10_END, d.Y_FR9S_START, 234.0, [(202.0, 226.0, "window")], "A-WALL-INTR")            # F-IW10 Front
-    _add_wall_x_2d(msp, ox2 + d.X_IW10_END, ox2 + d.X_FR9_POCKET_X1, 228.0, 234.0, [], "A-WALL-INTR")
+    _add_wall_x_2d(msp, ox2 + d.X_IW10_END, ox2 + d.X_FR9_POCKET_X1, 228.0, 234.0, [(d.FD11_DOOR_X0, d.FD11_DOOR_X1, "door")], "A-WALL-INTR")
+    _add_door_swing(msp, ox2 + d.FD11_DOOR_X0, 234.0, 36.0, 0.0, 90.0, (ox2 + d.FD11_DOOR_X0, 270.0), "F-D11 (3')", ox2 + d.FD11_DOOR_X0 + 2.0, 214.0)
     _add_wall_y_2d(msp, ox2 + d.X_FR8_GALLERY_WALL0, ox2 + d.X_FR9_POCKET_X1, 234.0, d.Y_FR8_SOUTH_WALL0, [], "A-WALL-INTR")
     _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_IW10_END, d.Y_R9_END, d.Y_R7_SOUTH_WALL_END, [(54.0, 102.0, "window")], "A-WALL-INTR")  # F-IW7
     _add_wall_y_2d(msp, ox2 + d.X_R7_END, ox2 + d.X_IW10_END, d.Y_R7_SOUTH_WALL_END, d.Y_R8_END, [(390.0, 426.0, "door")], "A-WALL-INTR")   # F-IW10 Kitchen/Gal

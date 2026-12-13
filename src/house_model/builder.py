@@ -1008,8 +1008,11 @@ def _build_first_floor(mats: dict[str, bpy.types.Material], col: bpy.types.Colle
     op_fw1b = Opening("F-W1B", 202.0, 226.0, zf + d.WIN_SILL_IN, zf + d.WIN_SILL_IN + d.WIN_H_IN, "window")
     _build_wall_y("FF_IW10_FR9S_East", d.X_FR9_END, d.X_IW10_END, d.Y_FR9S_START, 234.0, zf, zt, [op_fw1b], mats["stucco_white"], col)
     _add_window_assembly_y("F-W1B", op_fw1b, 0.5 * (d.X_FR9_END + d.X_IW10_END), d.INNER_WALL_IN, mats, col)
-    # [F-R9] Pocket East walls (X=137..185" along Y=228..234" and X=179..185" along Y=234..283")
-    _build_wall_x("FF_FR9_Pocket_S", d.X_IW10_END, d.X_FR9_POCKET_X1, 228.0, 234.0, zf, zt, [], mats["stucco_white"], col)
+    # [F-R9] Pocket East/South walls: South wall (X=137..185", Y=228..234") opens via exterior F-D11 (3'-0") straight to F-T1 / FUT-R10!
+    op_fd11 = Opening("F-D11", d.FD11_DOOR_X0, d.FD11_DOOR_X1, zf, zf + d.DOOR_H_IN, "door")
+    _build_wall_x("FF_FR9_Pocket_S", d.X_IW10_END, d.X_FR9_POCKET_X1, 228.0, 234.0, zf, zt, [op_fd11], mats["stucco_white"], col)
+    _add_door_assembly_x("F-D11", op_fd11, 231.0, mats, col)
+    _add_box_in("FD11_Chajja", d.FD11_DOOR_X0 - 4.0, d.FD11_DOOR_X1 + 4.0, 218.0, 228.0, zf + d.DOOR_H_IN, zf + d.DOOR_H_IN + 3.0, mats["accent_slate"], col)
     _build_wall_y("FF_FR9_Pocket_E", d.X_FR8_GALLERY_WALL0, d.X_FR9_POCKET_X1, 234.0, d.Y_FR8_SOUTH_WALL0, zf, zt, [], mats["stucco_white"], col)
 
     # --- [F-R7] 1F KITCHEN (X=14..128", Y=334..460") ---
