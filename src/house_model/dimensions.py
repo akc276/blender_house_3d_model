@@ -205,25 +205,27 @@ FT1_CUT_X1 = 98.0
 FT1_CUT_Y0 = 256.0
 FT1_CUT_Y1 = 324.0
 
-# OTS-R2: Open-to-Sky Lightwell over G0 R2 Back Lobby (X=138..226", Y=642..690" = 7'-4" x 4'-0", inside C17-C18-C22-C21!)
-# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks East over X=50..138", pulls West to shut!)
-OTS_X0 = 138.0
-OTS_X1 = 226.0
-OTS_Y0 = 642.0
-OTS_Y1 = 690.0
+# OTS-R2: Open-to-Sky Lightwell over G0 R2 Back Lobby (X=96..168", Y=622..666" = 6'-0" x 3'-8", clear West of MS-STAIR entry!)
+# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks West over X=22..94", pulls East to shut!)
+OTS_X0 = 96.0
+OTS_X1 = 168.0
+OTS_Y0 = 622.0
+OTS_Y1 = 666.0
 
-# 2-Turn MS-STAIR (1F -> +26'-0" Roof) stacked beside [F-R6] WC Core (X=241..308.5", Y=622..706" over R2 West side)
-MS_STAIR_X0 = 241.0
-MS_STAIR_X1 = 308.5
-MS_STAIR_Y_START = 622.0
+# Open 1-Turn L-Shape MS-STAIR (1F -> +26'-0" Roof) entering openly from [FUT-R2]/[FUT-R5] Plaza (X=173") -> OW1 -> North to +26' Roof!
+MS_STAIR_X0 = 173.0              # Flight 1 starts openly at X=173" facing wide [FUT-R5]/[FUT-R2] 5'-8" entry plaza!
+MS_STAIR_X1 = 308.5              # Corner Landing & Flight 2 align against [F-R6] WC F-IW13 (308.5")
+MS_STAIR_LAND_X0 = 272.0         # 36.5" (3'-0.5") wide Corner Landing & Flight 2 climbing North to open Y=622" roof!
+MS_STAIR_Y_START = 622.0         # Flight 2 exits flush North onto open +26'-0" Chhat walkway (P13 moved to Row 3 East!)
+MS_STAIR_Y_F1 = 672.0            # Flight 1 34" clear tread width (Y=672..706") along blind OW1
 MS_STAIR_Y_END = 706.0
 
-# Ventilated Lockable 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) tucked BELOW MS-STAIR Landing (Y=678..706")!
-INV_CAB_X0 = 241.0               # Recessed cleanly between FF_Stair_SplashWall (241") and [F-R6] F-IW13 (308.5")
-INV_CAB_X1 = 307.0               # 66" (5'-6") W
-INV_CAB_Y0 = 678.0               # 28" (2'-4") D outdoors under MS-STAIR mid-landing facing North (-Y)
+# Ventilated Lockable 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) tucked BELOW MS-STAIR Landing (Z=256.7" above!)
+INV_CAB_X0 = 252.0               # Recessed cleanly beneath Flight 1 upper steps + Corner Landing (X=252..306", 4'-6" W)
+INV_CAB_X1 = 306.0               # 54" (4'-6") W, 100% clear of Flight 1 bottom entry!
+INV_CAB_Y0 = 680.0               # 26" (2'-2") D outdoors under MS-STAIR Landing facing North (-Y)
 INV_CAB_Y1 = 706.0               # Flush against South OW1 inner masonry wall (solid firewall!)
-INV_CAB_Z1 = Z_FF_FFL_IN + 64.0  # 226" (5'-4" H ventilated cabinet tucked cleanly under 228.6" landing!)
+INV_CAB_Z1 = Z_FF_FFL_IN + 62.0  # 224" (5'-2" H ventilated cabinet tucked cleanly under 256.7" landing -> 5"..32.7" top clearance!)
 INV_BATTERY_ACTIVE = 8           # 96V bank (8 x 12V 200Ah tubular or LiFePO4 modules)
 INV_BATTERY_SPARE = 4            # 4 extra open expansion trays
 INV_BATTERY_TOTAL_BAYS = 12      # Two 6-bay GI rack tiers
@@ -240,16 +242,16 @@ SWH_Y0, SWH_Y1 = 392.0, 456.0    # 64" (5'-4")
 SWH_H_IN = 47.0                  # 3'-11" max height above roof slab
 SWH_TILT_DEG = 32.0              # Bhiwani winter-optimized SWH collector tilt facing True South (+Y)
 
-# Compact Single-Cluster 7.15/7.61 kWp West Chhat Solar PV (13 x 550/585W TOPCon, 89.7" x 44.65" / 7'-6" x 3'-9" each)
-# Clustered tightly at 8 deg True South (+Y) in ONE ~385 sf L-block over [F-R8]+[F-R6D]+[F-R6] + [F-L1] East edge; hides behind North 4'-10" screen!
+# Compact Single-Cluster 7.15/7.61 kWp East Chhat Solar PV (13 x 550/585W TOPCon, 89.7" x 44.65" / 7'-6" x 3'-9" each)
+# Clustered tightly at 8 deg True South (+Y) in 3 compact rows (5+5+3) over [F-R8]+[F-R6D]; leaves Y=555.5..622" open for MS-STAIR roof landing!
 PV_MOD_W_IN = 44.65              # 1134 mm (3'-8.6")
 PV_MOD_L_IN = 89.69              # 2278 mm (7'-5.7")
 SOLAR_X0 = 142.0                 # 5 Portrait cols across X=142..369.2" (19'-0" W) + 1" clamps
 SOLAR_W_IN = 227.25
-SOLAR_Y0 = 287.0                 # Bounded inside 287..600.7" (26'-2" D, peak height ~50.1" strictly below 58.5" North screen!)
-SOLAR_D_IN = 313.7
+SOLAR_Y0 = 287.0                 # Bounded inside 287..555.5" (22'-4.5" D, peak height ~43.7" strictly below 58.5" North screen!)
+SOLAR_D_IN = 268.5
 SOLAR_RAIL_BASE_IN = 6.0         # 6" low-profile clearance at South edge over +26'-0" roof waterproofing
-SOLAR_TILT_DEG = 8.0             # Low-profile coplanar South tilt so North ridge (50.1") hides behind 4'-10" (58.5") screen wall!
+SOLAR_TILT_DEG = 8.0             # Low-profile coplanar South tilt so North ridge (43.7") hides well below 4'-10" (58.5") screen wall!
 
 # --- 23 RCC Columns (9" x 15") ---
 COL_W_IN = 9.0

@@ -191,8 +191,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Rear_FW2", "F-W2 + OTS-R2 SKYLIGHT & MS-STAIR", (142.0, 476.0, 246.0), (90.0, 0.0, 180.0), 6.0, navy),
         ("Rear_OHT1", "OHT-1 (2,500 L SW [F-R6] WC) + LA", (350.0, 712.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
         ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg S ON EAST [F-R7])", (66.0, 464.0, 384.0), (90.0, 0.0, 180.0), 6.3, navy),
-        ("Rear_SolarCompact", "7.15/7.61 kWp WEST CLUSTER (13x @ 8 deg S, <=4'-2\" H)", (265.0, 606.0, 366.0), (90.0, 0.0, 180.0), 6.0, red),
-        ("Rear_FR6_Core", "OPEN MS-STAIR (+13'-6\"->+26') + INV-BAT-1F", (288.0, 712.0, 248.0), (90.0, 0.0, 180.0), 5.6, red),
+        ("Rear_SolarCompact", "7.15/7.61 kWp WEST CLUSTER (13x @ 8 deg S, <=3'-8\" H)", (255.0, 560.0, 366.0), (90.0, 0.0, 180.0), 6.0, red),
+        ("Rear_FR6_Core", "OPEN L-STAIR (+13'-6\"->+26') + INV-BAT-1F", (268.0, 712.0, 248.0), (90.0, 0.0, 180.0), 5.6, red),
         ("Roof_FR9_Sunroof", "R9->1F STAIR SUNROOF (SARIYA + GLASS)", (56.0, 290.0, 332.0), (90.0, 0.0, 0.0), 5.0, navy),
         ("Rear_Compost", "COMPOST 3'x3' & VEG BEDS 1-2", (510.0, 635.0, 48.0), (90.0, 0.0, 180.0), 6.8, navy),
     ]

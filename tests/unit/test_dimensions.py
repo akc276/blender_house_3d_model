@@ -87,12 +87,12 @@ def test_critical_overrides() -> None:
     assert d.SOLAR_RAIL_BASE_IN == 6.0
     assert d.SWH_TILT_DEG == 32.0
     assert d.PV_MOD_W_IN == 44.65 and d.PV_MOD_L_IN == 89.69
-    assert d.OTS_X0 == 138.0 and d.OTS_X1 == 226.0
-    assert d.OTS_Y0 == 642.0 and d.OTS_Y1 == 690.0
-    assert d.MS_STAIR_X0 == 241.0 and d.MS_STAIR_X1 == 308.5
-    assert d.MS_STAIR_Y_START == 622.0 and d.MS_STAIR_Y_END == 706.0
+    assert d.OTS_X0 == 96.0 and d.OTS_X1 == 168.0
+    assert d.OTS_Y0 == 622.0 and d.OTS_Y1 == 666.0
+    assert d.MS_STAIR_X0 == 173.0 and d.MS_STAIR_X1 == 308.5 and d.MS_STAIR_LAND_X0 == 272.0
+    assert d.MS_STAIR_Y_START == 622.0 and d.MS_STAIR_Y_F1 == 672.0 and d.MS_STAIR_Y_END == 706.0
     assert d.FD11_DOOR_X0 == 140.0 and d.FD11_DOOR_X1 == 176.0
-    assert d.INV_CAB_X0 == 241.0 and d.INV_CAB_X1 == 307.0
-    assert d.INV_CAB_Y0 == 678.0 and d.INV_CAB_Y1 == 706.0
+    assert d.INV_CAB_X0 == 252.0 and d.INV_CAB_X1 == 306.0
+    assert d.INV_CAB_Y0 == 680.0 and d.INV_CAB_Y1 == 706.0
     assert d.INV_CAB_Z1 <= d.Z_FF_FFL_IN + 66.0
     assert d.INV_BATTERY_SPARE >= 3

@@ -257,9 +257,10 @@ def export_dxf(output_path: str | Path) -> Path:
     _add_rect(msp, ox2 + d.FT1_CUT_X0, d.FT1_CUT_Y0, ox2 + d.FT1_CUT_X1, d.FT1_CUT_Y1, "A-STR-STAIR")
     _add_rect(msp, ox2 + d.OTS_X0, d.OTS_Y0, ox2 + d.OTS_X1, d.OTS_Y1, "A-WALL-INTR")
     msp.add_text("OTS-R2 (SARIYA + E-W SLIDER)", height=4.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.OTS_X0 + 2.0, d.OTS_Y0 - 8.0))
-    _add_rect(msp, ox2 + d.MS_STAIR_X0, d.MS_STAIR_Y_START, ox2 + d.MS_STAIR_X1, d.MS_STAIR_Y_END, "A-STR-STAIR")
+    _add_rect(msp, ox2 + d.MS_STAIR_X0, d.MS_STAIR_Y_F1, ox2 + d.MS_STAIR_X1, d.MS_STAIR_Y_END, "A-STR-STAIR")
+    _add_rect(msp, ox2 + d.MS_STAIR_LAND_X0, d.MS_STAIR_Y_START, ox2 + d.MS_STAIR_X1, d.MS_STAIR_Y_F1, "A-STR-STAIR")
     _add_rect(msp, ox2 + d.INV_CAB_X0, d.INV_CAB_Y0, ox2 + d.INV_CAB_X1, d.INV_CAB_Y1, "A-ROOF-UTIL")
-    msp.add_text("MS-STAIR + UNDER-STAIR INV-BAT-1F", height=4.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.INV_CAB_X0 - 4.0, d.INV_CAB_Y0 - 8.0))
+    msp.add_text("ENTRY -> UP L-STAIR + UNDER-STAIR INV-BAT-1F", height=4.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.MS_STAIR_X0, d.MS_STAIR_Y_F1 - 8.0))
     msp.add_text("F-T1 OPEN TERRACE (+13'-6\")", height=7.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 160.0, 50.0))
     msp.add_text("[F-R8] MASTER SUITE (12'x14') / F-D7 6' SLIDER", height=6.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 245.0, 375.0))
     msp.add_text("[F-L1] 7'-11\"x14' GALLERY -> F-D8 (ALIGNED)", height=4.8, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 140.0, 375.0))
@@ -275,8 +276,9 @@ def export_dxf(output_path: str | Path) -> Path:
     ox3 = 2000.0
     msp.add_text("G+1 UPPER CHHAT (+26'-0\", 12'-6\" F2F) + OHT-1 (SW) + SWH-1 (E) + 7.15/7.61 kWp COMPACT WEST SOLAR", height=12.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -40.0))
     _add_rect(msp, ox3 + d.X_FR6_WC_WALL0, d.Y_IW1_END, ox3 + d.X_OW2_OUT, d.Y_OW1_OUT, "A-WALL-OUTR")
-    _add_rect(msp, ox3 + d.MS_STAIR_X0, d.MS_STAIR_Y_START, ox3 + d.MS_STAIR_X1, d.MS_STAIR_Y_END, "A-STR-STAIR")
-    msp.add_text("OPEN MS-STAIR -> +26' ROOF", height=4.2, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.MS_STAIR_X0 + 2.0, d.MS_STAIR_Y_START - 8.0))
+    _add_rect(msp, ox3 + d.MS_STAIR_X0, d.MS_STAIR_Y_F1, ox3 + d.MS_STAIR_X1, d.MS_STAIR_Y_END, "A-STR-STAIR")
+    _add_rect(msp, ox3 + d.MS_STAIR_LAND_X0, d.MS_STAIR_Y_START, ox3 + d.MS_STAIR_X1, d.MS_STAIR_Y_F1, "A-STR-STAIR")
+    msp.add_text("OPEN L-STAIR -> +26' ROOF EXIT (OPEN PLAZA)", height=4.2, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.MS_STAIR_X0, d.MS_STAIR_Y_START - 8.0))
     _add_rect(msp, ox3 + d.X_R5_END, d.Y_R8_END, ox3 + d.X_OW2_OUT, d.Y_IW1_END, "A-WALL-OUTR")
     _add_rect(msp, ox3, d.Y_FR8_SOUTH_WALL0, ox3 + d.X_OW2_OUT, d.Y_IW2_END, "A-WALL-OUTR")
     _add_rect(msp, ox3, d.Y_FR9_DIV_Y1, ox3 + d.X_FR9_POCKET_X1, d.Y_FR8_SOUTH_WALL0, "A-WALL-OUTR")
@@ -294,11 +296,10 @@ def export_dxf(output_path: str | Path) -> Path:
         for c in range(5):
             px0 = ox3 + 142.0 + c * (pw + 1.0)
             _add_rect(msp, px0, r_y, px0 + pw, r_y + pd_p, "A-SOLAR-PV")
-    for c in range(2):
+    for c in range(3):
         px0 = ox3 + 233.3 + c * (pw + 1.0)
         _add_rect(msp, px0, 287.0 + 2.0 * (pd_p + 1.0), px0 + pw, 287.0 + 2.0 * (pd_p + 1.0) + pd_p, "A-SOLAR-PV")
-    _add_rect(msp, ox3 + 233.3, 556.5, ox3 + 233.3 + d.PV_MOD_L_IN, 600.7, "A-SOLAR-PV")
-    msp.add_text("13x (7'-6\"x3'-9\") COMPACT WEST PV CLUSTER (~385 SF, 7.15/7.61 kWp @ 8D S <=4'-2\" H)", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -80.0))
+    msp.add_text("13x (7'-6\"x3'-9\") COMPACT 3-ROW PV CLUSTER (~352 SF, 7.15/7.61 kWp @ 8D S <=3'-8\" H)", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -80.0))
 
     doc.saveas(out)
     return out

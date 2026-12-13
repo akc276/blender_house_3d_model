@@ -212,11 +212,11 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _box("R9_NetMeter", 125.5, 128.0, 222.0, 232.0, zp + 56.0, zp + 68.0, mats["switch_white"], col)
     _add_switchboard("R9_EV_16A_Point", 128.0, 228.0, zp + 36.0, "X", mats, col, w=7.0, h=7.0)  # EV 3'-0"
 
-    # Outdoor Ventilated 8 kW Hybrid Solar Inverter + Battery Cabinet tucked BELOW Rear 2-Turn MS-STAIR Landing (beside [F-R6] WC!)
+    # Outdoor Ventilated 8 kW Hybrid Solar Inverter + Battery Cabinet tucked BELOW Rear L-Turn MS-STAIR Landing (beside [F-R6] WC!)
     # Doors face NORTH (-Y, onto Rear Terrace FUT-R2); back wall hugs blind OW1 (Y=706")!
-    cx0, cx1 = d.INV_CAB_X0, d.INV_CAB_X1  # 241..307" (66" W)
-    cy0, cy1 = d.INV_CAB_Y0, d.INV_CAB_Y1  # 678..706" (28" D)
-    cz0, cz1 = zf, d.INV_CAB_Z1            # 162..226" (64" H -> cleanly fits under 228.6" mid-landing!)
+    cx0, cx1 = d.INV_CAB_X0, d.INV_CAB_X1  # 252..306" (54" W)
+    cy0, cy1 = d.INV_CAB_Y0, d.INV_CAB_Y1  # 680..706" (26" D)
+    cz0, cz1 = zf, d.INV_CAB_Z1            # 162..224" (62" H -> cleanly fits under 229..256.7" Flight 1 / Landing!)
     # 1. Waterproof cemented base plinth (4"), masonry piers (4.5"), North-facing frame, Back OW1 seal & Sloped RCC Hood
     _box("InvCab_Plinth", cx0, cx1, cy0, cy1, cz0, cz0 + 4.0, mats["rcc_concrete"], col)
     _box("InvCab_Wall_West", cx0, cx0 + 4.5, cy0, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
@@ -225,24 +225,24 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _box("InvCab_Roof_RCC", cx0 - 1.0, cx1 + 1.0, cy0 - 2.5, cy1 + 0.5, cz1 - 3.0, cz1, mats["accent_slate"], col)
     # 2. Internal GI heavy-duty battery shelves
     _box("InvCab_Shelf_Mid", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 22.0, cz0 + 23.5, mats["gi_steel"], col)
-    _box("InvCab_Shelf_Inv", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 42.0, cz0 + 43.5, mats["gi_steel"], col)
-    # 3. 8 Active Batteries + 4 Open Spare Expansion Bays
-    in_x0 = cx0 + 6.0
+    _box("InvCab_Shelf_Inv", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 41.0, cz0 + 42.5, mats["gi_steel"], col)
+    # 3. 8 Active Batteries + 4 Open Spare Expansion Bays (6 cols x 7.5" pitch = 45" inside 45" bay)
+    in_x0 = cx0 + 5.0
     for b_idx in range(d.INV_BATTERY_TOTAL_BAYS):
         tier = b_idx // 6
         col_i = b_idx % 6
-        bx0 = in_x0 + col_i * 9.0
-        bx1 = bx0 + 8.0
+        bx0 = in_x0 + col_i * 7.5
+        bx1 = bx0 + 6.5
         bz0 = (cz0 + 4.2) if tier == 0 else (cz0 + 23.7)
         if b_idx < d.INV_BATTERY_ACTIVE:
-            _box(f"Solar_Battery_{b_idx+1}", bx0, bx1, cy0 + 3.0, cy1 - 2.5, bz0, bz0 + 16.0, mats["ms_charcoal"], col)
-            _box(f"Solar_Bat_Cap_{b_idx+1}", bx0 + 0.3, bx1 - 0.3, cy0 + 3.5, cy1 - 3.0, bz0 + 16.0, bz0 + 16.8, mats["fabric_accent"], col)
+            _box(f"Solar_Battery_{b_idx+1}", bx0, bx1, cy0 + 3.0, cy1 - 2.5, bz0, bz0 + 15.5, mats["ms_charcoal"], col)
+            _box(f"Solar_Bat_Cap_{b_idx+1}", bx0 + 0.3, bx1 - 0.3, cy0 + 3.5, cy1 - 3.0, bz0 + 15.5, bz0 + 16.3, mats["fabric_accent"], col)
         else:
             _box(f"Solar_Spare_Tray_{b_idx+1}", bx0, bx1, cy0 + 3.5, cy1 - 2.5, bz0, bz0 + 1.0, mats["pipe_rwh_green"], col)
     # 4. 8 kW Hybrid Solar Inverter + DCDB/SPD inside top ventilated bay
-    _box("FIW4_8kW_Inverter", cx0 + 8.0, cx0 + 30.0, cy1 - 10.0, cy1 - 2.0, cz0 + 44.5, cz0 + 59.5, mats["appliance_white"], col)
-    _box("FIW4_Inverter_Screen", cx0 + 14.0, cx0 + 24.0, cy1 - 10.3, cy1 - 9.8, cz0 + 50.0, cz0 + 55.0, mats["screen_black"], col)
-    _box("FIW4_DCDB_SPD", cx0 + 36.0, cx1 - 8.0, cy1 - 7.5, cy1 - 2.0, cz0 + 46.0, cz0 + 58.0, mats["ms_charcoal"], col)
+    _box("FIW4_8kW_Inverter", cx0 + 6.5, cx0 + 26.5, cy1 - 10.0, cy1 - 2.0, cz0 + 43.5, cz0 + 57.5, mats["appliance_white"], col)
+    _box("FIW4_Inverter_Screen", cx0 + 12.0, cx0 + 21.0, cy1 - 10.3, cy1 - 9.8, cz0 + 48.5, cz0 + 53.5, mats["screen_black"], col)
+    _box("FIW4_DCDB_SPD", cx0 + 31.0, cx1 - 6.5, cy1 - 7.5, cy1 - 2.0, cz0 + 44.5, cz0 + 56.5, mats["ms_charcoal"], col)
     # 5. Lockable Louvered MS Steel Front Frame, Twin Doors & Brass Padlock Facing North (-Y)
     _box("InvCab_DoorFrame_L", cx0 + 4.5, cx0 + 6.5, cy0, cy0 + 2.0, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
     _box("InvCab_DoorFrame_R", cx1 - 6.5, cx1 - 4.5, cy0, cy0 + 2.0, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
@@ -253,7 +253,7 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         _box(f"InvCab_Door_{dtag}_StileO", dx0, dx0 + 2.0, cy0, cy0 + 1.5, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
         _box(f"InvCab_Door_{dtag}_StileI", dx1 - 2.0, dx1, cy0, cy0 + 1.5, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
         _box(f"InvCab_Door_{dtag}_BackSolid", dx0 + 2.0, dx1 - 2.0, cy0 + 0.8, cy0 + 1.4, cz0 + 6.0, cz1 - 5.0, mats["accent_slate"], col)
-        for li in range(13):
+        for li in range(12):
             lz = cz0 + 7.5 + li * 3.8
             _box(f"InvCab_Louver_{dtag}_{li}", dx0 + 2.0, dx1 - 2.0, cy0 - 0.3, cy0 + 0.7, lz, lz + 1.8, mats["ms_charcoal"], col)
     _box("InvCab_Lock_Hasp", mid_x - 2.2, mid_x + 2.2, cy0 - 1.0, cy0, cz0 + 30.0, cz0 + 34.0, mats["ss_brushed"], col)
@@ -429,10 +429,11 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         (127.0, 250.0, zg_ceil - 4.0), (184.8, 250.0, zg_ceil - 4.0),
         (184.8, 115.5, zg_ceil - 4.0), (312.0, 115.5, zg_ceil - 4.0),
     ], 0.5, mats["conduit_power_red"], col)
-    # PV DC drop from South tail (Y=600) down F-IW13 (X=306) -> Under-Stair INV-BAT-1F + AC return trunk along OW2 -> IW2 -> IW10 -> MDB!
+    # PV DC drop from Row 3 (Y=554) flush along F-IW13 masonry (X=309.5") -> Under-Stair INV-BAT-1F (100% clear of Flight 2 stairs!)
     _add_pipe_run("Solar_DC_To_StairCab", [
-        (295.0, 598.0, d.Z_ROOF_TOP_IN + 4.0), (306.0, 598.0, d.Z_ROOF_TOP_IN + 4.0),
-        (306.0, 690.0, d.Z_ROOF_TOP_IN + 4.0), (306.0, 690.0, d.Z_FF_FFL_IN + 52.0),
+        (295.0, 554.0, d.Z_ROOF_TOP_IN + 2.0), (311.0, 554.0, d.Z_ROOF_TOP_IN + 2.0),
+        (311.0, 688.0, d.Z_ROOF_TOP_IN + 2.0), (311.0, 688.0, d.Z_FF_FFL_IN + 52.0),
+        (305.0, 688.0, d.Z_FF_FFL_IN + 52.0),
     ], 0.55, mats["conduit_power_red"], col)
     _add_pipe_run("InvCab_AC_To_MDB", [
         (307.0, 682.0, d.Z_FF_FFL_IN + 48.0), (382.0, 682.0, d.Z_FF_FFL_IN - 2.5),
