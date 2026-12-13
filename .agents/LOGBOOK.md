@@ -1014,3 +1014,5 @@
 - **`mep_and_furniture.py`, `annotations.py`, `cad_export.py`, `pdf_sync.py`, `tests/` & `docs/`:**
   - Tucked ventilated `8 kW INV-BAT-1F` cabinet (`X=241..307", Y=678..706", Z=162..226"`) beneath the `228.6"` `MS-STAIR` mid-landing with `~9 ft` Solar DC drop down `F-IW13` and cleared `F-IW4`.
   - Updated live open Blender GUI via MCP (`execute_blender_code`), regenerated `.blend`/`.fbx`/`.glb`/`.dxf`/`PDF Pages 1..17`/`SVGs`, verified `7/7` `pytest`, committed & pushed to `origin/main`.
+
+- **Page 1 `R2 Back Lobby` PDF/SVG Visual Cleanup:** Redacted and repainted stale `R2` interior strokes (`_fix_page1`) so `[R2] Back Lobby (18'-2"×7'-0")`, `OTS-R2 SKY ABOVE (7'-4" × 4'-0") / Sariya Mesh + E-W Slider`, `WM-R2 + Chhajja`, `D1`, `D2`, `D3`, and `D5` render with zero overlapping strokes/text at `250 DPI`.

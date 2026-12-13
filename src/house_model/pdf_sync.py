@@ -151,37 +151,76 @@ def _fix_page1(page: pymupdf.Page) -> None:
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
 
-    # 2. Widen D5 (4'-0") in place of R5 into R2 Back Lobby — erase all orphaned pill/window/leaf vectors & restore D2 (2'-6") + clean 18'-2"×7'-0" header!
-    _redact_text_rect(page, pymupdf.Rect(374.0, 205.0, 442.0, 268.0))
-    page.draw_rect(pymupdf.Rect(374.0, 205.0, 442.0, 256.4), color=None, fill=ROW_ALT)
+    # 2. Widen D5 (4'-0") in place of R5 into R2 Back Lobby — erase all orphaned pill/window/leaf vectors & restore D2 (2'-6") + clean OTS-R2 & WM-R2 overlay
+    _redact_text_rect(page, pymupdf.Rect(349.5, 167.2, 466.5, 256.4))
+    _redact_text_rect(page, pymupdf.Rect(466.5, 167.2, 489.0, 183.8))
+    _redact_text_rect(page, pymupdf.Rect(466.5, 194.2, 489.0, 206.0))
+    _redact_text_rect(page, pymupdf.Rect(311.5, 226.5, 358.5, 238.0))
+    # Clear legacy stale OTS/WM vector borders (graphics=1) inside non-pill interior bands only
+    for clr_rect in (
+        pymupdf.Rect(349.5, 167.2, 466.5, 226.0),
+        pymupdf.Rect(466.5, 166.1, 489.0, 183.8),
+        pymupdf.Rect(466.5, 194.2, 489.0, 206.0),
+        pymupdf.Rect(374.0, 205.0, 442.0, 256.4),
+    ):
+        page.add_redact_annot(clr_rect, fill=ROW_ALT)
+    page.apply_redactions(images=0, graphics=1, text=0)
+    for fill_rect in (
+        pymupdf.Rect(349.5, 167.2, 466.5, 226.0),
+        pymupdf.Rect(466.5, 166.1, 489.0, 183.8),
+        pymupdf.Rect(466.5, 194.2, 489.0, 206.0),
+        pymupdf.Rect(374.0, 205.0, 442.0, 256.4),
+    ):
+        page.draw_rect(fill_rect, color=None, fill=ROW_ALT)
+
+    # Room title & dimension above OTS-R2 dashed sky-well (clear of D1/D2/D3/D5/WM-R2)
     page.insert_textbox(
-        pymupdf.Rect(374.0, 207.5, 442.0, 223.0),
-        "18'-2\" × 7'-0\"",
+        pymupdf.Rect(340.0, 168.5, 438.0, 182.5),
+        "[R2] Back Lobby (18'-2\"×7'-0\")",
         fontname="hebo",
-        fontsize=8.2,
+        fontsize=6.0,
         color=SLATE_TEXT,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
-    # Mark OTS-R2 Ceiling Skylight Opening (X=138..226", Y=642..690") + Protected WM-R2 Niche & Chhajja in R2 Back Lobby!
+    # Mark OTS-R2 Ceiling Skylight Opening (X=138..226", Y=642..690")
     page.draw_rect(pymupdf.Rect(px(138.0), py(690.0), px(226.0), py(642.0)), color=WINDOW_BLUE, fill=None, width=0.9, dashes="[3 2]")
     page.insert_textbox(
-        pymupdf.Rect(px(138.0), py(660.0), px(226.0), py(642.0)),
-        "OTS-R2 SKY ABOVE (7'-4\"×4')\nSariya Mesh + E-W Pull-Slider",
+        pymupdf.Rect(px(140.0), 196.5, px(224.0), 224.5),
+        "OTS-R2 SKY ABOVE\n(7'-4\" × 4'-0\")\nSariya Mesh + E-W Slider",
         fontname="hebo",
-        fontsize=4.2,
+        fontsize=5.0,
         color=WINDOW_BLUE,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
+    # Protected WM-R2 Niche & Chhajja in R2 NE Corner (clear of D3 pill at x>=467, y=184..194)
     page.draw_rect(pymupdf.Rect(px(228.0), py(706.0), px(264.0), py(670.0)), color=DOOR_AMBER, fill=TEAK_LIGHT, width=0.8)
     page.insert_textbox(
-        pymupdf.Rect(px(228.0), py(704.0), px(264.0), py(672.0)),
-        "WM-R2 +\nChhajja",
+        pymupdf.Rect(px(228.0), 167.5, 466.5, 183.2),
+        "WM-R2 +",
         fontname="hebo",
-        fontsize=4.4,
+        fontsize=4.6,
         color=(154 / 255, 52 / 255, 18 / 255),
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
-    # Restore D2 (2'-6") badge if prior redactions cleared its text
+    page.insert_textbox(
+        pymupdf.Rect(px(228.0), 194.5, 466.5, 204.5),
+        "Chhajja",
+        fontname="hebo",
+        fontsize=4.6,
+        color=(154 / 255, 52 / 255, 18 / 255),
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
+    # Keep D3 (2'-6") & D2 (2'-6") badges crisp on top
+    _redact_text_rect(page, pymupdf.Rect(466.5, 182.0, 510.5, 195.0))
+    _draw_pill(
+        page,
+        pymupdf.Rect(467.0, 184.0, 509.7, 193.9),
+        "D3 (2'-6\")",
+        DOOR_AMBER,
+        DOOR_AMBER,
+        fill_col=(1.0, 0.984, 0.922),
+        fontsize=5.8,
+    )
     _draw_pill(
         page,
         pymupdf.Rect(311.5, 226.5, 358.5, 238.0),
