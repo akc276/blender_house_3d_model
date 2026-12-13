@@ -11,7 +11,7 @@ All generated deliverables MUST live cleanly under `outputs/` (with PDF page pre
 - `outputs/plans/` -> `digitalized_floor_plan_LABELED.pdf`, `page01-03_floor_and_roof_plans.dxf`
 - `outputs/plans/svg/` -> `page01_ground_floor_plan.svg` .. `page07_structural_columns_beams.svg`, `page11_front_elevation_vector.svg`
 - `outputs/models_3d/` -> `page11-17_digitalized_house_3d_model.blend`, `page11-17_house_3d_model.blend`, `.glb`, `.fbx`
-- `outputs/renders/` -> `page12_view1a..page17_view6_*.png` Cycles renders (gitignored per `.gitignore`)
+- `outputs/renders/` -> `page12_view1a..page17_view6_*.png` Cycles renders (tracked and pushed with project updates)
 - `docs/` (repo root, source specs) -> `PROJECT_FAQ.md`, `FUTURE_PLAN_ROADMAP.md`, `OUTPUT_PAGE_MAP.md`
 
 ---
