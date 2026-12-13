@@ -228,60 +228,69 @@ def export_dxf(output_path: str | Path) -> Path:
         msp.add_text(txt, height=6.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox + lx, ly))
 
     # =========================================================================
-    # SHEET 2 (X_off = 1000"): FIRST FLOOR (G+1) ACTIVE BUILD + F-T1 + MS-STAIR
+    # SHEET 2 (X_off = 1000"): FIRST FLOOR (G+1) ACTIVE BUILD + F-T1 + F-R* WALLS
     # =========================================================================
     ox2 = 1000.0
     msp.add_text("FIRST FLOOR (G+1) ACTIVE BUILD + F-T1 TERRACE (1:1 INCHES)", height=12.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2, -40.0))
     _add_rect(msp, ox2, 0.0, ox2 + d.X_OW2_OUT, d.Y_OW1_OUT, "A-WALL-OUTR")
-    _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_FL1_OUT, d.Y_R9_END, d.Y_R7_SOUTH_WALL_END, [(48.0, 96.0, "window"), (189.0, 261.0, "door")], "A-WALL-OUTR")
-    _add_wall_y_2d(
-        msp, ox2 + d.X_FL1_END, ox2 + d.X_FL1_OUT, d.Y_R7_SOUTH_WALL_END, d.Y_R8_END,
-        [(414.0, 424.0, "window"), (432.0, 440.0, "window"), (446.0, 454.0, "window")],
-        "A-WALL-OUTR",
-    )
-    msp.add_text("1F EAST TERRACE EXHAUSTS (F-L1/F-R7/F-R4/F-R6) + F-R1 EAST", height=4.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 324.0, 430.0))
-    # 1F Concealed Transfer Beams (TB-1, TB-2, TB-3) carrying mid-slab 4.5" AAC walls into primary RCC grid
-    _add_rect(msp, ox2 + d.X_R7_END, d.Y_R9_END, ox2 + d.X_OW2_IN, d.Y_R7_SOUTH_WALL_END, "A-STR-BEAM")
-    _add_rect(msp, ox2 + 310.5, 287.5, ox2 + 319.5, 617.5, "A-STR-BEAM")
-    _add_rect(msp, ox2 + 236.5, 563.5, ox2 + 319.5, 572.5, "A-STR-BEAM")
-    msp.add_text("TB-1/2/3 RCC TRANSFER BEAMS UNDER F-L1 / F-R6", height=4.2, dxfattribs={"layer": "A-STR-BEAM"}).set_placement((ox2 + 145.0, 316.0))
-    _add_rect(msp, ox2 + d.X_FR6_END, d.Y_IW2_END, ox2 + d.X_FR6_OUT, d.Y_FR6_OUT, "A-WALL-INTR")
-    _add_rect(msp, ox2 + d.X_R6_START, d.Y_FR6_END, ox2 + d.X_FR6_END, d.Y_FR6_OUT, "A-WALL-INTR")
-    _add_rect(msp, ox2 + d.MS_STAIR_X0, d.MS_STAIR_Y_END, ox2 + d.MS_STAIR_X1, d.MS_STAIR_Y_START, "A-STR-STAIR")
+    # Active 1F structural & AAC partition walls (Page 2 1:1)
+    _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_IW10_END, d.Y_FR9S_FRONT_Y0, d.Y_FR9S_START, [(68.0, 102.0, "window")], "A-WALL-INTR")  # F-C4C5
+    _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_FR9_END, d.Y_FR9_DIV_Y0, d.Y_FR9_DIV_Y1, [(82.0, 112.0, "door")], "A-WALL-INTR")       # F-IW12
+    _add_wall_y_2d(msp, ox2 + d.X_FR9_END, ox2 + d.X_IW10_END, d.Y_FR9S_START, 234.0, [(202.0, 226.0, "window")], "A-WALL-INTR")            # F-IW10 Front
+    _add_wall_x_2d(msp, ox2 + d.X_IW10_END, ox2 + d.X_FR9_POCKET_X1, 228.0, 234.0, [], "A-WALL-INTR")
+    _add_wall_y_2d(msp, ox2 + d.X_FR8_GALLERY_WALL0, ox2 + d.X_FR9_POCKET_X1, 234.0, d.Y_FR8_SOUTH_WALL0, [], "A-WALL-INTR")
+    _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_IW10_END, d.Y_R9_END, d.Y_R7_SOUTH_WALL_END, [(54.0, 102.0, "window")], "A-WALL-INTR")  # F-IW7
+    _add_wall_y_2d(msp, ox2 + d.X_R7_END, ox2 + d.X_IW10_END, d.Y_R7_SOUTH_WALL_END, d.Y_R8_END, [(390.0, 426.0, "door")], "A-WALL-INTR")   # F-IW10 Kitchen/Gal
+    _add_wall_x_2d(msp, ox2 + d.X_IW10_END, ox2 + d.X_OW2_IN, d.Y_FR8_SOUTH_WALL0, d.Y_FR8_START, [(142.0, 178.0, "door"), (d.FD7_SLIDER_X0, d.FD7_SLIDER_X1, "door")], "A-WALL-OUTR")  # F-IW4
+    _add_wall_y_2d(msp, ox2 + d.X_FR8_GALLERY_WALL0, ox2 + d.X_FR8_START, d.Y_FR8_SOUTH_WALL0, d.Y_R8_END, [(324.0, 360.0, "door")], "A-WALL-INTR")  # F-IW6
+    _add_wall_x_2d(msp, ox2 + d.X_OW4_IN, ox2 + d.X_OW2_IN, d.Y_R8_END, d.Y_IW2_END, [(46.0, 94.0, "window"), (142.0, 174.0, "door"), (292.0, 328.0, "door")], "A-WALL-INTR")  # F-IW2
+    _add_wall_y_2d(msp, ox2 + d.X_R5_END, ox2 + d.X_FR6_START, d.Y_IW2_END, d.Y_IW1_END, [], "A-WALL-INTR")                                # F-IW11
+    _add_wall_x_2d(msp, ox2 + d.X_FR6_START, ox2 + d.X_OW2_IN, d.Y_FR6_WALL_Y0, d.Y_FR6_WALL_Y1, [(325.0, 355.0, "door")], "A-WALL-INTR")   # F-IW9
+    _add_wall_x_2d(msp, ox2 + d.X_R5_END, ox2 + d.X_FR6_WC_START, d.Y_FR6_END, d.Y_IW1_END, [(260.0, 296.0, "window")], "A-WALL-INTR")      # F-IW1
+    _add_wall_y_2d(msp, ox2 + d.X_FR6_WC_WALL0, ox2 + d.X_FR6_WC_START, d.Y_IW1_END, d.Y_FR6_WC_END, [], "A-WALL-INTR")                      # F-IW13
+    # 1F Concealed Slab-Flush Support Bands (Page 7: TB-C4C5, TB-L1, TB-POCK, TB-GAL, TB-DR)
+    _add_rect(msp, ox2 + 7.0, d.Y_FR9S_FRONT_Y0 - 4.0, ox2 + 132.5, d.Y_FR9S_START + 4.0, "A-STR-BEAM")
+    _add_rect(msp, ox2 + 7.0, d.Y_FR9_DIV_Y0 - 4.0, ox2 + 132.5, d.Y_FR9_DIV_Y1 + 4.0, "A-STR-BEAM")
+    _add_rect(msp, ox2 + d.X_FR8_GALLERY_WALL0 - 4.0, d.Y_FR8_SOUTH_WALL0, ox2 + d.X_FR8_START + 4.0, d.Y_R8_END, "A-STR-BEAM")
+    _add_rect(msp, ox2 + d.GRID_X_CENTERS["G-C"], d.Y_FR6_WALL_Y0 - 4.0, ox2 + d.GRID_X_CENTERS["G-D"], d.Y_FR6_WALL_Y1 + 4.0, "A-STR-BEAM")
+    msp.add_text("TB-C4C5 / TB-L1 / TB-POCK / TB-GAL (12\"x10\") / TB-DR (PAGE 7)", height=4.2, dxfattribs={"layer": "A-STR-BEAM"}).set_placement((ox2 + 138.0, 302.0))
     _add_rect(msp, ox2 + d.FT1_CUT_X0, d.FT1_CUT_Y0, ox2 + d.FT1_CUT_X1, d.FT1_CUT_Y1, "A-STR-STAIR")
-    msp.add_text("R9 STAIR LANDING + RAIN HOOD", height=4.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.FT1_CUT_X0, d.FT1_CUT_Y0 - 10.0))
-    msp.add_text("F-R5 1F REAR LOBBY (NO STAIR)", height=4.2, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 170.0, 540.0))
     _add_rect(msp, ox2 + d.INV_CAB_X0, d.INV_CAB_Y0, ox2 + d.INV_CAB_X1, d.INV_CAB_Y1, "A-ROOF-UTIL")
-    msp.add_text("8kW INV + 8(+4 SPARE) BAT CAB (LOCKED)", height=4.2, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.INV_CAB_X0, d.INV_CAB_Y0 + 8.0))
-    msp.add_text("MS-STAIR 2-TURN U-STAIR", height=4.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.MS_STAIR_X0, 654.0))
-    msp.add_text("F-T1 OPEN TERRACE (+13'-6\")", height=7.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 110.0, 150.0))
-    msp.add_text("F-L1 WEATHER LOBBY / F-D7 6' SLIDER", height=6.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 145.0, 385.0))
-    msp.add_text("F-R7 1F KITCHEN (6\" ROOF CHIMNEY)", height=5.8, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 22.0, 385.0))
-    msp.add_text("F-R4 BEDROOM", height=6.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 40.0, 540.0))
-    msp.add_text("F-R6 STORE", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 250.0, 515.0))
+    msp.add_text("INV-BAT-1F (@ F-IW4 N-SHADE)", height=4.2, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + d.INV_CAB_X0, d.INV_CAB_Y0 - 8.0))
+    msp.add_text("F-T1 OPEN TERRACE (+13'-6\")", height=7.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 160.0, 50.0))
+    msp.add_text("[F-R8] MASTER SUITE / F-D7 6' SLIDER", height=6.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 205.0, 375.0))
+    msp.add_text("[F-R7] 1F KITCHEN (6\" ROOF CHIMNEY)", height=5.8, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 22.0, 385.0))
+    msp.add_text("[F-R9S] STORE ROOM (9'-6\"x6'-6\")", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 22.0, 150.0))
+    msp.add_text("[F-R9] STAIR HUB / MS-STAIR", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 22.0, 225.0))
+    msp.add_text("[F-R6D] WARDROBE (12'x5'-6\")", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 255.0, 500.0))
+    msp.add_text("[F-R6] MASTER WASHROOM + WC CORE", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox2 + 255.0, 575.0))
 
     # =========================================================================
-    # SHEET 3 (X_off = 2000"): G+1 UPPER CHHAT (+24'-0") + OHT-1 + SWH-1 + 7.7 kWp SOLAR
+    # SHEET 3 (X_off = 2000"): G+1 UPPER CHHAT (+26'-0") + OHT-1 SE + SWH-1 NW + COMPACT 13x PV
     # =========================================================================
     ox3 = 2000.0
-    msp.add_text("G+1 UPPER CHHAT (+26'-0\", 12'-6\" F2F) + OHT-1 + SWH-1 + 7.7 kWp SOLAR", height=12.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -40.0))
-    _add_rect(msp, ox3, 307.0, ox3 + d.X_FL1_OUT, d.Y_R8_END, "A-WALL-OUTR")
-    _add_rect(msp, ox3, d.Y_R8_END, ox3 + d.X_R6_START, d.Y_IW1_END, "A-WALL-OUTR")
-    _add_rect(msp, ox3 + d.X_R6_START, d.Y_R8_END, ox3 + d.X_FR6_OUT, d.Y_FR6_OUT, "A-WALL-OUTR")
-    _add_rect(msp, ox3, d.Y_IW1_END, ox3 + d.X_R2_START, d.Y_OW1_OUT, "A-WALL-OUTR")
-    # OHT-1 & SWH-1 on LEFT (SWH-1 at 32 deg facing True South +Y for Bhiwani 28.8N)
+    msp.add_text("G+1 UPPER CHHAT (+26'-0\", 12'-6\" F2F) + OHT-1 + SWH-1 + 7.15/7.61 kWp COMPACT SOLAR", height=12.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -40.0))
+    _add_rect(msp, ox3 + d.X_FR6_WC_WALL0, d.Y_IW1_END, ox3 + d.X_OW2_OUT, d.Y_OW1_OUT, "A-WALL-OUTR")
+    _add_rect(msp, ox3 + d.X_R5_END, d.Y_R8_END, ox3 + d.X_OW2_OUT, d.Y_IW1_END, "A-WALL-OUTR")
+    _add_rect(msp, ox3, d.Y_FR8_SOUTH_WALL0, ox3 + d.X_OW2_OUT, d.Y_IW2_END, "A-WALL-OUTR")
+    _add_rect(msp, ox3, d.Y_FR9_DIV_Y1, ox3 + d.X_FR9_POCKET_X1, d.Y_FR8_SOUTH_WALL0, "A-WALL-OUTR")
+    _add_rect(msp, ox3, d.Y_FR9S_FRONT_Y0, ox3 + d.X_IW10_END, d.Y_FR9_DIV_Y1, "A-WALL-OUTR")
+    # OHT-1 SE & SWH-1 NW
     _add_rect(msp, ox3 + d.OHT_X0, d.OHT_Y0, ox3 + d.OHT_X1, d.OHT_Y1, "A-ROOF-UTIL")
-    msp.add_text("OHT-1 2500L", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.OHT_X0 + 4.0, d.OHT_Y0 + 28.0))
+    msp.add_text("OHT-1 2500L (SE [F-R6])", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.OHT_X0 + 2.0, d.OHT_Y0 + 28.0))
     _add_rect(msp, ox3 + d.SWH_X0, d.SWH_Y0, ox3 + d.SWH_X1, d.SWH_Y1, "A-ROOF-UTIL")
-    msp.add_text("SWH-1 300L (32D SOUTH)", height=5.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.SWH_X0 + 4.0, d.SWH_Y0 + 28.0))
-    # 14 Solar PV Panels (28 deg True South +Y tilt for Bhiwani)
-    panel_w = 38.8
-    gap_x = (d.SOLAR_W_IN - 7.0 * panel_w) / 6.0
-    for r_y in (315.0, 444.0):
-        for c in range(7):
-            px0 = ox3 + d.SOLAR_X0 + c * (panel_w + gap_x)
-            _add_rect(msp, px0, r_y, px0 + panel_w, r_y + 76.0, "A-SOLAR-PV")
-    msp.add_text("NORTH = FRONT STREET (-Y) | SOLAR 28D & SWH 32D FACE SOUTH (+Y), BHIWANI 28.8N", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -80.0))
+    msp.add_text("SWH-1 300L (32D S, [F-R7])", height=5.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.SWH_X0 + 4.0, d.SWH_Y0 + 28.0))
+    # Compact 13-panel East Chhat Solar PV cluster (7'-6" x 3'-9" each)
+    pw, pd_p = d.PV_MOD_W_IN, 87.73
+    for r_y in (287.0, 287.0 + pd_p + 1.0):
+        for c in range(5):
+            px0 = ox3 + 142.0 + c * (pw + 1.0)
+            _add_rect(msp, px0, r_y, px0 + pw, r_y + pd_p, "A-SOLAR-PV")
+    for c in range(2):
+        px0 = ox3 + 233.3 + c * (pw + 1.0)
+        _add_rect(msp, px0, 287.0 + 2.0 * (pd_p + 1.0), px0 + pw, 287.0 + 2.0 * (pd_p + 1.0) + pd_p, "A-SOLAR-PV")
+    _add_rect(msp, ox3 + 233.3, 553.2, ox3 + 233.3 + d.PV_MOD_L_IN, 596.9, "A-SOLAR-PV")
+    msp.add_text("13x (7'-6\"x3'-9\") COMPACT EAST PV CLUSTER (~385 SF, 7.15/7.61 kWp @ 12D S)", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -80.0))
 
     doc.saveas(out)
     return out

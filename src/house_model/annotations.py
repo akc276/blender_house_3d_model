@@ -145,12 +145,12 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
 
     # 2. Front Elevation / Rooftop / Garden Callout Tags (cleanly staggered so zero overlap)
     front_tags = [
-        ("Tag_OHT1", "OHT-1 (2,500 L CURVED ROOF)", (49.0, 628.0, 416.0), (90.0, 0.0, 0.0), 7.2, red),
-        ("Tag_SWH1", "SWH-1 (300 LPD, 32 deg S)", (168.0, 558.0, 382.0), (90.0, 0.0, 0.0), 6.8, navy),
-        ("Tag_Solar77", "7.7 kWp SOLAR BEHIND 4'-10\" SCREEN PARAPET (28 deg S)", (158.0, 308.0, 384.0), (90.0, 0.0, 0.0), 6.4, navy),
-        ("Tag_MSStair", "MS-STAIR (BEHIND F-R6)", (261.0, 565.0, 322.0), (90.0, 0.0, 0.0), 6.2, navy),
-        ("Tag_FD7", "F-L1 (14'-8\" FLUSH W/ F-R6) / F-D7 6'-0\"", (225.0, 322.0, 288.0), (90.0, 0.0, 0.0), 6.4, navy),
-        ("Tag_FW3", "F-R7 KITCHEN", (72.0, 322.0, 288.0), (90.0, 0.0, 0.0), 6.5, navy),
+        ("Tag_OHT1", "OHT-1 (2,500 L SE [F-R6] WC)", (350.0, 628.0, 418.0), (90.0, 0.0, 0.0), 7.0, red),
+        ("Tag_SWH1", "SWH-1 (300 LPD, 32 deg S)", (66.0, 382.0, 382.0), (90.0, 0.0, 0.0), 6.5, navy),
+        ("Tag_SolarCompact", "7.15/7.61 kWp COMPACT SOLAR (13x @ 12 deg S)", (268.0, 290.0, 416.0), (90.0, 0.0, 0.0), 6.2, navy),
+        ("Tag_InvBat", "INV-BAT-1F (@ SHADED F-IW4)", (218.0, 252.0, 250.0), (90.0, 0.0, 0.0), 5.4, red),
+        ("Tag_FD7", "[F-R8] SUITE + F-D7 6'-0\" SLIDER", (292.0, 272.0, 282.0), (90.0, 0.0, 0.0), 5.6, navy),
+        ("Tag_FR9S", "[F-R9S] STORE + [F-R9] + LPG-1F", (68.0, 102.0, 286.0), (90.0, 0.0, 0.0), 5.6, navy),
         ("Tag_FP3", "F-P3: 3'-6\" TEAK/WPC & MS RAILING", (200.0, -4.0, 226.0), (90.0, 0.0, 0.0), 6.8, navy),
         ("Tag_R13", "R13 WASH + D14 IN R11", (357.0, -4.0, 96.0), (90.0, 0.0, 0.0), 5.8, navy),
         ("Tag_R9", "R9 DRIVE (+1'-0\" FLAT)", (70.0, 40.0, 142.0), (90.0, 0.0, 0.0), 6.5, navy),
@@ -186,12 +186,11 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
     # 4. Rear / South-West Elevation Callout Tags (facing +Y South for View 3)
     rear_tags = [
         ("Rear_OW1_Blind", "OW1 SOUTH REAR BOUNDARY (BLIND - NO WINDOWS)", (200.0, 724.0, 95.0), (90.0, 0.0, 180.0), 7.2, red),
-        ("Rear_FW1_FW2", "G+1 TERRACE WINDOWS F-W1 / F-W2", (122.0, 625.0, 246.0), (90.0, 0.0, 180.0), 6.2, navy),
-        ("Rear_OHT1", "OHT-1 (2,500 L CURVED ROOF) + RWH DRAIN", (49.0, 706.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
-        ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg SOUTH)", (150.0, 620.0, 384.0), (90.0, 0.0, 180.0), 6.5, navy),
-        ("Rear_Solar77", "7.7 kWp SOLAR (28 deg TRUE SOUTH, BHIWANI)", (150.0, 524.0, 368.0), (90.0, 0.0, 180.0), 6.6, red),
-        ("Rear_MSStair", "MS-STAIR 2-TURN (CLEAR OF OW1)", (305.0, 652.0, 318.0), (90.0, 0.0, 180.0), 6.2, navy),
-        ("Rear_InvBatCab", "LOCKED CEMENTED INV + 8 BAT (+4 SPARE BAYS)", (356.0, 594.0, 230.0), (90.0, 0.0, 180.0), 5.6, red),
+        ("Rear_FW2", "F-W2 + OPEN REAR TERRACE (FUT-R1..R5)", (122.0, 476.0, 246.0), (90.0, 0.0, 180.0), 6.2, navy),
+        ("Rear_OHT1", "OHT-1 (2,500 L SE [F-R6] WC) + LA", (350.0, 712.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
+        ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg S ON [F-R7])", (66.0, 464.0, 384.0), (90.0, 0.0, 180.0), 6.3, navy),
+        ("Rear_SolarCompact", "7.15/7.61 kWp EAST CLUSTER (13x, 12 deg S)", (265.0, 606.0, 372.0), (90.0, 0.0, 180.0), 6.2, red),
+        ("Rear_FR6_Core", "[F-R6] WC CORE (OVER G0 R3)", (352.0, 712.0, 232.0), (90.0, 0.0, 180.0), 5.6, red),
         ("Rear_Compost", "COMPOST 3'x3' & VEG BEDS 1-2", (510.0, 635.0, 48.0), (90.0, 0.0, 180.0), 6.8, navy),
     ]
     for name, txt, loc, rot, sz, mat in rear_tags:
@@ -199,18 +198,18 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
 
     # 5. Driveway (View 4) & 1F Terrace (View 5) Callouts (isolated so Views 1-3 stay clean)
     drive_terrace_tags = [
-        ("Drv_Chimney", "R7 6\" CHIMNEY COWL (+8'-7\")", (118.0, 319.0, 118.0), (90.0, 0.0, 0.0), 3.6, red),
-        ("Drv_W4", "R7 W4 (4'-0\")", (90.0, 323.0, 108.0), (90.0, 0.0, 0.0), 4.2, navy),
-        ("Drv_LPG", "LPG-R7 BAY (OPENS OUT)", (42.0, 323.0, 52.0), (90.0, 0.0, 0.0), 3.8, navy),
-        ("Drv_MDB", "MDB + NET METER + EV 16A", (123.0, 222.0, 106.0), (90.0, 0.0, -70.0), 4.2, red),
-        ("Drv_D9", "D9 ONLY DOOR IN R9 (TO R8)", (123.0, 306.0, 102.0), (90.0, 0.0, -70.0), 4.0, navy),
-        ("Drv_W5", "W5 (4'-0\")", (123.0, 170.0, 102.0), (90.0, 0.0, -70.0), 4.4, navy),
-        ("Drv_Stair", "3-TURN STAIR @ W4 (17'-8\" CAR PARKING)", (56.0, 222.0, 38.0), (90.0, 0.0, 0.0), 4.2, red),
-        ("Ter_StairCut", "R9 3-TURN STAIR LANDING + RAIN HOOD", (54.0, 252.0, 224.0), (90.0, 0.0, 0.0), 4.4, red),
-        ("Ter_FD7", "F-D7 6'-0\" SLIDER (14'-8\" FLUSH F-L1)", (225.0, 322.0, 256.0), (90.0, 0.0, 0.0), 5.4, navy),
-        ("Ter_FW3", "F-R7 KITCHEN (F-W3 + LPG-1F)", (72.0, 322.0, 256.0), (90.0, 0.0, 0.0), 5.2, navy),
-        ("Ter_EastExh", "1F EAST EXHAUST COWLS (F-R4/R7/L1/R6)", (322.0, 445.0, 294.0), (90.0, 0.0, -35.0), 5.0, red),
-        ("Plan_RoomExh", "GARDEN-SIDE ROOM EXHAUSTS (R3/R6/R7/R8/R11/R13)", (405.0, 460.0, 138.0), (90.0, 0.0, -90.0), 5.2, red),
+        ("Drv_Chimney", "R7 6\" CHIMNEY COWL", (88.0, 319.0, 128.0), (90.0, 0.0, 0.0), 3.4, red),
+        ("Drv_W4", "R7 W4 (4'-0\")", (68.0, 323.0, 113.0), (90.0, 0.0, 0.0), 3.8, navy),
+        ("Drv_LPG", "LPG-R7 BAY", (36.0, 323.0, 56.0), (90.0, 0.0, 0.0), 3.6, navy),
+        ("Drv_MDB", "MDB + NET METER + EV", (124.0, 224.0, 122.0), (90.0, 0.0, -90.0), 3.6, red),
+        ("Drv_D9", "D9 DOOR TO R8", (124.0, 310.0, 96.0), (90.0, 0.0, -90.0), 3.4, navy),
+        ("Drv_W5", "W5 (4'-0\")", (124.0, 165.0, 104.0), (90.0, 0.0, -90.0), 4.0, navy),
+        ("Drv_Stair", "3-TURN STAIR (17'-8\" CAR)", (52.0, 222.0, 34.0), (90.0, 0.0, 0.0), 4.0, red),
+        ("Ter_FR9S", "[F-R9S] STORE + LPG-1F + F-V3", (96.0, 104.0, 272.0), (90.0, 0.0, 15.0), 4.6, red),
+        ("Ter_FW1B", "[F-R9] STAIRS + F-W1B", (142.0, 210.0, 248.0), (90.0, 0.0, 75.0), 4.4, navy),
+        ("Ter_InvBat", "INV-BAT-1F (@ F-IW4)", (224.0, 254.0, 246.0), (90.0, 0.0, 0.0), 4.2, red),
+        ("Ter_FD7", "[F-R8] SUITE + F-D7 6'-0\" SLIDER", (296.0, 276.0, 260.0), (90.0, 0.0, 0.0), 4.6, navy),
+        ("Plan_RoomExh", "GARDEN-SIDE ROOM EXHAUSTS (R3/R6/R7/R8/R11/R13/F-R6/F-R8)", (405.0, 460.0, 138.0), (90.0, 0.0, -90.0), 5.2, red),
     ]
     for name, txt, loc, rot, sz, mat in drive_terrace_tags:
         _add_3d_text(name, txt, loc, rot, sz, mat, col_drive)

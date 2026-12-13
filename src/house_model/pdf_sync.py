@@ -1679,36 +1679,36 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         p12,
         "PAGE 12: SYNCED BLENDER 3D RENDERS - VIEW 1: NORTH FRONT ELEVATION",
         "Cycles Photorealistic 3D Model (Clean + Contractor-Labeled)  |  Bhiwani 28.8°N North Front  |  +26'-0\" G+1 Roof",
-        "VIEW 1A (CLEAN) - G+1 NORTH FRONT ELEVATION (G1 & G2 13'-0\" GATES | BULLNOSE RAMPS | 4'-10\" SCREEN PARAPET)",
+        "VIEW 1A (CLEAN) - G+1 NORTH FRONT ELEVATION (G1 & G2 13'-0\" GATES | [F-R9S]+[F-R8] | 4'-10\" SCREEN PARAPET)",
         rdir / "page12_view1a_front_elevation.png",
-        "Clean street-level view looking South (+Y): G1 (13'-0\"×7'-0\" pillar-free) & G2 (13'-0\"×6'-0\") gates with flared bullnose turning ramps; flat +1'-0\" barrier-free ground level; flush F-L1 (14'-8\") + F-R7 facade; 3'-6\" Teak/WPC & Charcoal MS railing (F-P3); R9 stair rain hood; and 4'-10\" grooved front parapet screening 7.7 kWp solar.",
+        "Clean street-level view looking South (+Y): G1 (13'-0\"×7'-0\" pillar-free) & G2 (13'-0\"×6'-0\") gates with flared bullnose turning ramps; flat +1'-0\" GF; [F-R9S] Store ([LPG-1F] + F-V3); [F-R8] Master Suite w/ F-D7 6'-0\" slider & INV-BAT-1F on shaded F-IW4; 3'-6\" Teak/WPC F-P3 railing; and 4'-10\" grooved screen parapet + elevated 12° East solar PV canopy.",
         "VIEW 1B (LABELED) - CONTRACTOR DIMENSIONED FRONT ELEVATION (+13'-6\" 1F | +26'-0\" ROOF | 12'-6\" F2F)",
         rdir / "page12_view1b_front_elevation_labeled.png",
-        "Annotated contractor handoff render showing 60'-0\" plot (33'-3\" house + 26'-9\" garden), +13'-6\" 1F & +26'-0\" roof datums (12'-6\" F2F, 25\" POP+HVAC plenum), 12'-2\" OW3 compound wall, R13 washroom (+D14), 4\" RWH street exhaust, and solid dead-end street closure at X=60'-0\".",
+        "Annotated contractor handoff render showing 60'-0\" plot (33'-3\" house + 26'-9\" garden), +13'-6\" 1F & +26'-0\" roof datums (12'-6\" F2F), [F-R9S] Store + INV-BAT-1F @ F-IW4, [F-R8] + F-D7 6'-0\" slider, OHT-1 on SE [F-R6] WC, SWH-1 on NW [F-R7], 13-panel compact East solar cluster, and closed dead-end street at X=60'-0\".",
     )
 
     _draw_two_render_page(
         p13,
         "PAGE 13: SYNCED BLENDER 3D RENDERS - VIEW 2: SOUTH-EAST GARDEN & EAST ELEVATION",
         "East OW2 Facade, Flat Zero-Step D8 Exit, Garden Room Exhausts & Kitchen Garden  |  Cycles 3D Model (Clean + Labeled)",
-        "VIEW 2A (CLEAN) - EAST OW2 ELEVATION, ZERO-STEP D8 EXIT, GARDEN EXHAUSTS, 13'-0\" G2 GATE & PERGOLA",
+        "VIEW 2A (CLEAN) - EAST OW2 ELEVATION, ZERO-STEP D8 EXIT, [F-R8]/[F-R6], OHT-1 SE & 13'-0\" G2 GATE",
         rdir / "page13_view2a_east_garden.png",
-        "Elevated North-East perspective showcasing 26'-9\"×60'-0\" Kitchen Garden (13'-0\" G2 gate, 4 brick-bordered veg beds, 10'×10' pergola, 6 root-safe fruit trees >=10' from OW2), teak-flanked zero-step D8 exit, Garden-side room exhaust cowls (R3/R6/R7/R8/R11/R13), green RWH pipes, and arched OHT-1 + 32° SWH-1.",
+        "Elevated North-East perspective showcasing 26'-9\"×60'-0\" Kitchen Garden (13'-0\" G2 gate, 4 veg beds, 10'×10' pergola, 6 root-safe fruit trees), zero-step D8 exit, OW2 room exhausts (R3/R6/R7/R8/R11/R13 & [F-R6]/[F-R8]), green RWH pipes, [F-R8] F-W4, SE OHT-1 over [F-R6] WC, and compact East PV cluster.",
         "VIEW 2B (LABELED) - CONTRACTOR DIMENSIONED EAST & KITCHEN GARDEN PERSPECTIVE",
         rdir / "page13_view2b_east_garden_labeled.png",
-        "Contractor-labeled view marking 26'-9\" garden width, G1/G2 13'-0\" gates, 33'-3\" house width, F-P3 Teak/WPC & MS railing, F-L1 flush with F-R6 (14'-8\"), 7.7 kWp solar behind front screen parapet, OHT-1 (2,500 L curved roof), SWH-1 (300 LPD, 32° S), and RWH pit/exhaust.",
+        "Contractor-labeled view marking 26'-9\" garden width, G1/G2 13'-0\" gates, 33'-3\" house width, F-P3 railing, [F-R8] Master Suite + F-D7 slider, INV-BAT-1F @ F-IW4, 7.15/7.61 kWp compact East solar pergola above 4'-10\" screen parapet, SE OHT-1 (2,500 L curved roof), NW SWH-1, and RWH pit/exhaust.",
     )
 
     _draw_two_render_page(
         p14,
-        "PAGE 14: SYNCED BLENDER 3D RENDERS - VIEW 3: NORTH-EAST REAR, ROOF SOLAR & MS-STAIR",
-        "Blind Neighbor OW1 Wall, 2-Turn Open-East MS-STAIR, Locked Inv/Bat Cabinet & 28° South Solar  |  Clean + Labeled",
-        "VIEW 3A (CLEAN) - REAR OW1, 2-TURN MS-STAIR BEHIND F-R6, LOCKED CABINET, 28° SOLAR & CURVED OHT-1",
+        "PAGE 14: SYNCED BLENDER 3D RENDERS - VIEW 3: NORTH-EAST REAR, ROOF SOLAR & [F-R6] WC CORE",
+        "Blind Neighbor OW1 Wall, SE OHT-1 + LA Over [F-R6] WC Core, NW SWH-1 & 13-Panel Compact Solar  |  Clean + Labeled",
+        "VIEW 3A (CLEAN) - REAR OW1, OPEN REAR TERRACE (FUT-R1..R5), SE OHT-1, NW SWH-1 & COMPACT EAST PV",
         rdir / "page14_view3a_rear_northeast.png",
-        "Rear perspective showing blind OW1 boundary wall (zero openings toward neighbor), G+1 interior-terrace windows (F-W1/F-W2), compact 2-turn open-East MS-STAIR behind F-R6 (5'-5\" clear of OW1), waterproof locked inverter/battery cabinet underneath, 14×550W PV (28° True South), 32° SWH-1, and curved OHT-1.",
-        "VIEW 3B (LABELED) - CONTRACTOR DIMENSIONED REAR, ROOFTOP SOLAR/SWH & UNDER-STAIR CABINET",
+        "Rear perspective showing blind OW1 boundary wall (zero neighbor openings), Open Rear Terrace @ +13'-6\" (FUT-R1..R5), SE [F-R6] WC wet core stacked over G0 R3 with curved OHT-1 (2,500 L) + LA spike on top, NW SWH-1 over [F-R7], and 13×(7'-6\"×3'-9\") compact East PV panels (12° S) with zero overhang.",
+        "VIEW 3B (LABELED) - CONTRACTOR DIMENSIONED REAR, COMPACT EAST SOLAR & SE OHT-1 CORE",
         rdir / "page14_view3b_rear_northeast_labeled.png",
-        "Annotated rear view highlighting blind OW1 rule, F-W1/F-W2 openings, 7.7 kWp PV (28° True South, Dec 21 shade-free pitch), SWH-1 (300 LPD, 32° S), OHT-1 (2,500 L curved roof + RWH drain), 2-turn MS-STAIR, locked cemented 8 kW Inv + 8(+4 spare) Bat cabinet, and compost/veg beds.",
+        "Annotated rear view highlighting blind OW1 rule, Open Rear Terrace F-W2 opening, 7.15/7.61 kWp East Chhat solar cluster (13×, 12° South in ~385 sf), NW SWH-1 (300 LPD, 32° S on [F-R7]), SE OHT-1 (2,500 L + LA -> OW2 -> E1) over [F-R6] WC Core (G0 R3), and compost/veg beds.",
     )
 
     _draw_two_render_page(
@@ -1725,14 +1725,14 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
 
     _draw_two_render_page(
         p16,
-        "PAGE 16: SYNCED BLENDER 3D RENDERS - VIEW 5: FIRST FLOOR TERRACE (F-T1) & STAIR LANDING",
-        "F-T1 3-Turn Stairwell Cutout + Rain Hood  |  Flush F-R7 + F-L1 (F-D7 6'-0\" Slider)  |  1F East Terrace Exhausts",
-        "VIEW 5A (CLEAN) - F-T1 TERRACE LOOKING NW (3-TURN STAIR HOOD, F-W3, LPG-1F, F-D7 SLIDER & EAST EXHAUSTS)",
+        "PAGE 16: SYNCED BLENDER 3D RENDERS - VIEW 5: FIRST FLOOR TERRACE (F-T1) & [F-R9S]/[F-R8]",
+        "[F-R9S] Store (LPG-1F + F-V3)  |  [F-R9] Stair Hub (F-W1B)  |  INV-BAT-1F @ Shaded F-IW4  |  F-D7 6'-0\" Slider",
+        "VIEW 5A (CLEAN) - F-T1 TERRACE LOOKING NW ([F-R9S], [F-R9] F-W1B, INV-BAT-1F @ F-IW4 & F-D7 SLIDER)",
         rdir / "page16_view5a_1f_terrace.png",
-        "First Floor F-T1 terrace view showing the compact 3-turn stairwell cutout safety railing & glass rain hood tucked in the rear-left corner (leaving 20'-10\" open terrace in front), F-R7 Kitchen (F-W3 + LPG-1F bay + 6\" roof chimney), 14'-8\" F-L1 flush facade with F-D7 6'-0\" slider, and 1F East Terrace exhaust cowls.",
-        "VIEW 5B (LABELED) - CONTRACTOR DIMENSIONED 1F TERRACE, STAIR LANDING & EAST EXHAUSTS",
+        "First Floor F-T1 sunny front terrace (~960 sf) view showing [F-R9S] Store Room (9'-6\"×6'-6\" w/ LPG-1F outdoor bay & F-V3 vent), [F-R9] Stair Hub (F-W1B 3'-0\" window & enclosed MS-STAIR up to Chhat hatch), outdoor ventilated INV-BAT-1F cabinet mounted on cool North-shaded F-IW4, and [F-R8] Master Suite w/ F-D7 6'-0\" glass slider.",
+        "VIEW 5B (LABELED) - CONTRACTOR DIMENSIONED 1F TERRACE, [F-R9S], INV-BAT-1F & F-D7 SLIDER",
         rdir / "page16_view5b_1f_terrace_labeled.png",
-        "Contractor-labeled 1F terrace view highlighting R9 3-turn stair landing & rain hood, F-R7 Kitchen (F-W3 + LPG-1F), F-D7 6'-0\" slider centered in 14'-8\" flush F-L1, and East Terrace exhaust cowls (F-R4/F-R7/F-L1/F-R6) discharging away from neighbor boundary walls.",
+        "Contractor-labeled 1F terrace view highlighting [F-R9S] Store (+ LPG-1F + F-V3), [F-R9] Stair Hub (F-W1B 3'), 8 kW INV-BAT-1F on shaded 9\" F-IW4 right below East solar PV, and [F-R8] Master Suite w/ shifted F-D7 6'-0\" slider opening onto column-free F-T1 terrace.",
     )
 
     _draw_two_render_page(

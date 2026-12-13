@@ -61,12 +61,12 @@ flowchart TD
 
 ## 3. Single-Source-of-Truth Registry (`Where Facts Live`)
 
-- **Dimensions & Grid Coordinates:** [`src/house_model/dimensions.py`](../src/house_model/dimensions.py) *(Note: Blender 3D update for restructured `1F`/`Chhat` pending final 2D plan freeze)*
+- **Dimensions & Grid Coordinates:** [`src/house_model/dimensions.py`](../src/house_model/dimensions.py) *(100% synced across `2D` PDF Pages `01..11`, Multi-Sheet `DXF`, and `Blender 3D` Pages `12..17`)*
 - **2D PDF & Vector Overlay Synchronizer:** [`src/house_model/pdf_sync.py`](../src/house_model/pdf_sync.py)
 - **DXF & SVG Exporters:** [`src/house_model/cad_export.py`](../src/house_model/cad_export.py)
 - **Page-to-Output File Index:** [`docs/OUTPUT_PAGE_MAP.md`](./OUTPUT_PAGE_MAP.md)
 - **Design Rationale FAQ:** [`docs/PROJECT_FAQ.md`](./PROJECT_FAQ.md)
 - **Phase-2 Future Expansion Spec:** [`docs/FUTURE_PLAN_ROADMAP.md`](./FUTURE_PLAN_ROADMAP.md)
-- **Page 11 Note:** [`Page 11`](../outputs/plans/svg/page11_front_elevation_vector.svg) is an optional 2D orthographic height-datum elevation sheet (`+0'-0"` to `+33'-10"`), redundant visually with Blender `Page 12 View 1B` once the `3D` model is rebuilt (pending user keep/remove decision).
+- **Page 11 Note:** [`Page 11`](../outputs/plans/svg/page11_front_elevation_vector.svg) is an optional 2D orthographic height-datum elevation sheet (`+0'-0"` to `+33'-10"`), visually covered alongside synced Blender `Page 12 View 1B` (pending user keep/remove decision).
 
 > **Living Document Rule (`.agents/AGENTS.md` SOP #2):** Whenever any room, utility, beam, camera, or page is added/removed/relocated, update both the impacted outputs AND this graph in the same commit.

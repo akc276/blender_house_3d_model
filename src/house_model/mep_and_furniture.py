@@ -212,22 +212,22 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _box("R9_NetMeter", 125.5, 128.0, 222.0, 232.0, zp + 56.0, zp + 68.0, mats["switch_white"], col)
     _add_switchboard("R9_EV_16A_Point", 128.0, 228.0, zp + 36.0, "X", mats, col, w=7.0, h=7.0)  # EV 3'-0"
 
-    # Outdoor Cemented & Locked Solar Inverter + Battery Cabinet directly beneath MS-STAIR (FF Terrace Z=150..225")
-    # Fits 8 active 12V 200Ah tubular batteries (96V, 19.2 kWh for 7-8 kW) + 4 open spare expansion bays (12 bays total)
-    cx0, cx1 = d.INV_CAB_X0, d.INV_CAB_X1  # 247.5..313.5" (66" W)
-    cy0, cy1 = d.INV_CAB_Y0, d.INV_CAB_Y1  # 570..594" (24" D)
-    cz0, cz1 = zf, d.INV_CAB_Z1            # 150..225" (75" H)
-    # 1. Waterproof cemented base plinth (4"), masonry piers (4.5"), back seal, & sloped RCC roof hood (3")
+    # Outdoor Ventilated 8 kW Hybrid Solar Inverter + Battery Cabinet mounted against Cool North-Shaded 9" F-IW4 ([F-R8] Exterior)
+    # Doors face NORTH (-Y, out onto F-T1 Open Terrace); back cement seal hugs F-IW4 (Y=281.5..283")!
+    cx0, cx1 = d.INV_CAB_X0, d.INV_CAB_X1  # 186..252" (66" W)
+    cy0, cy1 = d.INV_CAB_Y0, d.INV_CAB_Y1  # 259..283" (24" D)
+    cz0, cz1 = zf, d.INV_CAB_Z1            # 162..240" (78" H)
+    # 1. Waterproof cemented base plinth (4"), masonry piers (4.5"), North-facing frame, Back F-IW4 seal & Sloped RCC Hood
     _box("InvCab_Plinth", cx0, cx1, cy0, cy1, cz0, cz0 + 4.0, mats["rcc_concrete"], col)
     _box("InvCab_Wall_West", cx0, cx0 + 4.5, cy0, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
     _box("InvCab_Wall_East", cx1 - 4.5, cx1, cy0, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
-    _box("InvCab_Back_Cement", cx0 + 4.5, cx1 - 4.5, cy0, cy0 + 1.5, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
-    _box("InvCab_Roof_RCC", cx0 - 1.0, cx1 + 1.0, cy0 - 0.5, cy1 + 2.0, cz1 - 3.0, cz1, mats["accent_slate"], col)
-    # 2. Internal GI heavy-duty battery shelves (Tier 1 floor + Tier 2 @ 176" + Inverter bay floor @ 200")
-    _box("InvCab_Shelf_Mid", cx0 + 4.5, cx1 - 4.5, cy0 + 1.5, cy1 - 2.0, cz0 + 26.0, cz0 + 27.5, mats["gi_steel"], col)
-    _box("InvCab_Shelf_Inv", cx0 + 4.5, cx1 - 4.5, cy0 + 1.5, cy1 - 2.0, cz0 + 50.0, cz0 + 51.5, mats["gi_steel"], col)
-    # 3. 8 Active 12V 200Ah Tall Tubular Batteries (6 bottom + 2 top-left) + 4 Spare Empty Expansion Bays (top-right)
-    in_x0 = cx0 + 6.0  # 253.5" -> 6 slots x 9.0" pitch across 54" clear rack
+    _box("InvCab_Back_Seal", cx0 + 4.5, cx1 - 4.5, cy1 - 1.5, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
+    _box("InvCab_Roof_RCC", cx0 - 1.0, cx1 + 1.0, cy0 - 2.5, cy1 + 0.5, cz1 - 3.0, cz1, mats["accent_slate"], col)
+    # 2. Internal GI heavy-duty battery shelves
+    _box("InvCab_Shelf_Mid", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 26.0, cz0 + 27.5, mats["gi_steel"], col)
+    _box("InvCab_Shelf_Inv", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 50.0, cz0 + 51.5, mats["gi_steel"], col)
+    # 3. 8 Active Batteries + 4 Open Spare Expansion Bays
+    in_x0 = cx0 + 6.0
     for b_idx in range(d.INV_BATTERY_TOTAL_BAYS):
         tier = b_idx // 6
         col_i = b_idx % 6
@@ -235,33 +235,30 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         bx1 = bx0 + 8.0
         bz0 = (cz0 + 4.2) if tier == 0 else (cz0 + 27.7)
         if b_idx < d.INV_BATTERY_ACTIVE:
-            _box(f"Solar_Battery_{b_idx+1}", bx0, bx1, cy0 + 2.5, cy1 - 3.0, bz0, bz0 + 17.0, mats["ms_charcoal"], col)
-            _box(f"Solar_Bat_Cap_{b_idx+1}", bx0 + 0.3, bx1 - 0.3, cy0 + 3.0, cy1 - 3.5, bz0 + 17.0, bz0 + 17.8, mats["fabric_accent"], col)
+            _box(f"Solar_Battery_{b_idx+1}", bx0, bx1, cy0 + 3.0, cy1 - 2.5, bz0, bz0 + 17.0, mats["ms_charcoal"], col)
+            _box(f"Solar_Bat_Cap_{b_idx+1}", bx0 + 0.3, bx1 - 0.3, cy0 + 3.5, cy1 - 3.0, bz0 + 17.0, bz0 + 17.8, mats["fabric_accent"], col)
         else:
-            # Spare battery expansion tray outline (space reserved for 2-3+ extra batteries)
-            _box(f"Solar_Spare_Tray_{b_idx+1}", bx0, bx1, cy0 + 2.5, cy1 - 3.5, bz0, bz0 + 1.0, mats["pipe_rwh_green"], col)
+            _box(f"Solar_Spare_Tray_{b_idx+1}", bx0, bx1, cy0 + 3.5, cy1 - 2.5, bz0, bz0 + 1.0, mats["pipe_rwh_green"], col)
     # 4. 8 kW Hybrid Solar Inverter + DCDB/SPD inside top ventilated bay
-    _box("UnderStair_8kW_Inverter", cx0 + 8.0, cx0 + 30.0, cy0 + 2.0, cy0 + 10.0, cz0 + 53.0, cz0 + 70.0, mats["appliance_white"], col)
-    _box("UnderStair_Inverter_Screen", cx0 + 14.0, cx0 + 24.0, cy0 + 9.8, cy0 + 10.3, cz0 + 60.0, cz0 + 65.0, mats["screen_black"], col)
-    _box("UnderStair_DCDB_SPD", cx0 + 36.0, cx1 - 8.0, cy0 + 2.0, cy0 + 7.5, cz0 + 55.0, cz0 + 68.0, mats["ms_charcoal"], col)
-    # 5. Lockable Louvered MS Steel Front Frame, Twin Doors & Heavy Brass Padlock (Y = 592.5..594")
-    _box("InvCab_DoorFrame_L", cx0 + 4.5, cx0 + 6.5, cy1 - 2.0, cy1, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
-    _box("InvCab_DoorFrame_R", cx1 - 6.5, cx1 - 4.5, cy1 - 2.0, cy1, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
-    _box("InvCab_DoorFrame_B", cx0 + 4.5, cx1 - 4.5, cy1 - 2.0, cy1, cz0 + 4.0, cz0 + 6.0, mats["ms_charcoal"], col)
-    _box("InvCab_DoorFrame_T", cx0 + 4.5, cx1 - 4.5, cy1 - 2.0, cy1, cz1 - 5.0, cz1 - 3.0, mats["ms_charcoal"], col)
+    _box("FIW4_8kW_Inverter", cx0 + 8.0, cx0 + 30.0, cy1 - 10.0, cy1 - 2.0, cz0 + 53.0, cz0 + 70.0, mats["appliance_white"], col)
+    _box("FIW4_Inverter_Screen", cx0 + 14.0, cx0 + 24.0, cy1 - 10.3, cy1 - 9.8, cz0 + 60.0, cz0 + 65.0, mats["screen_black"], col)
+    _box("FIW4_DCDB_SPD", cx0 + 36.0, cx1 - 8.0, cy1 - 7.5, cy1 - 2.0, cz0 + 55.0, cz0 + 68.0, mats["ms_charcoal"], col)
+    # 5. Lockable Louvered MS Steel Front Frame, Twin Doors & Brass Padlock Facing North (Y = 259..261")
+    _box("InvCab_DoorFrame_L", cx0 + 4.5, cx0 + 6.5, cy0, cy0 + 2.0, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
+    _box("InvCab_DoorFrame_R", cx1 - 6.5, cx1 - 4.5, cy0, cy0 + 2.0, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
+    _box("InvCab_DoorFrame_B", cx0 + 4.5, cx1 - 4.5, cy0, cy0 + 2.0, cz0 + 4.0, cz0 + 6.0, mats["ms_charcoal"], col)
+    _box("InvCab_DoorFrame_T", cx0 + 4.5, cx1 - 4.5, cy0, cy0 + 2.0, cz1 - 5.0, cz1 - 3.0, mats["ms_charcoal"], col)
     mid_x = 0.5 * (cx0 + cx1)
-    # Twin steel door stiles + horizontal louvered ventilation slats (rainproof downward tilt feel)
     for dtag, dx0, dx1 in (("L", cx0 + 6.5, mid_x - 0.5), ("R", mid_x + 0.5, cx1 - 6.5)):
-        _box(f"InvCab_Door_{dtag}_StileO", dx0, dx0 + 2.0, cy1 - 1.5, cy1, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
-        _box(f"InvCab_Door_{dtag}_StileI", dx1 - 2.0, dx1, cy1 - 1.5, cy1, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
-        _box(f"InvCab_Door_{dtag}_BackSolid", dx0 + 2.0, dx1 - 2.0, cy1 - 1.4, cy1 - 0.8, cz0 + 6.0, cz1 - 5.0, mats["accent_slate"], col)
+        _box(f"InvCab_Door_{dtag}_StileO", dx0, dx0 + 2.0, cy0, cy0 + 1.5, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
+        _box(f"InvCab_Door_{dtag}_StileI", dx1 - 2.0, dx1, cy0, cy0 + 1.5, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
+        _box(f"InvCab_Door_{dtag}_BackSolid", dx0 + 2.0, dx1 - 2.0, cy0 + 0.8, cy0 + 1.4, cz0 + 6.0, cz1 - 5.0, mats["accent_slate"], col)
         for li in range(16):
             lz = cz0 + 8.0 + li * 3.8
-            _box(f"InvCab_Louver_{dtag}_{li}", dx0 + 2.0, dx1 - 2.0, cy1 - 0.7, cy1 + 0.3, lz, lz + 1.8, mats["ms_charcoal"], col)
-    # Central SS lock hasp + brass padlock
-    _box("InvCab_Lock_Hasp", mid_x - 2.2, mid_x + 2.2, cy1, cy1 + 1.0, cz0 + 36.0, cz0 + 40.0, mats["ss_brushed"], col)
-    _box("InvCab_Padlock_Body", mid_x - 1.4, mid_x + 1.4, cy1 + 0.4, cy1 + 1.8, cz0 + 32.5, cz0 + 35.8, mats["brass_lock"], col)
-    _box("InvCab_Padlock_Shackle", mid_x - 0.9, mid_x + 0.9, cy1 + 0.8, cy1 + 1.4, cz0 + 35.8, cz0 + 37.6, mats["ss_brushed"], col)
+            _box(f"InvCab_Louver_{dtag}_{li}", dx0 + 2.0, dx1 - 2.0, cy0 - 0.3, cy0 + 0.7, lz, lz + 1.8, mats["ms_charcoal"], col)
+    _box("InvCab_Lock_Hasp", mid_x - 2.2, mid_x + 2.2, cy0 - 1.0, cy0, cz0 + 36.0, cz0 + 40.0, mats["ss_brushed"], col)
+    _box("InvCab_Padlock_Body", mid_x - 1.4, mid_x + 1.4, cy0 - 1.8, cy0 - 0.4, cz0 + 32.5, cz0 + 35.8, mats["brass_lock"], col)
+    _box("InvCab_Padlock_Shackle", mid_x - 0.9, mid_x + 0.9, cy0 - 1.4, cy0 - 0.8, cz0 + 35.8, cz0 + 37.6, mats["ss_brushed"], col)
 
     # R10 Study: Network Rack (NVR+PoE) at (13.1'=157.2", 20.9'=250.8", Z=6'-6"=78"), Desk SB (15.4'=184.8", 10.5'=126", Z=2'-9"=33"), AC 7'-6"
     _box("R10_Network_Rack_NVR", 137.0, 152.0, 242.0, 260.0, zg + 72.0, zg + 88.0, mats["ms_charcoal"], col)
@@ -297,21 +294,23 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _add_switchboard("R6_Bedside_SB", 384.5, 502.0, zg + 24.0, "X", mats, col)
     _add_split_ac("AC_R6", 325.0, 612.5, zg + 90.0, "S", mats, col)
 
-    _add_switchboard("FR4_Main_SB", 157.5, 520.0, zf + 48.0, "X", mats, col)
-    _add_switchboard("FR4_Bedside_SB", 84.0, 612.5, zf + 24.0, "Y", mats, col)
-    _add_split_ac("AC_FR4", 84.0, 612.5, zf + 90.0, "S", mats, col)
+    # [F-R8] Master Suite 1F Electrical & AC + [F-R6D] + [F-R9S] Store
+    _add_switchboard("FR8_Main_SB", 184.0, 316.0, zf + 48.0, "X", mats, col)
+    _add_switchboard("FR8_Bedside_SB", 242.0, 459.5, zf + 24.0, "Y", mats, col)
+    _add_split_ac("AC_FR8", 285.0, 459.5, zf + 90.0, "S", mats, col)
+    _add_switchboard("FR9S_Store_SB", 118.0, 192.5, zf + 48.0, "Y", mats, col)
 
     # R12 Porch / Gate Motor & Pump Switch
     _box("R12_Gate_Motor", 16.0, 26.0, 14.0, 22.0, zp, zp + 12.0, mats["ms_charcoal"], col)
     _add_switchboard("R12_Pump_Auto_Sw", 315.5, 85.0, zp + 54.0, "X", mats, col)
 
-    # Washrooms (R1, R3, R13, F-R1): Geyser 6'-6" (78"), IP44 Socket 4'-6" (54")
-    # Note: R1 & F-R1 exhausts NEVER exit OW4 neighbor wall! R1 vents into R2 utility; F-R1 vents onto open 1F terrace.
+    # Washrooms (R1, R3, R13, F-R6): Geyser 6'-6" (78"), IP44 Socket 4'-6" (54")
+    # F-R6 stacks cleanly over G0 R3 WC Core on OW2! Zero Rear-Left F-R1 wet piping.
     wash_pts = [
         ("R1", 38.4, 705.5, zg),
         ("R3", 357.6, 705.5, zg),
         ("R13", 355.0, 14.5, zg),
-        ("FR1", 38.4, 705.5, zf),
+        ("FR6", 357.6, 705.5, zf),
     ]
     for wtag, gx, gy, zb in wash_pts:
         _cyl(f"{wtag}_Geyser", gx, gy + (6.0 if gy < 100 else -6.0), zb + 78.0, 6.5, 18.0, mats["appliance_white"], col)
@@ -356,14 +355,10 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _add_room_exhaust("Exh_GF_R11", 385.0, 399.0, 262.0, 272.0, zg + 110.0, zg + 120.0, "X", 1)     # R11 (opp W7) -> OW2 Garden
     _add_room_exhaust("Exh_GF_R13", 385.0, 399.0, 82.0, 92.0, zg + 92.0, zg + 102.0, "X", 1)        # R13 -> OW2 Garden
 
-    # First Floor Room Exhausts (all opposite windows/openings, venting onto Open 1F Terrace / East):
-    _add_room_exhaust("Exh_FF_FR1", 81.5, 90.5, 660.0, 670.0, zf + 91.0, zf + 101.0, "X", 1)        # F-R1 -> Open 1F Rear Terrace
-    _add_room_exhaust("Exh_FF_FR4_Out", 313.0, 317.5, 446.0, 454.0, zf + 124.0, zf + 132.0, "X", 1) # F-R4 (opp F-W1) -> East Terrace
-    _add_pipe_run("Exh_FF_FR4_Duct", [(148.0, 476.0, zf + 128.0), (148.0, 450.0, zf + 128.0), (315.0, 450.0, zf + 128.0)], 2.8, mats["gi_steel"], col)
-    _add_room_exhaust("Exh_FF_FR7_Out", 313.0, 317.5, 432.0, 440.0, zf + 124.0, zf + 132.0, "X", 1) # F-R7 (opp F-W3) -> East Terrace
-    _add_pipe_run("Exh_FF_FR7_Duct", [(120.0, 436.0, zf + 128.0), (315.0, 436.0, zf + 128.0)], 2.8, mats["gi_steel"], col)
-    _add_room_exhaust("Exh_FF_FL1", 313.0, 317.5, 414.0, 424.0, zf + 110.0, zf + 120.0, "X", 1)     # F-L1 (opp F-D7) -> East Terrace
-    _add_room_exhaust("Exh_FF_FR6", 313.0, 317.5, 530.0, 540.0, zf + 110.0, zf + 120.0, "X", 1)     # F-R6 Store -> East Terrace
+    # First Floor Room Exhausts (all opposite windows/openings, venting straight onto OW2 Garden Side / Roof — ZERO Neighbor OW1/OW4!):
+    _add_room_exhaust("Exh_FF_FR8", 385.0, 399.0, 412.0, 422.0, zf + 110.0, zf + 120.0, "X", 1)         # F-R8 Master -> OW2 East
+    _add_room_exhaust("Exh_FF_FR6_Bath", 385.0, 399.0, 556.0, 580.0, zf + 78.0, zf + 96.0, "X", 1)     # F-R6 Master Bath -> OW2 East
+    _add_room_exhaust("Exh_FF_FR6_WC", 385.0, 399.0, 652.0, 676.0, zf + 78.0, zf + 96.0, "X", 1)       # F-R6 WC Core -> OW2 East
 
     # --- 2. POP FALSE CEILING DROPS (10'-0" clear, 25" beam + centralized HVAC trunk-duct plenum) + FANS & LED PANELS ---
     zg_pop = zg + d.POP_CLEAR_H_IN  # +11'-0" (132", 25" below 157" slab soffit -> clears 12" beams + 10" HVAC trunk ducts!)
@@ -376,8 +371,8 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         ("POP_GF_R8", 142.0, 381.0, 296.0, 456.0, zg_pop),
         ("POP_GF_R10", 142.0, 228.0, 118.0, 279.0, zg_pop),
         ("POP_GF_R11", 268.0, 381.0, 118.0, 279.0, zg_pop),
-        ("POP_FF_FR4", 18.0, 154.0, 496.0, 608.0, zf_pop),
-        ("POP_FF_FL1", 140.0, 310.0, 338.0, 448.0, zf_pop),
+        ("POP_FF_FR8", 186.0, 381.0, 296.0, 456.0, zf_pop),
+        ("POP_FF_FR6D", 244.0, 381.0, 472.0, 532.0, zf_pop),
     ]
     for pname, px0, px1, py0, py1, pz in pop_zones:
         _box(f"{pname}_Slab", px0, px1, py0, py1, pz, pz + 1.5, mats["stucco_white"], col)
@@ -389,8 +384,8 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _box("HVAC_GF_Branch_Bed_R4", 84.0, 200.0, 540.0, 552.0, zg_pop + 2.5, zg_pop + 11.5, mats["gi_steel"], col)
     _box("HVAC_GF_Branch_Bed_R6", 214.0, 325.0, 540.0, 552.0, zg_pop + 2.5, zg_pop + 11.5, mats["gi_steel"], col)
     _box("HVAC_GF_Branch_Draw_R11", 214.0, 325.0, 190.0, 202.0, zg_pop + 2.5, zg_pop + 11.5, mats["gi_steel"], col)
-    _box("HVAC_FF_Trunk_1F", 185.0, 199.0, 370.0, 560.0, zf_pop + 2.5, zf_pop + 12.5, mats["gi_steel"], col)
-    _box("HVAC_FF_Branch_FR4", 84.0, 185.0, 540.0, 552.0, zf_pop + 2.5, zf_pop + 11.5, mats["gi_steel"], col)
+    _box("HVAC_FF_Trunk_1F", 225.0, 239.0, 300.0, 520.0, zf_pop + 2.5, zf_pop + 12.5, mats["gi_steel"], col)
+    _box("HVAC_FF_Branch_FR8", 239.0, 355.0, 370.0, 382.0, zf_pop + 2.5, zf_pop + 11.5, mats["gi_steel"], col)
 
     gf_rooms_fans = [
         ("R4", 86.0, 545.0), ("R6", 313.0, 545.0),
@@ -403,21 +398,23 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         _add_led_bulb_panel(f"LED_GF_{rtag}_1", fx - 24.0, fy - 24.0, fz, mats, col)
         _add_led_bulb_panel(f"LED_GF_{rtag}_2", fx + 24.0, fy + 24.0, fz, mats, col)
 
-    for wtag, lx, ly, zb in (("R1", 48.0, 664.0, zg), ("R3", 351.0, 664.0, zg), ("R13", 355.0, 60.0, zg), ("FR1", 48.0, 664.0, zf)):
+    for wtag, lx, ly, zb in (("R1", 48.0, 664.0, zg), ("R3", 351.0, 664.0, zg), ("R13", 355.0, 60.0, zg), ("FR6", 313.0, 576.0, zf), ("FR6_WC", 351.0, 664.0, zf)):
         _add_led_bulb_panel(f"LED_Wash_{wtag}", lx, ly, zg_ceil if zb == zg else zf_ceil, mats, col)
 
-    for rtag, fx, fy in (("FR4", 86.0, 545.0), ("FR7", 71.0, 392.0), ("FL1", 225.0, 392.0)):
-        fz = zf_ceil if rtag == "FR7" else zf_pop
+    for rtag, fx, fy in (("FR8", 285.0, 376.0), ("FR7", 71.0, 392.0), ("FR9", 72.0, 232.0)):
+        fz = zf_pop if rtag == "FR8" else zf_ceil
         _add_ceiling_fan(f"Fan_FF_{rtag}", fx, fy, fz, mats, col)
         _add_led_bulb_panel(f"LED_FF_{rtag}_1", fx - 20.0, fy, fz, mats, col)
         _add_led_bulb_panel(f"LED_FF_{rtag}_2", fx + 20.0, fy, fz, mats, col)
+    _add_led_bulb_panel("LED_FF_FR9S", 71.0, 154.0, zf_ceil, mats, col)
+    _add_led_bulb_panel("LED_FF_FR6D", 313.0, 502.0, zf_pop, mats, col)
 
     # --- 3. 5 PoE CCTV CAMERAS (CAM5 removed per rear neighbor privacy) ---
     _add_cctv("CAM1_Gate", 6.0, -2.0, 126.0, 240.0, mats, col)
     _add_cctv("CAM2_Driveway", 127.0, 242.0, 126.0, 260.0, mats, col)
     _add_cctv("CAM3_Porch", 312.0, 10.0, 126.0, 235.0, mats, col)
     _add_cctv("CAM4_Garden", 401.0, 380.0, 126.0, 10.0, mats, col)
-    _add_cctv("CAM6_1FTerr", 12.0, 324.0, zf + 108.0, 270.0, mats, col)
+    _add_cctv("CAM6_1FTerr", 12.0, 106.0, zf + 108.0, 270.0, mats, col)
 
     # --- 4. ORTHOGONAL POWER (RED) & CAT6 LAN (CYAN) CONDUIT RUNS ---
     # Power spine from R9 MDB (127, 250) -> R10 -> R11 -> R8 -> R4 -> R6 -> First Floor
@@ -430,15 +427,14 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         (127.0, 250.0, zg_ceil - 4.0), (184.8, 250.0, zg_ceil - 4.0),
         (184.8, 115.5, zg_ceil - 4.0), (312.0, 115.5, zg_ceil - 4.0),
     ], 0.5, mats["conduit_power_red"], col)
-    # Solar DC drop (Row 2 -> F-R6 parapet -> UnderStair Inverter) + AC tie to MDB
-    _add_pipe_run("Solar_DC_To_UnderStair_Cab", [
-        (265.0, 520.0, d.Z_ROOF_TOP_IN + 4.0), (265.0, 566.0, d.Z_ROOF_TOP_IN + 4.0),
-        (265.0, 572.0, d.Z_FF_FFL_IN + 64.0), (288.0, 572.0, d.Z_FF_FFL_IN + 64.0),
+    # Shortest PV DC drop straight down [F-R8] North edge (Y=289) -> INV-BAT-1F @ F-IW4 (Y=278) + direct AC tie to MDB!
+    _add_pipe_run("Solar_DC_To_FIW4_Cab", [
+        (219.0, 294.0, d.Z_ROOF_TOP_IN + 4.0), (219.0, 281.0, d.Z_ROOF_TOP_IN + 4.0),
+        (219.0, 281.0, d.Z_FF_FFL_IN + 64.0),
     ], 0.55, mats["conduit_power_red"], col)
     _add_pipe_run("InvCab_AC_To_MDB", [
-        (292.0, 572.0, d.Z_FF_FFL_IN + 55.0), (292.0, 565.0, d.Z_FF_FFL_IN - 2.5),
-        (132.0, 565.0, d.Z_FF_FFL_IN - 2.5), (132.0, 212.0, d.Z_FF_FFL_IN - 2.5),
-        (127.0, 212.0, zp + 78.0),
+        (186.0, 281.0, d.Z_FF_FFL_IN + 55.0), (132.0, 281.0, d.Z_FF_FFL_IN - 2.5),
+        (132.0, 212.0, d.Z_FF_FFL_IN - 2.5), (127.0, 212.0, zp + 78.0),
     ], 0.55, mats["conduit_power_red"], col)
 
     # Cat6 LAN Spine from R10 Network Rack (145, 250) -> R8 Wi-Fi / TV, R11 TV, R4, R6
@@ -455,44 +451,40 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
 
 def _build_plumbing_mep(mats: dict, col: bpy.types.Collection) -> None:
     """Build orthogonal 90-deg Cold/Hot water, Sewer IC1-4, RWH RWP1-3, and PNG Gas pipes (Page 5)."""
-    # 1. Cold Water Rising Main (1" CPVC Blue): UGWT-1 -> IW5 -> IW10 -> IW2 -> Shaft S1 (18, 698) -> OHT-1 (Roof)
+    # 1. Cold Water Rising Main (1" CPVC Blue): UGWT-1 -> OW2 Garden shaft (X=388, Y=696) straight up -> SE OHT-1 on [F-R6]!
     _add_pipe_run("ColdWater_RisingMain", [
-        (268.0, 48.0, 8.0), (268.0, 110.0, 8.0), (132.0, 110.0, 8.0),
-        (132.0, 110.0, d.Z_FF_FFL_IN), (132.0, 464.0, d.Z_FF_FFL_IN), (18.0, 464.0, d.Z_FF_FFL_IN),
-        (18.0, 698.0, d.Z_FF_FFL_IN), (18.0, 698.0, d.Z_ROOF_TOP_IN + 36.0),
+        (268.0, 48.0, 8.0), (268.0, 110.0, 8.0), (388.0, 110.0, 8.0),
+        (388.0, 696.0, 8.0), (388.0, 696.0, d.Z_ROOF_TOP_IN + 36.0),
     ], 0.65, mats["pipe_cold_blue"], col)
 
-    # 2. Solar Hot Water Supply (3/4" CPVC + Foam Red): SWH-1 (102..198, Y=566) -> S1 -> IW1 chase -> S2 (R3), R7, R13
+    # 2. Solar Hot Water Supply (3/4" CPVC + Foam Red): SWH-1 (NW [F-R7] X=18..114, Y=392..456) -> F-IW2 header -> OW2 ([F-R6]/R3/R1/R13)
     _add_pipe_run("HotWater_Solar_Supply", [
-        (108.0, 566.0, d.Z_ROOF_TOP_IN + 36.0), (22.0, 566.0, d.Z_ROOF_TOP_IN + 5.0),
-        (22.0, 694.0, d.Z_ROOF_TOP_IN + 5.0), (22.0, 694.0, 108.0),
-        (22.0, 617.0, 108.0), (358.0, 617.0, 108.0), (358.0, 694.0, 108.0),
+        (30.0, 404.0, d.Z_ROOF_TOP_IN + 36.0), (30.0, 464.0, d.Z_ROOF_TOP_IN + 4.0),
+        (30.0, 464.0, d.Z_FF_FFL_IN + 92.0), (378.0, 464.0, d.Z_FF_FFL_IN + 92.0),
+        (378.0, 696.0, d.Z_FF_FFL_IN + 92.0), (378.0, 696.0, 108.0),
     ], 0.65, mats["pipe_hot_red"], col)
     _add_pipe_run("HotWater_Kitchen_R13", [
-        (22.0, 617.0, 108.0), (22.0, 400.0, 108.0), (132.0, 400.0, 108.0),
-        (132.0, 110.0, 108.0), (355.0, 110.0, 108.0), (355.0, 20.0, 108.0),
+        (30.0, 464.0, 108.0), (22.0, 464.0, 108.0), (22.0, 400.0, 108.0),
+        (132.0, 400.0, 108.0), (132.0, 110.0, 108.0), (355.0, 110.0, 108.0), (355.0, 20.0, 108.0),
     ], 0.65, mats["pipe_hot_red"], col)
 
-    # 3. Soil / Sewer Stacks S1, S2, S3 & External Inspection Chambers IC1..IC4 (1:80 along OW2)
-    _add_pipe_run("Sewer_Stack_S1", [(18.0, 702.0, d.Z_FF_FFL_IN + 20.0), (18.0, 702.0, 12.0), (406.0, 702.0, 12.0), (406.0, 660.0, -18.0)], 2.2, mats["pipe_sewer_brown"], col)
-    _add_pipe_run("Sewer_Stack_S2", [(381.0, 702.0, 48.0), (406.0, 702.0, 12.0), (406.0, 660.0, -18.0)], 2.2, mats["pipe_sewer_brown"], col)
+    # 3. Soil / Sewer Stacks S1, S2 & External Inspection Chambers IC1..IC4 (1:80 along OW2; [F-R6] stacks on G0 R3!)
+    _add_pipe_run("Sewer_Stack_S1", [(18.0, 702.0, 48.0), (18.0, 702.0, 12.0), (406.0, 702.0, 12.0), (406.0, 660.0, -18.0)], 2.2, mats["pipe_sewer_brown"], col)
+    _add_pipe_run("Sewer_Stack_S2_Synced_R3_FR6", [(381.0, 702.0, d.Z_FF_FFL_IN + 20.0), (381.0, 702.0, 48.0), (406.0, 702.0, 12.0), (406.0, 660.0, -18.0)], 2.2, mats["pipe_sewer_brown"], col)
     _add_pipe_run("Sewer_Main_Trench", [(406.0, 660.0, -18.0), (406.0, 0.0, -27.0), (406.0, -90.0, -30.0)], 2.8, mats["pipe_sewer_brown"], col)
     for idx, (iy, il) in enumerate(((660.0, -18.0), (340.0, -22.0), (120.0, -25.0), (25.0, -27.0))):
         _box(f"Plumb_IC{idx+1}_Chamber", 399.0, 415.0, iy - 8.0, iy + 8.0, il, d.Z_GARDEN_FFL_IN + 0.3, mats["ms_charcoal"], col)
 
-    # 4. Separate RWH System (110mm Green PVC): Upper Chhat -> 1F Terrace -> RWP-1/2/3 -> Apron Header -> First-Flush -> RWH Pit -> Street Overflow Exhaust!
+    # 4. Separate RWH System (110mm Green PVC): Built East Chhat -> OW2 Downspouts -> Apron Header -> First-Flush -> RWH Pit -> Street Overflow
     _add_pipe_run("RWH_UpperChhat_Downspout", [
-        (320.5, 460.0, d.Z_ROOF_TOP_IN), (320.5, 460.0, d.Z_FF_FFL_IN + 2.0), (386.0, 460.0, d.Z_FF_FFL_IN + 2.0),
+        (396.0, 464.0, d.Z_ROOF_TOP_IN), (396.0, 464.0, d.Z_FF_FFL_IN + 2.0), (401.5, 466.0, d.Z_FF_FFL_IN + 2.0),
     ], 1.8, mats["pipe_rwh_green"], col)
     _add_pipe_run("RWH_UpperChhat_Rear_Downspout", [
-        (92.0, 620.0, d.Z_ROOF_TOP_IN), (92.0, 620.0, d.Z_FF_FFL_IN + 2.0),
-        (92.0, 706.0, d.Z_FF_FFL_IN + 2.0), (396.0, 706.0, d.Z_FF_FFL_IN + 2.0),
-        (396.0, 620.0, d.Z_FF_FFL_IN + 2.0),
+        (396.0, 622.0, d.Z_ROOF_TOP_IN), (396.0, 622.0, d.Z_FF_FFL_IN + 2.0), (401.5, 620.0, d.Z_FF_FFL_IN + 2.0),
     ], 1.6, mats["pipe_rwh_green"], col)
     _add_pipe_run("OHT1_Overflow_Drain", [
-        (d.OHT_X1, 640.0, d.Z_ROOF_TOP_IN + 78.0), (d.OHT_X1 + 4.0, 640.0, d.Z_ROOF_TOP_IN + 78.0),
-        (d.OHT_X1 + 4.0, 640.0, d.Z_ROOF_TOP_IN + 2.0), (92.0, 640.0, d.Z_ROOF_TOP_IN + 2.0),
-        (92.0, 620.0, d.Z_ROOF_TOP_IN + 2.0),
+        (d.OHT_X1, 640.0, d.Z_ROOF_TOP_IN + 78.0), (396.0, 640.0, d.Z_ROOF_TOP_IN + 78.0),
+        (396.0, 640.0, d.Z_ROOF_TOP_IN + 2.0), (396.0, 622.0, d.Z_ROOF_TOP_IN + 2.0),
     ], 0.9, mats["pipe_rwh_green"], col)
     for idx, ry in enumerate((620.0, 466.0, 140.0)):
         _add_pipe_run(f"RWH_Downpipe_{idx+1}", [(401.5, ry, d.Z_FF_FFL_IN), (401.5, ry, d.Z_GARDEN_FFL_IN + 2.5)], 2.0, mats["pipe_rwh_green"], col)
@@ -602,20 +594,25 @@ def _build_furniture(mats: dict, col: bpy.types.Collection) -> None:
     zg = d.Z_GF_FFL_IN
     zf = d.Z_FF_FFL_IN
 
-    # Bedrooms: R4, R6 (original North-wall headboard opposite D7 & IW2 Alm_R6), F-R4
+    # Bedrooms: R4, R6 (G0) + [F-R8] Master Suite (1F)
     _add_bed("Bed_R4", 84.0, 612.0, zg, mats, col)
     _add_bed("Bed_R6", 313.0, 612.0, zg, mats, col)
-    _add_bed("Bed_FR4", 84.0, 612.0, zf, mats, col)
+    _add_bed("Bed_FR8", 295.0, 459.0, zf, mats, col)
 
     # Kitchens: R7, F-R7
     _add_kitchen_fitout("Kit_R7", zg, mats, col)
     _add_kitchen_fitout("Kit_FR7", zf, mats, col)
 
-    # Washrooms: R1, R3, R13, F-R1
+    # Washrooms: R1, R3, R13 (G0) + [F-R6] Big Master Washroom & Synced WC Core (1F)
     _add_washroom_fixtures("Bath_R1", 28.0, 650.0, 48.0, 698.0, zg, mats, col)
     _add_washroom_fixtures("Bath_R3", 371.0, 650.0, 351.0, 698.0, zg, mats, col)
     _add_washroom_fixtures("Bath_R13", 371.0, 46.0, 355.0, 22.0, zg, mats, col)
-    _add_washroom_fixtures("Bath_FR1", 28.0, 650.0, 48.0, 698.0, zf, mats, col)
+    _add_washroom_fixtures("Bath_FR6", 368.0, 696.0, 285.0, 608.0, zf, mats, col)
+
+    # [F-R6D] Walk-in Wardrobe Cabinets (12'-0" x 5'-6") + [F-R9S] Store Racks
+    _box("FR6D_Wardrobe_N", 244.0, 360.0, 514.0, 534.0, zf, zf + 96.0, mats["teak_wood"], col)
+    _box("FR9S_Store_Rack_W", 15.0, 35.0, 120.0, 190.0, zf, zf + 84.0, mats["gi_steel"], col)
+    _box("FR9S_Store_Rack_S", 38.0, 118.0, 116.0, 134.0, zf, zf + 84.0, mats["gi_steel"], col)
 
     # R2 Back Lobby: Washing machine
     _box("R2_WashingMachine", 102.0, 126.0, 678.0, 702.0, zg, zg + 34.0, mats["appliance_white"], col)
@@ -651,12 +648,9 @@ def _build_furniture(mats: dict, col: bpy.types.Collection) -> None:
     _box("R11_CoffeeTable", 296.0, 328.0, 178.0, 228.0, zg, zg + 16.0, mats["teak_wood"], col)
     _box("R11_TV_Console", 282.0, 330.0, 116.0, 132.0, zg, zg + 18.0, mats["teak_wood"], col)
 
-    # F-L1 Covered Weather Lobby & F-T1 Open Terrace Patio Seating
-    _box("FL1_Table", 210.0, 240.0, 378.0, 408.0, zf, zf + 22.0, mats["teak_wood"], col)
-    _box("FL1_Chair_W", 182.0, 204.0, 382.0, 404.0, zf, zf + 18.0, mats["pergola_wood"], col)
-    _box("FL1_Chair_E", 246.0, 268.0, 382.0, 404.0, zf, zf + 18.0, mats["pergola_wood"], col)
-    _box("FT1_Patio_Sofa", 250.0, 330.0, 150.0, 184.0, zf, zf + 16.0, mats["fabric_sofa"], col)
-    _box("FT1_Patio_Table", 270.0, 310.0, 110.0, 136.0, zf, zf + 15.0, mats["teak_wood"], col)
+    # F-T1 Sunny Open Front Terrace Patio Seating (clear East zone Y=50..180")
+    _box("FT1_Patio_Sofa", 280.0, 358.0, 135.0, 170.0, zf, zf + 16.0, mats["fabric_sofa"], col)
+    _box("FT1_Patio_Table", 298.0, 340.0, 92.0, 120.0, zf, zf + 15.0, mats["teak_wood"], col)
 
 
 def build_mep_and_furniture(mats: dict[str, bpy.types.Material]) -> dict[str, int]:

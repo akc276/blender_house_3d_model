@@ -934,3 +934,24 @@
   - `[F-ST]` -> **`[F-R9S]`** Front-of-Stairs Store Room (`over G0 R9`)
 - **`G+1` Wall Labels Added (`Page 2`):** Labeled `OW1`, `OW2`, `OW4`, `F-IW1`, `F-IW2`, `F-IW4`, `F-IW5`, `F-IW6`, `F-IW7`, `F-IW8`, `F-IW9`, `F-IW10`, `F-IW11`, `F-IW12`, `F-IW13`, `F-C4C5`.
 - **`INV-BAT-1F` on Shaded `F-IW4` (`Page 2/3/6/11`):** Shifted `F-D7` (`6'-0"` Slider) `11"` East (`X=258..330"`) and mounted outdoor `INV-BAT-1F` (`5'-6"×2'-0"`) against North-shaded `9"` `F-IW4` (`X=186..252", Y=259..283"`) right below the `13`-panel Solar PV cluster (`~14–16 ft` shortest DC run, cool N-shade, `9"` brick barrier, `~10 ft` run along `IW4->IW10` to `MDB`).
+
+---
+
+## 2026-12-13 09:05 IST — Applied Frozen `G+1` / `Chhat` / `MEP` / `Structural` Updates to Blender 3D, Multi-Sheet DXF & `Page 12..17` Renders
+
+### User Directives
+- Apply the finalized 2D `G+1`, rooftop, beam, and MEP updates onto the 3D Blender pipeline and regenerate views & digitalized exports.
+- Identify and remove the two decorative WPC wood-cladding rectangles flanking `D8` on `OW2`.
+
+### Changes Applied
+- **`src/house_model/dimensions.py` & `src/house_model/builder.py`:**
+  - Updated `1F` structure & beams (`TB-C4C5`, `TB-L1`, `TB-POCK`, `TB-GAL`, `TB-DR`), stairwell shaft (`14..98", 256..324"`), built `+26'-0"` Chhat L-polygon + `4'-10"` front grooved screen parapet.
+  - Built unified `F-R*` active `1F` layout: `[F-R9S]` Store (`F-C4C5`, `F-V3`, `LPG-1F`, `F-D10`), `[F-R9]` Stair Hub (`F-W1B`, enclosed 2-flight `MS-STAIR` up to Chhat hatch), `[F-R7]` Kitchen, `[F-R8]` Master Bedroom Suite (`F-IW4`, shifted `F-D7` `6'-0"` slider `X=258..330"`), `[F-R6D]` Walk-in Wardrobe, and `[F-R6]` WC Wet Core stacked over `G0 R3`.
+  - Relocated rooftop equipment: SE `OHT-1` (`2,500 L`) + `LA` spike on `[F-R6]` WC Core, NW `SWH-1` (`300 LPD`, `32° S`) over `[F-R7]`, and single compact `13`-panel `12° S` East Solar PV pergola (`7.15/7.61 kWp`, `44.65"×89.69"` modules) over `[F-R8]+[F-R6D]+[F-R6 West]`.
+  - Removed `OW2_WoodBack_*` / `OW2_WoodClad_*` exterior wood panels flanking `D8` on `OW2` per user confirmation (`View 2A/B` & `View 3A/B` visually verified).
+- **`src/house_model/mep_and_furniture.py` & `src/house_model/annotations.py`:**
+  - Relocated ventilated `8 kW INV-BAT-1F` cabinet outdoors on cool North-shaded `F-IW4` (`186..252", 259..283"`) with shortened Solar DC drop & AC trunk to `MDB`, synced `ColdWater` / `Sewer` (`OW2`) / `HotWater` / `RWH` runs, `1F` POP/HVAC/exhausts, and `1F` furniture.
+  - Updated and staggered `10_Labels_And_Dimensions` callouts (`front_tags`, `rear_tags`, `drive_terrace_tags`) with corrected facing normals and non-overlapping clearances across `Views 1B..5B`.
+- **Rebuilt Exports & Docs (`outputs/`, `cad_export.py`, `pdf_sync.py`, `tests/unit/test_dimensions.py`, `README.md`, `docs/KNOWLEDGE_GRAPH.md`):**
+  - Exported `.blend` (`page11-17_digitalized_house_3d_model.blend`, `page11-17_house_3d_model.blend`), `.fbx`, `.glb`, all `11` Cycles Metal renders (`page12..17_*.png`), multi-sheet `DXF` (`page01-03_floor_and_roof_plans.dxf`), `22`-page `digitalized_floor_plan_LABELED.pdf`, and `page01..11_*.svg`.
+  - Updated `test_critical_overrides` to assert frozen `1F`/Chhat specs; verified `7 passed` in `pytest`.

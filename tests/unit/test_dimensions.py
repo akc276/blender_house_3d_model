@@ -72,18 +72,19 @@ def test_critical_overrides() -> None:
     assert d.X_R13_END == d.X_OW2_IN
     assert (d.X_G2_END - d.X_G2_START) == d.G2_GATE_W_IN == 156.0
 
-    # Override 5: G+1 roof slab at +26'-0" (12'-6" F2F), OHT & SWH on left, MS-STAIR tucked behind F-R6 (saving East terrace), Bhiwani North-facing solar/SWH
+    # Override 5: G+1 roof slab at +26'-0" (12'-6" F2F), SE OHT-1 over [F-R6] WC Core (G0 R3), NW SWH-1 over [F-R7],
+    # compact 13-panel 12-deg East Solar PV cluster, MS-STAIR stacked over R9 shaft, & outdoor INV-BAT-1F on shaded F-IW4
     assert d.Z_ROOF_TOP_IN == 312.0
-    assert d.OHT_X1 < d.HOUSE_W_IN / 2.0
+    assert d.OHT_X0 >= d.X_FR6_WC_START and d.OHT_X1 <= d.X_FR6_END
+    assert d.OHT_Y0 >= d.Y_FR6_END and d.OHT_Y1 <= d.Y_FR6_WC_END
     assert d.SWH_X1 < d.HOUSE_W_IN / 2.0
-    assert d.SOLAR_TILT_DEG == 28.0
+    assert d.SOLAR_TILT_DEG == 12.0
     assert d.SWH_TILT_DEG == 32.0
-    assert d.SOLAR_X0 + d.SOLAR_W_IN < d.X_FL1_OUT
-    assert d.X_FL1_OUT == d.X_FR6_OUT == 317.5  # F-L1 & F-R6 East walls aligned flush!
-    assert d.MS_STAIR_X0 >= d.X_FR6_START and d.MS_STAIR_X1 <= d.X_FR6_OUT
-    assert d.MS_STAIR_Y_END >= d.Y_FR6_OUT
-    assert d.MS_STAIR_Y_START <= 650.0  # Compact 2-turn stair stops >5' clear of rear wall OW1!
-    # Under-stair outdoor cemented & locked 8kW inverter + 8 active (+4 spare) battery cabinet
-    assert d.INV_CAB_X0 > d.MS_STAIR_X0 + 2.5 and d.INV_CAB_X1 < d.MS_STAIR_X1 - 2.5
+    assert d.PV_MOD_W_IN == 44.65 and d.PV_MOD_L_IN == 89.69
+    assert d.MS_STAIR_X0 == d.X_FR9_START == 14.0 and d.MS_STAIR_X1 == 98.0
+    assert d.MS_STAIR_Y_START == 256.0 and d.MS_STAIR_Y_END == 324.0
+    assert d.INV_CAB_X0 >= d.X_FR9_POCKET_X1 + 1.0
+    assert d.INV_CAB_X1 <= d.FD7_SLIDER_X0 - 6.0
+    assert d.INV_CAB_Y1 == d.Y_FR8_SOUTH_WALL0 == 283.0
     assert d.INV_CAB_Z1 <= d.Z_FF_FFL_IN + 78.0
     assert d.INV_BATTERY_SPARE >= 3
