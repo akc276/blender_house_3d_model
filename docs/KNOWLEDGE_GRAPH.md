@@ -13,7 +13,7 @@ flowchart TD
     G0_WALL --> G1_ACT["1F Active Built Rooms & Walls (Page 2: F-R8, F-R6D, F-R6, F-R7, F-R9, F-R9S; F-IW*)"]
 
     G1_ACT --> G1_FUT["1F Phase-2 Future Plan & Area Legend (Page 2 FUT-*, FUTURE_PLAN_ROADMAP.md)"]
-    G0 --> G0_OTS["R2 OTS Skylight (Sariya + E-W Pull-Slider) & WM-R2 Chhajja (Page 1, Page 2, 3D)"]
+    G0 --> G0_OTS["R2 OTS Skylight (Sariya + E-W Pull-Slider + D2 Cleat/Storm Stops) & WM-R2 Chhajja (Page 1, Page 2, 3D)"]
     G1_ACT --> BEAMS["1F Wall Support Beams (Page 7: TB-C4C5, TB-L1, TB-POCK, TB-GAL, TB-DR, TB-STAIR)"]
     G1_ACT --> CHHAT["+26'-0 Built Chhat Roof Polygon (Page 3)"]
     G1_ACT --> ELEV["North Front Elevation (Page 11 - Optional Vector Datum Sheet)"]

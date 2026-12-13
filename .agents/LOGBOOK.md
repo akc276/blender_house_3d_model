@@ -1016,3 +1016,11 @@
   - Updated live open Blender GUI via MCP (`execute_blender_code`), regenerated `.blend`/`.fbx`/`.glb`/`.dxf`/`PDF Pages 1..17`/`SVGs`, verified `7/7` `pytest`, committed & pushed to `origin/main`.
 
 - **Page 1 `R2 Back Lobby` PDF/SVG Visual Cleanup:** Redacted and repainted stale `R2` interior strokes (`_fix_page1`) so `[R2] Back Lobby (18'-2"×7'-0")`, `OTS-R2 SKY ABOVE (7'-4" × 4'-0") / Sariya Mesh + E-W Slider`, `WM-R2 + Chhajja`, `D1`, `D2`, `D3`, and `D5` render with zero overlapping strokes/text at `250 DPI`.
+
+---
+
+## 2026-12-13 11:20 IST — Added `OTS-R2` `D2` Wall Cleat & Storm Latch Stops + Enabled Git LFS
+
+- **`OTS-R2` Storm Securing Hardware ([`src/house_model/builder.py`](../src/house_model/builder.py)):** Replaced open-air hanging rod with roof-level **`OTS_Stop_W`**, **`OTS_Stop_E`**, **`OTS_StormLatch_E`**, ceiling soffit fairlead pulley (`OTS_Soffit_Fairlead`), vertical wall-hugging `SS` pull-cable (`OTS_PullCable_Wall`), and **`GF_IW1` `SS` Wall Cleat + Lock-Pin Stop (`R2_OTS_WallCleat_Plate`, `R2_OTS_Cleat_Horn`, `R2_OTS_LatchPin`)** right beside `[D2]` in `R2 Back Lobby` (`0` headroom obstruction above `[D5]`).
+- **Sync & Docs:** Updated live Blender (`5.3.1`, `1,561` objects) via MCP, re-exported `.blend`/`.fbx`/`.glb`, re-synced `PDF` + `SVGs` (`Page 1` `Cleat` badge verified via `250-DPI` crop), and updated [`docs/PROJECT_FAQ.md`](../docs/PROJECT_FAQ.md) & [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md).
+- **Git LFS Enabled:** Installed `git-lfs/3.8.1`, ran `git lfs install --local`, tracked `*.pdf`, `*.glb`, `*.fbx`, `*.blend` in `.gitattributes`, renormalized tracked binary outputs into Git LFS pointers, verified `7/7` `pytest`, committed & pushed to `origin/main`.

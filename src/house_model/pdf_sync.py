@@ -210,6 +210,16 @@ def _fix_page1(page: pymupdf.Page) -> None:
         color=(154 / 255, 52 / 255, 18 / 255),
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
+    # Wall Cleat + Storm Latch Stop on GF_IW1 beside [D2] (locks 15'-0" E-W slider shut in storms!)
+    page.draw_rect(pymupdf.Rect(px(148.0), 247.0, px(164.0), 255.8), color=WINDOW_BLUE, fill=WHITE, width=0.7)
+    page.insert_textbox(
+        pymupdf.Rect(px(148.0), 247.5, px(164.0), 255.5),
+        "Cleat",
+        fontname="hebo",
+        fontsize=4.2,
+        color=WINDOW_BLUE,
+        align=pymupdf.TEXT_ALIGN_CENTER,
+    )
     # Keep D3 (2'-6") & D2 (2'-6") badges crisp on top
     _redact_text_rect(page, pymupdf.Rect(466.5, 182.0, 510.5, 195.0))
     _draw_pill(
@@ -824,7 +834,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
         _redact_text_rect(page, pymupdf.Rect(40.0, 1446.0, 780.0, 1468.0))
         page.insert_text(
             pymupdf.Point(44.5, 1460.0),
-            "3. Synced Updates: OTS-R2 sky well (12mm sariya + E-W pull-slider) over R2; 2-turn MS-STAIR & under-stair INV-BAT-1F beside [F-R6] WC; F-D11 out to F-T1!",
+            "3. Synced Updates: OTS-R2 sky well (12mm sariya + E-W pull-slider w/ D2 wall cleat & E/W storm stops) over R2; 2-turn MS-STAIR & under-stair INV-BAT-1F beside [F-R6] WC; F-D11 out to F-T1!",
             fontname="helv",
             fontsize=6.5,
             color=GREEN_DARK,
