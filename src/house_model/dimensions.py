@@ -205,27 +205,29 @@ FT1_CUT_X1 = 98.0
 FT1_CUT_Y0 = 256.0
 FT1_CUT_Y1 = 324.0
 
-# OTS-R2: Open-to-Sky Lightwell over G0 R2 Back Lobby (X=96..168", Y=622..666" = 6'-0" x 3'-8", clear West of MS-STAIR entry!)
-# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks West over X=22..94", pulls East to shut!)
-OTS_X0 = 96.0
-OTS_X1 = 168.0
-OTS_Y0 = 622.0
-OTS_Y1 = 666.0
+# OTS-R2: Open-to-Sky Lightwell over G0 R2 Back Lobby (X=98..170", Y=634..678" = 6'-0" x 3'-8", clear West of 3-turn MS-STAIR entry!)
+# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks West over X=24..96", pulls East to shut!)
+OTS_X0 = 98.0
+OTS_X1 = 170.0
+OTS_Y0 = 634.0
+OTS_Y1 = 678.0
 
-# Open 1-Turn L-Shape MS-STAIR (1F -> +26'-0" Roof) entering openly from [FUT-R2]/[FUT-R5] Plaza (X=173") -> OW1 -> North to +26' Roof!
-MS_STAIR_X0 = 173.0              # Flight 1 starts openly at X=173" facing wide [FUT-R5]/[FUT-R2] 5'-8" entry plaza!
-MS_STAIR_X1 = 308.5              # Corner Landing & Flight 2 align against [F-R6] WC F-IW13 (308.5")
-MS_STAIR_LAND_X0 = 272.0         # 36.5" (3'-0.5") wide Corner Landing & Flight 2 climbing North to open Y=622" roof!
-MS_STAIR_Y_START = 622.0         # Flight 2 exits flush North onto open +26'-0" Chhat walkway (P13 moved to Row 3 East!)
-MS_STAIR_Y_F1 = 672.0            # Flight 1 34" clear tread width (Y=672..706") along blind OW1
+# Open 3-Turn (4-Flight) MS-STAIR (1F -> +26'-0" Roof) entering openly from [FUT-R5]/[FUT-R2] Plaza (X=208"),
+# turning 3x (S -> E -> N -> W) so TOP Flight 4 runs East->West PARALLEL to F-IW1 onto open +26'-0" roof plaza!
+MS_STAIR_X0 = 208.0              # West outer edge (Step 1 opens freely West & North into [FUT-R5]/[FUT-R2] plaza!)
+MS_STAIR_X1 = 308.5              # East edge aligns [F-R6] WC F-IW13 (308.5")
+MS_STAIR_LAND_W = 30.0           # 30" flight/landing width along perimeter around central well
+MS_STAIR_LAND_X0 = 276.5         # East Landing 2/3 & Flight 3 (32" wide against F-IW13)
+MS_STAIR_Y_START = 622.0         # North edge along F-IW1 (Top Flight 4 runs Y=622..650" parallel to F-IW1!)
+MS_STAIR_Y_F1 = 676.0            # South Landing 1/2 & Flight 2 start (30" wide along OW1)
 MS_STAIR_Y_END = 706.0
 
-# Ventilated Lockable 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) tucked BELOW MS-STAIR Landing (Z=256.7" above!)
-INV_CAB_X0 = 252.0               # Recessed cleanly beneath Flight 1 upper steps + Corner Landing (X=252..306", 4'-6" W)
-INV_CAB_X1 = 306.0               # 54" (4'-6") W, 100% clear of Flight 1 bottom entry!
-INV_CAB_Y0 = 680.0               # 26" (2'-2") D outdoors under MS-STAIR Landing facing North (-Y)
-INV_CAB_Y1 = 706.0               # Flush against South OW1 inner masonry wall (solid firewall!)
-INV_CAB_Z1 = Z_FF_FFL_IN + 62.0  # 224" (5'-2" H ventilated cabinet tucked cleanly under 256.7" landing -> 5"..32.7" top clearance!)
+# Ventilated Lockable 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) along F-IW13 BELOW Landing 2 + Flight 3!
+INV_CAB_X0 = 280.5               # 28" (2'-4") D facing West (-X) into open under-stair bay beneath Landing 2 & Flight 3!
+INV_CAB_X1 = 308.5               # Back seal flush against solid [F-R6] F-IW13 masonry (Solar DC drops straight down!)
+INV_CAB_Y0 = 650.0               # 56" (4'-8") W along F-IW13 (Y=650..706") under Z=237..267" soffit
+INV_CAB_Y1 = 706.0               # Flush against blind South OW1
+INV_CAB_Z1 = Z_FF_FFL_IN + 62.0  # 224" (5'-2" H ventilated cabinet -> 10.8"..40.8" clearance below 234.8..264.8" Landing2/F3!)
 INV_BATTERY_ACTIVE = 8           # 96V bank (8 x 12V 200Ah tubular or LiFePO4 modules)
 INV_BATTERY_SPARE = 4            # 4 extra open expansion trays
 INV_BATTERY_TOTAL_BAYS = 12      # Two 6-bay GI rack tiers

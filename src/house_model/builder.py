@@ -717,21 +717,29 @@ def _build_structure_rcc(mats: dict[str, bpy.types.Material], col: bpy.types.Col
     # Wing D2 ([F-R9S] Store Room, 0..137, 106..202)
     _add_box_in("Roof_Chhat_WingD2_Store", 0.0, d.X_IW10_END, d.Y_FR9S_FRONT_Y0, d.Y_FR9_DIV_Y1, d.Z_ROOF_BOT_IN, d.Z_ROOF_TOP_IN, mats["accent_slate"], col)
 
-    # Upper Chhat Front Screen Parapets: 4'-10" (58") over [F-R8]+[F-R7] North-South face (Y=277..283) screens East Chhat PV from street!
-    _add_box_in("Roof_Parapet_Front_Master", d.X_FR9_POCKET_X1, d.X_OW2_OUT, 277.0, 283.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 56.0, mats["stucco_white"], col)
-    _add_box_in("Roof_Parapet_Front_Reveal1", d.X_FR9_POCKET_X1 - 0.2, d.X_OW2_OUT + 0.2, 276.7, 277.2, d.Z_ROOF_TOP_IN + 20.0, d.Z_ROOF_TOP_IN + 22.0, mats["accent_slate"], col)
-    _add_box_in("Roof_Parapet_Front_Reveal2", d.X_FR9_POCKET_X1 - 0.2, d.X_OW2_OUT + 0.2, 276.7, 277.2, d.Z_ROOF_TOP_IN + 38.0, d.Z_ROOF_TOP_IN + 40.0, mats["accent_slate"], col)
-    _add_box_in("Roof_Parapet_FrontCap_Master", d.X_FR9_POCKET_X1 - 0.5, d.X_OW2_OUT + 0.5, 276.5, 283.5, d.Z_ROOF_TOP_IN + 56.0, d.Z_ROOF_TOP_IN + 58.5, mats["accent_slate"], col)
-    # Contemporary clean 2'-6" parapet over stepped [F-R9S] & [F-R9] wings (View 1 & View 5 architectural trim)
-    _add_box_in("Roof_Parapet_FR9S_S", 0.0, d.X_IW10_END, d.Y_FR9S_FRONT_Y0, d.Y_FR9S_FRONT_Y0 + 6.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 28.0, mats["stucco_white"], col)
-    _add_box_in("Roof_Parapet_FR9S_E", d.X_IW10_END - 6.0, d.X_IW10_END, d.Y_FR9S_FRONT_Y0 + 6.0, d.Y_FR9_DIV_Y1, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 28.0, mats["stucco_white"], col)
-    _add_box_in("Roof_Parapet_FR9P_S", d.X_IW10_END - 6.0, d.X_FR9_POCKET_X1, d.Y_FR9_DIV_Y1, d.Y_FR9_DIV_Y1 + 6.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 28.0, mats["stucco_white"], col)
-    _add_box_in("Roof_Parapet_FR9P_E", d.X_FR9_POCKET_X1 - 6.0, d.X_FR9_POCKET_X1, d.Y_FR9_DIV_Y1 + 6.0, 277.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 28.0, mats["stucco_white"], col)
-    _add_box_in("Roof_Parapet_FR9S_Cap", -0.5, d.X_IW10_END + 0.5, d.Y_FR9S_FRONT_Y0 - 0.5, d.Y_FR9S_FRONT_Y0 + 6.5, d.Z_ROOF_TOP_IN + 28.0, d.Z_ROOF_TOP_IN + 30.5, mats["accent_slate"], col)
-    # Perimeter 14" waterproofing parapets around built Chhat polygon (Wing A extended West to X=232" for MS-STAIR)
+    # Upper Chhat Front Screen Parapets: Unified 4'-10" (58.5") screen across ALL stepped front wings ([F-R9S], [F-R9], [F-L1], [F-R8])
+    # Hides 100% of Solar PV (max ridge 3'-8") & roof gear from View 1 & View 5 with matching horizontal slate reveals!
+    _add_box_in("Roof_Parapet_Front_Master", d.X_FR9_POCKET_X1 - 6.0, d.X_OW2_OUT, 277.0, 283.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 56.0, mats["stucco_white"], col)
+    _add_box_in("Roof_Parapet_Front_Reveal1", d.X_FR9_POCKET_X1 - 6.2, d.X_OW2_OUT + 0.2, 276.7, 277.2, d.Z_ROOF_TOP_IN + 20.0, d.Z_ROOF_TOP_IN + 22.0, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_Front_Reveal2", d.X_FR9_POCKET_X1 - 6.2, d.X_OW2_OUT + 0.2, 276.7, 277.2, d.Z_ROOF_TOP_IN + 38.0, d.Z_ROOF_TOP_IN + 40.0, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FrontCap_Master", d.X_FR9_POCKET_X1 - 6.5, d.X_OW2_OUT + 0.5, 276.5, 283.5, d.Z_ROOF_TOP_IN + 56.0, d.Z_ROOF_TOP_IN + 58.5, mats["accent_slate"], col)
+    # Unified 4'-10" architectural screen over stepped [F-R9S] & [F-R9] front & side return parapets (matches Master front screen!)
+    _add_box_in("Roof_Parapet_FR9S_S", 0.0, d.X_IW10_END, d.Y_FR9S_FRONT_Y0, d.Y_FR9S_FRONT_Y0 + 6.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 56.0, mats["stucco_white"], col)
+    _add_box_in("Roof_Parapet_FR9S_Rev1", -0.2, d.X_IW10_END + 0.2, d.Y_FR9S_FRONT_Y0 - 0.3, d.Y_FR9S_FRONT_Y0 + 0.2, d.Z_ROOF_TOP_IN + 20.0, d.Z_ROOF_TOP_IN + 22.0, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9S_Rev2", -0.2, d.X_IW10_END + 0.2, d.Y_FR9S_FRONT_Y0 - 0.3, d.Y_FR9S_FRONT_Y0 + 0.2, d.Z_ROOF_TOP_IN + 38.0, d.Z_ROOF_TOP_IN + 40.0, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9S_Cap", -0.5, d.X_IW10_END + 0.5, d.Y_FR9S_FRONT_Y0 - 0.5, d.Y_FR9S_FRONT_Y0 + 6.5, d.Z_ROOF_TOP_IN + 56.0, d.Z_ROOF_TOP_IN + 58.5, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9S_E", d.X_IW10_END - 6.0, d.X_IW10_END, d.Y_FR9S_FRONT_Y0 + 6.0, d.Y_FR9_DIV_Y1 + 6.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 56.0, mats["stucco_white"], col)
+    _add_box_in("Roof_Parapet_FR9S_ECap", d.X_IW10_END - 6.5, d.X_IW10_END + 0.5, d.Y_FR9S_FRONT_Y0 + 6.0, d.Y_FR9_DIV_Y1 + 6.5, d.Z_ROOF_TOP_IN + 56.0, d.Z_ROOF_TOP_IN + 58.5, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9P_S", d.X_IW10_END - 6.0, d.X_FR9_POCKET_X1, d.Y_FR9_DIV_Y1, d.Y_FR9_DIV_Y1 + 6.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 56.0, mats["stucco_white"], col)
+    _add_box_in("Roof_Parapet_FR9P_Rev1", d.X_IW10_END - 6.2, d.X_FR9_POCKET_X1 + 0.2, d.Y_FR9_DIV_Y1 - 0.3, d.Y_FR9_DIV_Y1 + 0.2, d.Z_ROOF_TOP_IN + 20.0, d.Z_ROOF_TOP_IN + 22.0, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9P_Rev2", d.X_IW10_END - 6.2, d.X_FR9_POCKET_X1 + 0.2, d.Y_FR9_DIV_Y1 - 0.3, d.Y_FR9_DIV_Y1 + 0.2, d.Z_ROOF_TOP_IN + 38.0, d.Z_ROOF_TOP_IN + 40.0, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9P_Cap", d.X_IW10_END - 6.5, d.X_FR9_POCKET_X1 + 0.5, d.Y_FR9_DIV_Y1 - 0.5, d.Y_FR9_DIV_Y1 + 6.5, d.Z_ROOF_TOP_IN + 56.0, d.Z_ROOF_TOP_IN + 58.5, mats["accent_slate"], col)
+    _add_box_in("Roof_Parapet_FR9P_E", d.X_FR9_POCKET_X1 - 6.0, d.X_FR9_POCKET_X1, d.Y_FR9_DIV_Y1 + 6.0, 277.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 56.0, mats["stucco_white"], col)
+    _add_box_in("Roof_Parapet_FR9P_ECap", d.X_FR9_POCKET_X1 - 6.5, d.X_FR9_POCKET_X1 + 0.5, d.Y_FR9_DIV_Y1 + 6.0, 277.0, d.Z_ROOF_TOP_IN + 56.0, d.Z_ROOF_TOP_IN + 58.5, mats["accent_slate"], col)
+    # Perimeter 14" waterproofing parapets around built Chhat polygon (Wing B West stops @ Y=590" for open 3-turn MS-STAIR roof plaza exit!)
     _add_box_in("Roof_Parapet_West", 0.0, 6.0, d.Y_FR9S_FRONT_Y0 + 6.0, d.Y_IW2_END, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_white"], col)
     _add_box_in("Roof_Parapet_WingC_RearL", 6.0, d.X_R5_END, d.Y_IW2_END - 6.0, d.Y_IW2_END, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_white"], col)
-    _add_box_in("Roof_Parapet_WingB_W", d.X_R5_END, d.X_R5_END + 6.0, d.Y_IW2_END, d.Y_IW1_END, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_white"], col)
+    _add_box_in("Roof_Parapet_WingB_W", d.X_R5_END, d.X_R5_END + 6.0, d.Y_IW2_END, 590.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_white"], col)
     _add_box_in("Roof_Parapet_WingA_S", d.X_FR6_WC_WALL0, d.X_OW2_OUT - 6.0, d.Y_OW1_OUT - 6.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_white"], col)
     _add_box_in("Roof_Parapet_East", d.X_OW2_OUT - 6.0, d.X_OW2_OUT, 283.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_white"], col)
 
@@ -984,7 +992,8 @@ def _build_first_floor(mats: dict[str, bpy.types.Material], col: bpy.types.Colle
     # OW1 (Rear boundary: built only at [F-R6] WC Core X=308.5..399", blind neighbor boundary!)
     _build_wall_x("FF_OW1_WC", d.X_FR6_WC_WALL0, d.X_OW2_OUT, d.Y_FR6_WC_END, d.Y_OW1_OUT, zf, zt, [], mats["stucco_ivory"], col)
     # OW2 (East Garden boundary: built along [F-R8] + [F-R6D] + [F-R6] Y=283..706")
-    op_fw4 = Opening("F-W4", 352.0, 400.0, zf + d.WIN_SILL_IN, zf + d.WIN_SILL_IN + d.WIN_H_IN, "window")
+    # F-W4 centered at Y=328..376" so [F-R8] Master Bed headboard on OW2 (Y=383..449") gets a solid quiet backing wall!
+    op_fw4 = Opening("F-W4", 328.0, 376.0, zf + d.WIN_SILL_IN, zf + d.WIN_SILL_IN + d.WIN_H_IN, "window")
     op_ex_r8 = Opening("EX_FR8", 412.0, 422.0, zf + 110.0, zf + 120.0, "vent")
     op_ex_r6b = Opening("EX_FR6_Bath", 556.0, 580.0, zf + d.VENT_SILL_IN, zf + d.VENT_SILL_IN + d.VENT_H_IN, "vent")
     op_fv_wc = Opening("F-V_WC_OW2", 652.0, 676.0, zf + d.VENT_SILL_IN, zf + d.VENT_SILL_IN + d.VENT_H_IN, "vent")
@@ -1087,57 +1096,60 @@ def _build_first_floor(mats: dict[str, bpy.types.Material], col: bpy.types.Colle
     _add_box_in("R2_OTS_Cleat_Horn", 153.5, 158.5, d.Y_IW1_END + 0.8, d.Y_IW1_END + 3.8, d.Z_GF_FFL_IN + 56.2, d.Z_GF_FFL_IN + 58.0, mats["ss_brushed"], col)
     _add_box_in("R2_OTS_LatchPin", 155.3, 156.7, d.Y_IW1_END + 1.5, d.Y_IW1_END + 3.2, d.Z_GF_FFL_IN + 58.0, d.Z_GF_FFL_IN + 61.2, mats["brass_lock"], col)
 
-    # --- OPEN 1-TURN L-SHAPE MS-STAIR (1F -> +26'-0" ROOF) ---
-    # Steps UP from wide-open [FUT-R2]/[FUT-R5] rear terrace plaza (X=173", Y=672..706", ZERO blocking door/wall/rail!),
-    # climbs East along 36" OW1 parapet -> Corner Landing (X=272..308.5") -> climbs North (Flight 2) directly onto wide-open +26'-0" roof plaza @ Y=622"!
+    # --- OPEN 3-TURN (4-FLIGHT) MS-STAIR (1F -> +26'-0" ROOF) ---
+    # Steps UP from wide-open [FUT-R5]/[FUT-R2] terrace plaza (X=208..238", Y=626", 0 blocking door/wall!),
+    # turns 3x (South -> East -> North -> West) so TOP Flight 4 runs PARALLEL TO F-IW1 (Y=622..650") onto open +26'-0" roof deck!
     _add_box_in("FF_OW1_Stair_Back", d.MS_STAIR_LAND_X0, d.X_FR6_WC_WALL0, d.Y_BACK_END, d.Y_OW1_OUT, zf, d.Z_ROOF_TOP_IN + 14.0, mats["stucco_ivory"], col)
     sz0 = d.Z_FF_FFL_IN
-    riser = (d.Z_ROOF_TOP_IN - sz0) / 19.0  # 19 risers x 7.895" = 150" (gentle comfortable pitch)
-    # Flight 1 (11 steps + riser 12 onto Landing 1 climbing East X=173..272", Y=672..706", 9.0" run + 1" nosing = 10.0" tread!)
-    for i in range(11):
+    riser = (d.Z_ROOF_TOP_IN - sz0) / 20.0  # 20 risers x 7.5" = 150"
+    # Flight 1 (4 treads + 5th riser climbing South along open West plaza X=208..238", Y=626->676")
+    for i in range(4):
         tz = sz0 + (i + 1) * riser
-        tx0 = d.MS_STAIR_X0 + i * 9.0
-        _add_box_in(f"MS_Stair_F1_Tread_{i}", tx0, tx0 + 10.0, d.MS_STAIR_Y_F1, d.MS_STAIR_Y_END, tz - 1.5, tz, mats["ms_charcoal"], col)
-    # Inclined steel stringer bars right below Flight 1 treads (keeps under-stair 100% open, airy & unblocked!)
-    for i in range(11):
-        tz_s = sz0 + (i + 1) * riser
-        tx_s = d.MS_STAIR_X0 + i * 9.0
-        _add_box_in(f"MS_Stair_F1_StrN_{i}", tx_s, tx_s + 10.5, d.MS_STAIR_Y_F1 - 1.5, d.MS_STAIR_Y_F1, tz_s - 4.0, tz_s - 1.5, mats["ms_charcoal"], col)
-        _add_box_in(f"MS_Stair_F1_StrS_{i}", tx_s, tx_s + 10.5, d.MS_STAIR_Y_END - 1.5, d.MS_STAIR_Y_END, tz_s - 4.0, tz_s - 1.5, mats["ms_charcoal"], col)
-    z_l1 = sz0 + 12 * riser  # 256.74" (+21'-4.7" -> 32.7" head clearance above 224" INV-BAT-1F!)
-    _add_box_in("MS_Stair_Landing1", d.MS_STAIR_LAND_X0, d.MS_STAIR_X1, d.MS_STAIR_Y_F1, d.MS_STAIR_Y_END, z_l1 - 2.2, z_l1, mats["ms_charcoal"], col)
-    _add_box_in("MS_Landing_PostW", d.MS_STAIR_LAND_X0, d.MS_STAIR_LAND_X0 + 2.5, d.MS_STAIR_Y_F1, d.MS_STAIR_Y_F1 + 2.5, zf, z_l1, mats["ms_charcoal"], col)
-    _add_box_in("MS_Landing_PostSW", d.MS_STAIR_LAND_X0, d.MS_STAIR_LAND_X0 + 2.5, d.MS_STAIR_Y_END - 2.5, d.MS_STAIR_Y_END, zf, z_l1, mats["ms_charcoal"], col)
-    # Flight 2 (6 steps + riser 19 onto +26'-0" roof climbing North Y=672->622 along X=272..308.5" over +26' roof clear zone!)
-    for i in range(6):
+        ty0 = 626.0 + i * 12.5
+        _add_box_in(f"MS_Stair_F1_Tread_{i}", d.MS_STAIR_X0, d.MS_STAIR_X0 + 30.0, ty0, ty0 + 13.5, tz - 1.5, tz, mats["ms_charcoal"], col)
+    z_l1 = sz0 + 5 * riser  # 199.5"
+    _add_box_in("MS_Stair_Land1_SW", d.MS_STAIR_X0, d.MS_STAIR_X0 + 30.0, d.MS_STAIR_Y_F1, d.MS_STAIR_Y_END, z_l1 - 2.0, z_l1, mats["ms_charcoal"], col)
+    # Flight 2 (4 treads + 10th riser climbing East along OW1 X=238->276.5", Y=676..706")
+    for i in range(4):
         tz = z_l1 + (i + 1) * riser
-        ty1 = d.MS_STAIR_Y_F1 - i * 8.333
-        _add_box_in(f"MS_Stair_F2_Tread_{i}", d.MS_STAIR_LAND_X0, d.MS_STAIR_X1, ty1 - 9.3, ty1, tz - 1.5, tz, mats["ms_charcoal"], col)
-    # Clean sloped pipe handrails along North open side of Flight 1 (starting from Step 4 X=200" so Step 1..3 stay wide open!) + West edge of Flight 2 + Roof Guard
-    for px, pz_bot, pz_top in (
-        (200.0, sz0 + 3.0 * riser, sz0 + 3.0 * riser + 36.0),
-        (236.0, sz0 + 7.0 * riser, sz0 + 7.0 * riser + 36.0),
-        (270.0, z_l1, d.Z_ROOF_TOP_IN + 42.0),
-        (270.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 42.0),
+        tx0 = 238.0 + i * 9.625
+        _add_box_in(f"MS_Stair_F2_Tread_{i}", tx0, tx0 + 10.6, d.MS_STAIR_Y_F1, d.MS_STAIR_Y_END, tz - 1.5, tz, mats["ms_charcoal"], col)
+    z_l2 = z_l1 + 5 * riser  # 237.0" (+19'-9" -> cleanly spans above 224" INV-BAT-1F!)
+    _add_box_in("MS_Stair_Land2_SE", d.MS_STAIR_LAND_X0, d.MS_STAIR_X1, d.MS_STAIR_Y_F1, d.MS_STAIR_Y_END, z_l2 - 2.2, z_l2, mats["ms_charcoal"], col)
+    # Flight 3 (3 treads + 14th riser climbing North along F-IW13 Y=676->650", X=276.5..308.5")
+    for i in range(3):
+        tz = z_l2 + (i + 1) * riser
+        ty1 = d.MS_STAIR_Y_F1 - i * 8.667
+        _add_box_in(f"MS_Stair_F3_Tread_{i}", d.MS_STAIR_LAND_X0, d.MS_STAIR_X1, ty1 - 9.6, ty1, tz - 1.5, tz, mats["ms_charcoal"], col)
+    z_l3 = z_l2 + 4 * riser  # 267.0" (+22'-3")
+    _add_box_in("MS_Stair_Land3_NE", d.MS_STAIR_LAND_X0, d.MS_STAIR_X1, d.MS_STAIR_Y_START, 650.0, z_l3 - 2.2, z_l3, mats["ms_charcoal"], col)
+    # Flight 4 TOP (5 treads + 20th riser climbing WEST PARALLEL TO F-IW1 along Y=622..650", X=276.5->232.0")
+    for i in range(5):
+        tz = z_l3 + (i + 1) * riser
+        tx1 = d.MS_STAIR_LAND_X0 - i * 8.9
+        _add_box_in(f"MS_Stair_F4_Tread_{i}", tx1 - 9.9, tx1, d.MS_STAIR_Y_START, 650.0, tz - 1.5, tz, mats["ms_charcoal"], col)
+    # Top Roof Deck (+26'-0", Z=307..312") at X=208..238", Y=590..650" connecting Top Flight 4 seamlessly onto open Wing B roof plaza!
+    _add_box_in("MS_Stair_TopRoofDeck", d.MS_STAIR_X0, 238.0, 590.0, 650.0, d.Z_ROOF_BOT_IN, d.Z_ROOF_TOP_IN, mats["stucco_ivory"], col)
+    # Support posts (placed away from Step 1 entry X=208", Y=626..656" and away from INV-BAT-1F X=280.5..308.5"!)
+    for ptag, px, py, gz0, gz1 in (
+        ("SW_Corner", d.MS_STAIR_X0, d.MS_STAIR_Y_END - 2.5, zf, z_l1),
+        ("SW_LandN", d.MS_STAIR_X0, d.MS_STAIR_Y_F1, zf, z_l1),
+        ("SE_LandW", d.MS_STAIR_LAND_X0, d.MS_STAIR_Y_F1, zf, z_l2),
+        ("SE_LandSW", d.MS_STAIR_LAND_X0, d.MS_STAIR_Y_END - 2.5, zf, z_l2),
+        ("NE_LandW", d.MS_STAIR_LAND_X0, 648.0, z_l2, d.Z_ROOF_TOP_IN + 42.0),
+        ("TopDeck_NW", d.MS_STAIR_X0, 590.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 42.0),
+        ("TopDeck_SW", d.MS_STAIR_X0, 648.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 42.0),
+        ("TopDeck_Mid", 236.0, 622.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 42.0),
     ):
-        _add_box_in(f"MS_Stair_Post_{int(px)}_{int(pz_bot)}", px, px + 2.0, d.MS_STAIR_Y_F1 - 2.0, d.MS_STAIR_Y_F1, pz_bot, pz_top, mats["ms_charcoal"], col)
-    rail_dx = 70.0
-    rail_dz = z_l1 - (sz0 + 3.0 * riser)
-    rail_len = math.hypot(rail_dx, rail_dz)
-    rail_pitch = -math.atan2(rail_dz, rail_dx)
-    for rtag, r_off in (("TopRail", 35.0), ("MidRail", 18.0)):
-        rcx = 0.5 * (201.0 + 271.0)
-        rcy = d.MS_STAIR_Y_F1 - 1.0
-        rcz = 0.5 * ((sz0 + 3.0 * riser) + z_l1) + r_off
-        robj = _add_box_in(f"MS_Flight1_{rtag}", -0.5 * rail_len, 0.5 * rail_len, -1.0, 1.0, -0.9, 0.9, mats["ms_charcoal"], col)
-        robj.location = (d.in_to_m(rcx), d.in_to_m(rcy), d.in_to_m(rcz))
-        robj.rotation_euler = (0.0, rail_pitch, 0.0)
-    _add_box_in("MS_RoofGuard_WestTop", 270.0, 272.0, d.MS_STAIR_Y_START, d.MS_STAIR_Y_F1, d.Z_ROOF_TOP_IN + 40.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
-    _add_box_in("MS_RoofGuard_WestMid", 270.0, 272.0, d.MS_STAIR_Y_START, d.MS_STAIR_Y_F1, d.Z_ROOF_TOP_IN + 20.0, d.Z_ROOF_TOP_IN + 21.5, mats["ms_charcoal"], col)
-    _add_box_in("MS_RoofGuard_WestDropPostN", 270.0, 272.0, d.MS_STAIR_Y_START, d.MS_STAIR_Y_START + 2.0, d.Z_ROOF_TOP_IN, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
-    _add_box_in("MS_RoofGuard_SouthTop", 270.0, d.X_FR6_WC_WALL0, d.Y_OW1_OUT - 2.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN + 40.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
+        _add_box_in(f"MS_Post_{ptag}", px, px + 2.2, py, py + 2.2, gz0, gz1, mats["ms_charcoal"], col)
+    # Clean 42" top roof guard rails around stair well drop ONLY (keeps X=238", Y=590..622" walk-off plaza 100% OPEN!)
+    _add_box_in("MS_RoofGuard_West", d.MS_STAIR_X0, d.MS_STAIR_X0 + 2.0, 590.0, 650.0, d.Z_ROOF_TOP_IN + 40.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
+    _add_box_in("MS_RoofGuard_WestMid", d.MS_STAIR_X0, d.MS_STAIR_X0 + 2.0, 590.0, 650.0, d.Z_ROOF_TOP_IN + 20.0, d.Z_ROOF_TOP_IN + 21.5, mats["ms_charcoal"], col)
+    _add_box_in("MS_RoofGuard_F4_S", d.MS_STAIR_X0, d.MS_STAIR_LAND_X0 + 2.0, 648.0, 650.0, d.Z_ROOF_TOP_IN + 40.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
+    _add_box_in("MS_RoofGuard_F4_N", 236.0, d.MS_STAIR_X1, 622.0, 624.0, d.Z_ROOF_TOP_IN + 40.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
+    _add_box_in("MS_RoofGuard_SouthTop", d.MS_STAIR_LAND_X0, d.X_FR6_WC_WALL0, d.Y_OW1_OUT - 2.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN + 40.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
     _add_box_in("MS_RoofGuard_SouthPostE", d.X_FR6_WC_WALL0 - 2.0, d.X_FR6_WC_WALL0, d.Y_OW1_OUT - 2.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN + 14.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
-    _add_box_in("MS_RoofGuard_SouthPostW", 270.0, 272.0, d.Y_OW1_OUT - 2.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN + 14.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
+    _add_box_in("MS_RoofGuard_SouthPostW", d.MS_STAIR_LAND_X0, d.MS_STAIR_LAND_X0 + 2.0, d.Y_OW1_OUT - 2.0, d.Y_OW1_OUT, d.Z_ROOF_TOP_IN + 14.0, d.Z_ROOF_TOP_IN + 42.0, mats["ms_charcoal"], col)
 
 
 def _build_upper_chhat_utilities(mats: dict[str, bpy.types.Material], col: bpy.types.Collection) -> None:

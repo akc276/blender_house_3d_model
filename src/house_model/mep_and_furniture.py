@@ -212,53 +212,52 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _box("R9_NetMeter", 125.5, 128.0, 222.0, 232.0, zp + 56.0, zp + 68.0, mats["switch_white"], col)
     _add_switchboard("R9_EV_16A_Point", 128.0, 228.0, zp + 36.0, "X", mats, col, w=7.0, h=7.0)  # EV 3'-0"
 
-    # Outdoor Ventilated 8 kW Hybrid Solar Inverter + Battery Cabinet tucked BELOW Rear L-Turn MS-STAIR Landing (beside [F-R6] WC!)
-    # Doors face NORTH (-Y, onto Rear Terrace FUT-R2); back wall hugs blind OW1 (Y=706")!
-    cx0, cx1 = d.INV_CAB_X0, d.INV_CAB_X1  # 252..306" (54" W)
-    cy0, cy1 = d.INV_CAB_Y0, d.INV_CAB_Y1  # 680..706" (26" D)
-    cz0, cz1 = zf, d.INV_CAB_Z1            # 162..224" (62" H -> cleanly fits under 229..256.7" Flight 1 / Landing!)
-    # 1. Waterproof cemented base plinth (4"), masonry piers (4.5"), North-facing frame, Back OW1 seal & Sloped RCC Hood
+    # Outdoor Ventilated 8 kW Hybrid Solar Inverter + Battery Cabinet tucked BELOW Rear 3-Turn MS-STAIR (SE Landing 2 + Flight 3)!
+    # Doors face WEST (-X, into open under-stair bay); back wall hugs solid [F-R6] F-IW13 (X=308.5") + OW1 (Y=706")!
+    cx0, cx1 = d.INV_CAB_X0, d.INV_CAB_X1  # 280.5..308.5" (28" D)
+    cy0, cy1 = d.INV_CAB_Y0, d.INV_CAB_Y1  # 650..706" (56" W along F-IW13)
+    cz0, cz1 = zf, d.INV_CAB_Z1            # 162..224" (62" H -> 10.8"..40.8" clear beneath 234.8..264.8" Landing 2 & Flight 3!)
     _box("InvCab_Plinth", cx0, cx1, cy0, cy1, cz0, cz0 + 4.0, mats["rcc_concrete"], col)
-    _box("InvCab_Wall_West", cx0, cx0 + 4.5, cy0, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
-    _box("InvCab_Wall_East", cx1 - 4.5, cx1, cy0, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
-    _box("InvCab_Back_Seal", cx0 + 4.5, cx1 - 4.5, cy1 - 1.5, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
-    _box("InvCab_Roof_RCC", cx0 - 1.0, cx1 + 1.0, cy0 - 2.5, cy1 + 0.5, cz1 - 3.0, cz1, mats["accent_slate"], col)
+    _box("InvCab_Wall_North", cx0, cx1, cy0, cy0 + 4.5, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
+    _box("InvCab_Wall_South", cx0, cx1, cy1 - 4.5, cy1, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
+    _box("InvCab_Back_Seal", cx1 - 1.5, cx1, cy0 + 4.5, cy1 - 4.5, cz0 + 4.0, cz1 - 3.0, mats["stucco_ivory"], col)
+    _box("InvCab_Roof_RCC", cx0 - 2.5, cx1 + 0.5, cy0 - 1.0, cy1 + 1.0, cz1 - 3.0, cz1, mats["accent_slate"], col)
     # 2. Internal GI heavy-duty battery shelves
-    _box("InvCab_Shelf_Mid", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 22.0, cz0 + 23.5, mats["gi_steel"], col)
-    _box("InvCab_Shelf_Inv", cx0 + 4.5, cx1 - 4.5, cy0 + 2.0, cy1 - 1.5, cz0 + 41.0, cz0 + 42.5, mats["gi_steel"], col)
-    # 3. 8 Active Batteries + 4 Open Spare Expansion Bays (6 cols x 7.5" pitch = 45" inside 45" bay)
-    in_x0 = cx0 + 5.0
+    _box("InvCab_Shelf_Mid", cx0 + 2.0, cx1 - 1.5, cy0 + 4.5, cy1 - 4.5, cz0 + 22.0, cz0 + 23.5, mats["gi_steel"], col)
+    _box("InvCab_Shelf_Inv", cx0 + 2.0, cx1 - 1.5, cy0 + 4.5, cy1 - 4.5, cz0 + 41.0, cz0 + 42.5, mats["gi_steel"], col)
+    # 3. 8 Active Batteries + 4 Open Spare Expansion Bays (6 cols x 7.5" pitch along Y=655..700")
+    in_y0 = cy0 + 5.5
     for b_idx in range(d.INV_BATTERY_TOTAL_BAYS):
         tier = b_idx // 6
         col_i = b_idx % 6
-        bx0 = in_x0 + col_i * 7.5
-        bx1 = bx0 + 6.5
+        by0 = in_y0 + col_i * 7.5
+        by1 = by0 + 6.5
         bz0 = (cz0 + 4.2) if tier == 0 else (cz0 + 23.7)
         if b_idx < d.INV_BATTERY_ACTIVE:
-            _box(f"Solar_Battery_{b_idx+1}", bx0, bx1, cy0 + 3.0, cy1 - 2.5, bz0, bz0 + 15.5, mats["ms_charcoal"], col)
-            _box(f"Solar_Bat_Cap_{b_idx+1}", bx0 + 0.3, bx1 - 0.3, cy0 + 3.5, cy1 - 3.0, bz0 + 15.5, bz0 + 16.3, mats["fabric_accent"], col)
+            _box(f"Solar_Battery_{b_idx+1}", cx0 + 3.0, cx1 - 2.5, by0, by1, bz0, bz0 + 15.5, mats["ms_charcoal"], col)
+            _box(f"Solar_Bat_Cap_{b_idx+1}", cx0 + 3.5, cx1 - 3.0, by0 + 0.3, by1 - 0.3, bz0 + 15.5, bz0 + 16.3, mats["fabric_accent"], col)
         else:
-            _box(f"Solar_Spare_Tray_{b_idx+1}", bx0, bx1, cy0 + 3.5, cy1 - 2.5, bz0, bz0 + 1.0, mats["pipe_rwh_green"], col)
+            _box(f"Solar_Spare_Tray_{b_idx+1}", cx0 + 3.5, cx1 - 2.5, by0, by1, bz0, bz0 + 1.0, mats["pipe_rwh_green"], col)
     # 4. 8 kW Hybrid Solar Inverter + DCDB/SPD inside top ventilated bay
-    _box("FIW4_8kW_Inverter", cx0 + 6.5, cx0 + 26.5, cy1 - 10.0, cy1 - 2.0, cz0 + 43.5, cz0 + 57.5, mats["appliance_white"], col)
-    _box("FIW4_Inverter_Screen", cx0 + 12.0, cx0 + 21.0, cy1 - 10.3, cy1 - 9.8, cz0 + 48.5, cz0 + 53.5, mats["screen_black"], col)
-    _box("FIW4_DCDB_SPD", cx0 + 31.0, cx1 - 6.5, cy1 - 7.5, cy1 - 2.0, cz0 + 44.5, cz0 + 56.5, mats["ms_charcoal"], col)
-    # 5. Lockable Louvered MS Steel Front Frame, Twin Doors & Brass Padlock Facing North (-Y)
-    _box("InvCab_DoorFrame_L", cx0 + 4.5, cx0 + 6.5, cy0, cy0 + 2.0, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
-    _box("InvCab_DoorFrame_R", cx1 - 6.5, cx1 - 4.5, cy0, cy0 + 2.0, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
-    _box("InvCab_DoorFrame_B", cx0 + 4.5, cx1 - 4.5, cy0, cy0 + 2.0, cz0 + 4.0, cz0 + 6.0, mats["ms_charcoal"], col)
-    _box("InvCab_DoorFrame_T", cx0 + 4.5, cx1 - 4.5, cy0, cy0 + 2.0, cz1 - 5.0, cz1 - 3.0, mats["ms_charcoal"], col)
-    mid_x = 0.5 * (cx0 + cx1)
-    for dtag, dx0, dx1 in (("L", cx0 + 6.5, mid_x - 0.5), ("R", mid_x + 0.5, cx1 - 6.5)):
-        _box(f"InvCab_Door_{dtag}_StileO", dx0, dx0 + 2.0, cy0, cy0 + 1.5, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
-        _box(f"InvCab_Door_{dtag}_StileI", dx1 - 2.0, dx1, cy0, cy0 + 1.5, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
-        _box(f"InvCab_Door_{dtag}_BackSolid", dx0 + 2.0, dx1 - 2.0, cy0 + 0.8, cy0 + 1.4, cz0 + 6.0, cz1 - 5.0, mats["accent_slate"], col)
+    _box("FIW4_8kW_Inverter", cx1 - 10.0, cx1 - 2.0, cy0 + 6.5, cy0 + 26.5, cz0 + 43.5, cz0 + 57.5, mats["appliance_white"], col)
+    _box("FIW4_Inverter_Screen", cx1 - 10.3, cx1 - 9.8, cy0 + 12.0, cy0 + 21.0, cz0 + 48.5, cz0 + 53.5, mats["screen_black"], col)
+    _box("FIW4_DCDB_SPD", cx1 - 7.5, cx1 - 2.0, cy0 + 31.0, cy1 - 6.5, cz0 + 44.5, cz0 + 56.5, mats["ms_charcoal"], col)
+    # 5. Lockable Louvered MS Steel Front Frame, Twin Doors & Brass Padlock Facing West (-X)
+    _box("InvCab_DoorFrame_N", cx0, cx0 + 2.0, cy0 + 4.5, cy0 + 6.5, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
+    _box("InvCab_DoorFrame_S", cx0, cx0 + 2.0, cy1 - 6.5, cy1 - 4.5, cz0 + 4.0, cz1 - 3.0, mats["ms_charcoal"], col)
+    _box("InvCab_DoorFrame_B", cx0, cx0 + 2.0, cy0 + 4.5, cy1 - 4.5, cz0 + 4.0, cz0 + 6.0, mats["ms_charcoal"], col)
+    _box("InvCab_DoorFrame_T", cx0, cx0 + 2.0, cy0 + 4.5, cy1 - 4.5, cz1 - 5.0, cz1 - 3.0, mats["ms_charcoal"], col)
+    mid_y = 0.5 * (cy0 + cy1)
+    for dtag, dy0, dy1 in (("N", cy0 + 6.5, mid_y - 0.5), ("S", mid_y + 0.5, cy1 - 6.5)):
+        _box(f"InvCab_Door_{dtag}_StileO", cx0, cx0 + 1.5, dy0, dy0 + 2.0, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
+        _box(f"InvCab_Door_{dtag}_StileI", cx0, cx0 + 1.5, dy1 - 2.0, dy1, cz0 + 6.0, cz1 - 5.0, mats["ms_charcoal"], col)
+        _box(f"InvCab_Door_{dtag}_BackSolid", cx0 + 0.8, cx0 + 1.4, dy0 + 2.0, dy1 - 2.0, cz0 + 6.0, cz1 - 5.0, mats["accent_slate"], col)
         for li in range(12):
             lz = cz0 + 7.5 + li * 3.8
-            _box(f"InvCab_Louver_{dtag}_{li}", dx0 + 2.0, dx1 - 2.0, cy0 - 0.3, cy0 + 0.7, lz, lz + 1.8, mats["ms_charcoal"], col)
-    _box("InvCab_Lock_Hasp", mid_x - 2.2, mid_x + 2.2, cy0 - 1.0, cy0, cz0 + 30.0, cz0 + 34.0, mats["ss_brushed"], col)
-    _box("InvCab_Padlock_Body", mid_x - 1.4, mid_x + 1.4, cy0 - 1.8, cy0 - 0.4, cz0 + 26.5, cz0 + 29.8, mats["brass_lock"], col)
-    _box("InvCab_Padlock_Shackle", mid_x - 0.9, mid_x + 0.9, cy0 - 1.4, cy0 - 0.8, cz0 + 29.8, cz0 + 31.6, mats["ss_brushed"], col)
+            _box(f"InvCab_Louver_{dtag}_{li}", cx0 - 0.3, cx0 + 0.7, dy0 + 2.0, dy1 - 2.0, lz, lz + 1.8, mats["ms_charcoal"], col)
+    _box("InvCab_Lock_Hasp", cx0 - 1.0, cx0, mid_y - 2.2, mid_y + 2.2, cz0 + 30.0, cz0 + 34.0, mats["ss_brushed"], col)
+    _box("InvCab_Padlock_Body", cx0 - 1.8, cx0 - 0.4, mid_y - 1.4, mid_y + 1.4, cz0 + 26.5, cz0 + 29.8, mats["brass_lock"], col)
+    _box("InvCab_Padlock_Shackle", cx0 - 1.4, cx0 - 0.8, mid_y - 0.9, mid_y + 0.9, cz0 + 29.8, cz0 + 31.6, mats["ss_brushed"], col)
 
     # R10 Study: Network Rack (NVR+PoE) at (13.1'=157.2", 20.9'=250.8", Z=6'-6"=78"), Desk SB (15.4'=184.8", 10.5'=126", Z=2'-9"=33"), AC 7'-6"
     _box("R10_Network_Rack_NVR", 137.0, 152.0, 242.0, 260.0, zg + 72.0, zg + 88.0, mats["ms_charcoal"], col)
@@ -429,11 +428,11 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         (127.0, 250.0, zg_ceil - 4.0), (184.8, 250.0, zg_ceil - 4.0),
         (184.8, 115.5, zg_ceil - 4.0), (312.0, 115.5, zg_ceil - 4.0),
     ], 0.5, mats["conduit_power_red"], col)
-    # PV DC drop from Row 3 (Y=554) flush along F-IW13 masonry (X=309.5") -> Under-Stair INV-BAT-1F (100% clear of Flight 2 stairs!)
+    # PV DC drop from Row 3 (Y=554) flush along F-IW13 masonry (X=311") -> INV-BAT-1F top (X=306, Y=676)
     _add_pipe_run("Solar_DC_To_StairCab", [
         (295.0, 554.0, d.Z_ROOF_TOP_IN + 2.0), (311.0, 554.0, d.Z_ROOF_TOP_IN + 2.0),
-        (311.0, 688.0, d.Z_ROOF_TOP_IN + 2.0), (311.0, 688.0, d.Z_FF_FFL_IN + 52.0),
-        (305.0, 688.0, d.Z_FF_FFL_IN + 52.0),
+        (311.0, 676.0, d.Z_ROOF_TOP_IN + 2.0), (311.0, 676.0, d.Z_FF_FFL_IN + 52.0),
+        (305.0, 676.0, d.Z_FF_FFL_IN + 52.0),
     ], 0.55, mats["conduit_power_red"], col)
     _add_pipe_run("InvCab_AC_To_MDB", [
         (307.0, 682.0, d.Z_FF_FFL_IN + 48.0), (382.0, 682.0, d.Z_FF_FFL_IN - 2.5),
@@ -545,8 +544,19 @@ def _build_plumbing_mep(mats: dict, col: bpy.types.Collection) -> None:
 
 
 def _add_bed(name: str, cx: float, cy_or_yhead: float, z0: float, mats: dict, col: bpy.types.Collection, orient: str = "N") -> None:
-    """Queen-size bed (66\" W x 78\" L): orient='N' has headboard at Y=cy_or_yhead; orient='E' has headboard at X=cx facing West (-X)."""
+    """Queen-size bed (66\" W x 78\" L): orient='N' headboard @ Y=cy_or_yhead; 'E' @ X=cx facing West; 'W' @ X=cx facing East."""
     w, l = 66.0, 78.0
+    if orient == "W":
+        xh, cy = cx, cy_or_yhead
+        _box(f"{name}_Frame", xh, xh + l, cy - w * 0.5, cy + w * 0.5, z0 + 4.0, z0 + 13.0, mats["teak_wood"], col)
+        _box(f"{name}_Headboard", xh, xh + 3.0, cy - w * 0.5 - 1.5, cy + w * 0.5 + 1.5, z0, z0 + 40.0, mats["teak_wood"], col)
+        _box(f"{name}_Mattress", xh + 3.0, xh + l - 2.0, cy - w * 0.5 + 2.0, cy + w * 0.5 - 2.0, z0 + 13.0, z0 + 21.0, mats["fabric_bed"], col)
+        _box(f"{name}_Duvet", xh + 24.0, xh + l - 1.5, cy - w * 0.5 + 1.5, cy + w * 0.5 - 1.5, z0 + 21.0, z0 + 22.5, mats["fabric_accent"], col)
+        _box(f"{name}_PillowL", xh + 5.0, xh + 19.0, cy - 26.0, cy - 4.0, z0 + 21.0, z0 + 25.0, mats["ceramic_white"], col)
+        _box(f"{name}_PillowR", xh + 5.0, xh + 19.0, cy + 4.0, cy + 26.0, z0 + 21.0, z0 + 25.0, mats["ceramic_white"], col)
+        _box(f"{name}_SideTableL", xh + 1.0, xh + 16.0, cy - w * 0.5 - 16.0, cy - w * 0.5 - 2.0, z0, z0 + 18.0, mats["teak_wood"], col)
+        _box(f"{name}_SideTableR", xh + 1.0, xh + 16.0, cy + w * 0.5 + 2.0, cy + w * 0.5 + 16.0, z0, z0 + 18.0, mats["teak_wood"], col)
+        return
     if orient == "E":
         xh, cy = cx, cy_or_yhead
         _box(f"{name}_Frame", xh - l, xh, cy - w * 0.5, cy + w * 0.5, z0 + 4.0, z0 + 13.0, mats["teak_wood"], col)
@@ -619,10 +629,18 @@ def _build_furniture(mats: dict, col: bpy.types.Collection) -> None:
     zg = d.Z_GF_FFL_IN
     zf = d.Z_FF_FFL_IN
 
-    # Bedrooms: R4, R6 (G0) + [F-R8] Master Suite (1F)
-    _add_bed("Bed_R4", 84.0, 612.0, zg, mats, col)
-    _add_bed("Bed_R6", 313.0, 612.0, zg, mats, col)
-    _add_bed("Bed_FR8", 324.0, 459.0, zf, mats, col)
+    # Bedrooms: Private Side-Axis Beds (avoid direct head-on bed view from doors D6, D7 & F-D5) + Opposite TVs!
+    _add_bed("Bed_R4", d.X_OW4_IN, 542.0, zg, mats, col, orient="W")
+    _box("R4_TV_Console", d.X_R4_END - 12.0, d.X_R4_END, 514.0, 570.0, zg, zg + 18.0, mats["teak_wood"], col)
+    _box("R4_TV_Screen", d.X_R4_END - 2.5, d.X_R4_END - 0.5, 518.0, 566.0, zg + 28.0, zg + 56.0, mats["screen_black"], col)
+
+    _add_bed("Bed_R6", d.X_OW2_IN, 548.0, zg, mats, col, orient="E")
+    _box("R6_TV_Console", d.X_R6_START, d.X_R6_START + 12.0, 520.0, 576.0, zg, zg + 18.0, mats["teak_wood"], col)
+    _box("R6_TV_Screen", d.X_R6_START + 0.5, d.X_R6_START + 2.5, 524.0, 572.0, zg + 28.0, zg + 56.0, mats["screen_black"], col)
+
+    _add_bed("Bed_FR8", d.X_OW2_IN, 416.0, zf, mats, col, orient="E")
+    _box("FR8_TV_Console", d.X_FR8_START, d.X_FR8_START + 16.0, 390.0, 442.0, zf, zf + 22.0, mats["teak_wood"], col)
+    _box("FR8_TV_Screen", d.X_FR8_START + 18.0, d.X_FR8_START + 20.0, 394.0, 438.0, zf + 30.0, zf + 58.0, mats["screen_black"], col)
 
     # Kitchens: R7, F-R7
     _add_kitchen_fitout("Kit_R7", zg, mats, col)
@@ -659,20 +677,28 @@ def _build_furniture(mats: dict, col: bpy.types.Collection) -> None:
     _box("R8_TV_Console", 252.0, 324.0, 293.0, 310.0, zg, zg + 18.0, mats["teak_wood"], col)
     _box("R8_TV_Screen", 262.0, 314.0, 293.0, 295.0, zg + 28.0, zg + 58.0, mats["screen_black"], col)
 
-    # R10 Study: Desk, Chair & Bookshelf
+    # R10 Study: Desk, Chair, Bookshelf & Wall Screen
     _box("R10_Desk_Top", 162.0, 222.0, 152.0, 178.0, zg + 29.0, zg + 30.5, mats["teak_wood"], col)
     _box("R10_Desk_SideL", 162.0, 164.0, 152.0, 178.0, zg, zg + 29.0, mats["ms_charcoal"], col)
     _box("R10_Desk_SideR", 220.0, 222.0, 152.0, 178.0, zg, zg + 29.0, mats["ms_charcoal"], col)
     _box("R10_Chair", 182.0, 202.0, 184.0, 204.0, zg, zg + 18.0, mats["fabric_sofa"], col)
     _box("R10_ChairBack", 183.0, 201.0, 200.0, 204.0, zg + 18.0, zg + 38.0, mats["fabric_sofa"], col)
     _box("R10_Bookshelf", 216.0, 231.0, 205.0, 265.0, zg, zg + 76.0, mats["teak_wood"], col)
+    _box("R10_TV_Screen", 229.0, 231.5, 152.0, 196.0, zg + 36.0, zg + 60.0, mats["screen_black"], col)
 
-    # R11 Drawing Room: Sofa along OW2, Coffee table, Rug, TV Unit
+    # R11 Drawing Room: Sofa along OW2, Coffee table, Rug, & TV Directly Facing Sofa (on West IW11)
     _box("R11_Rug", 282.0, 368.0, 154.0, 248.0, zg, zg + 0.6, mats["rug_warm"], col)
     _box("R11_Sofa_Seat", 346.0, 383.0, 158.0, 248.0, zg, zg + 17.0, mats["fabric_sofa"], col)
     _box("R11_Sofa_Back", 374.0, 383.0, 158.0, 248.0, zg + 17.0, zg + 32.0, mats["fabric_sofa"], col)
     _box("R11_CoffeeTable", 296.0, 328.0, 178.0, 228.0, zg, zg + 16.0, mats["teak_wood"], col)
-    _box("R11_TV_Console", 282.0, 330.0, 116.0, 132.0, zg, zg + 18.0, mats["teak_wood"], col)
+    _box("R11_TV_Console", 262.0, 274.0, 170.0, 228.0, zg, zg + 18.0, mats["teak_wood"], col)
+    _box("R11_TV_Screen", 265.0, 267.0, 174.0, 224.0, zg + 28.0, zg + 58.0, mats["screen_black"], col)
+
+    # [F-L1] 1F Upper Gallery Lounge Sofa + Coffee Table + Opposite TV (clear of F-D4/F-D5/F-D8)
+    _box("FL1_Lounge_Sofa", 138.0, 168.0, 304.0, 364.0, zf, zf + 17.0, mats["fabric_sofa"], col)
+    _box("FL1_Lounge_Back", 138.0, 146.0, 304.0, 364.0, zf + 17.0, zf + 32.0, mats["fabric_sofa"], col)
+    _box("FL1_CoffeeTable", 176.0, 194.0, 320.0, 350.0, zf, zf + 16.0, mats["teak_wood"], col)
+    _box("FL1_TV_Screen", 229.0, 231.5, 372.0, 414.0, zf + 36.0, zf + 60.0, mats["screen_black"], col)
 
     # F-T1 Sunny Open Front Terrace Patio Seating (clear East zone Y=50..180")
     _box("FT1_Patio_Sofa", 280.0, 358.0, 135.0, 170.0, zf, zf + 16.0, mats["fabric_sofa"], col)
