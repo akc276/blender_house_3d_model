@@ -981,3 +981,14 @@
 - **Street `WN-1` Nozzle, `MH-1` Sewage Manhole & Exterior `OW4` Grease Trap (`pdf_sync.py` Page 1/5, `mep_and_furniture.py`, `annotations.py`):**
   - Added `_fix_page5(doc[4])` adding the dedicated `15'-0"` North Street Utility Corridor on Page 5 (`MEP 1`) with prominent **Municipal 1" Water Nozzle & Valve (`WN-1`)**, **Cast-Iron Street Sewage Manhole (`MH-1`, `Ø 2'-0"`, `IL -2'-6"`)**, synced SE `OHT-1` over `R3/[F-R6]`, and exterior `OW4`/`R9` **Grease & Water-Seal Gully Trap (`GT-1`) -> `MH-1`** (replacing the stale indoor `R8 -> IC2` kitchen waste trace).
   - Synced `WN-1` & `MH-1` icons onto `Page 1` street strip and added 3D street fixtures (`Street_Water_Nozzle_*_WN1`, `Street_Sewer_MH1_*`, `R7_Ext_GreaseTrap_GT1`) + `View 1B` callouts.
+
+---
+
+## 2026-12-13 09:44 IST — Enabled Project-Only `git push` SOP
+
+### User Directive
+- Update the Git rule for **this project only** to allow pushing along with commits (`leave global_agent_standards untouched`), and add remote `origin`.
+
+### Changes Applied
+- Updated [`.agents/AGENTS.md`](../.agents/AGENTS.md), [`.agents/project_specific/labeling_dimensions_and_git_sop.md`](./project_specific/labeling_dimensions_and_git_sop.md), and [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md) to replace `Never Push` with `git commit` + `git push` to `origin` (`project-only`).
+- Verified `gh` is signed in as `@akc276` with no existing `blender_house_3d_model` repository; awaiting user confirmation of remote URL / repo visibility to create `origin` and push `main`.

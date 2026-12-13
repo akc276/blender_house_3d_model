@@ -16,7 +16,7 @@ This repository uses a **Two-Tier Agent Customization System**:
 
 - [`.agents/project_specific/architectural_persona_and_pushback.md`](./project_specific/architectural_persona_and_pushback.md) - Holistic Architect persona, structural/cost pushback mandate, proactive improvement suggestions & ultra-concise label-first communication.
 - [`.agents/project_specific/synced_mep_and_plumbing_standards.md`](./project_specific/synced_mep_and_plumbing_standards.md) - Synced plumbing, roach-proof greywater/sewage separation, electrical + Cat6A LAN, lightning rod (`LA`), earthing (`E1..E3`), and maintainability standards.
-- [`.agents/project_specific/labeling_dimensions_and_git_sop.md`](./project_specific/labeling_dimensions_and_git_sop.md) - Color-coded labels + exact dimensions everywhere, structured `docs/` FAQ & Future Plan sync, and mandatory local `git commit` per change (never `git push`).
+- [`.agents/project_specific/labeling_dimensions_and_git_sop.md`](./project_specific/labeling_dimensions_and_git_sop.md) - Color-coded labels + exact dimensions everywhere, structured `docs/` FAQ & Future Plan sync, and mandatory `git commit` + `git push` to `origin` per change.
 
 ---
 
@@ -34,5 +34,5 @@ This repository uses a **Two-Tier Agent Customization System**:
 1. **Generic Rules Primacy:** Global agent standards in `global_agent_standards/AGENTS.md` define core agent behavior and must never be overridden by project code.
 2. **Knowledge-Graph Traversal & Living Updates Mandatory:** Before modifying any floor, wall, utility, camera, or script, check [`docs/KNOWLEDGE_GRAPH.md`](../docs/KNOWLEDGE_GRAPH.md) and update every downstream dependent sheet, legend, future plan (`FUT-*`), doc, SVG, and elevation. Whenever new rooms, beams, cameras, scripts, or dependencies are introduced, **update `docs/KNOWLEDGE_GRAPH.md` in the same change** so the graph never goes stale.
 3. **Preserve User Directives:** Never alter core user design constraints without explicit user approval first.
-4. **Commit Every Change Locally (`Never Push`):** Run `pytest` and commit every completed change locally (`git add` + `git commit`). NEVER run `git push`.
+4. **Commit & Push Every Change (`origin`):** Run `pytest`, commit every completed change (`git add` + `git commit`), and run `git push` to `origin` (never modify global `.agents/global_agent_standards/` push defaults for other projects).
 5. **No Hardcoded Absolute Paths:** Never hardcode user-specific absolute paths in version-controlled markdown or code files.

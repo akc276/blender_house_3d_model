@@ -1,4 +1,4 @@
-# Labeling, Color-Coding, Dimensions, Docs & Local Git Commit SOP
+# Labeling, Color-Coding, Dimensions, Docs & Git Commit/Push SOP
 
 ## 1. Synced Labels, Color Coding & Explicit Dimensions Everywhere
 - **Every Entity Labeled & Dimensioned:** Every room (`R1..R13`, `F-R6`, `F-R7`, `F-H1`, `F-DR`, `F-L1`), every structural wall (`OW1..OW4`, `IW1..IW12`, `F-IW...`), every door/window (`D1..D14`, `W1..W7`, `F-D*`, `F-W*`, `F-V*`), every utility pit/line (`UGWT-1`, `MH-1`, `Grease Trap`, `E1..E3`, `RWP-1..3`, `TB-L1`), and **every leg of non-rectangular (`L-shaped`) spaces** must display explicit dimensions (`ft-in` & `sq. ft.`) right on the drawing — never leave a multi-segment room unlabeled.
@@ -51,8 +51,8 @@ Maintain clean Markdown knowledge files inside `docs/` and update the PDF in loc
 
 ---
 
-## 3. Local Git Commit on Every Change (`Never Push`)
+## 3. Git Commit & Push on Every Change (`Project Only`)
 1. Run verification checks (`PYTHONPATH=src ./.venv/bin/pytest -v tests`) before committing.
 2. Stage and commit **every completed logical change** to the local `git` repository with a clear descriptive commit message.
-3. **NEVER execute `git push`** or push branches/tags to any remote.
+3. Push `main` (and tags, if any) to `origin` (`git push`) once verified (`applies to this project only; keep global_agent_standards unchanged`).
 4. Keep binary/heavy output policy clean per `.gitignore`; never hardcode user-specific `/Users/...` or `/home/...` paths inside any repo file.

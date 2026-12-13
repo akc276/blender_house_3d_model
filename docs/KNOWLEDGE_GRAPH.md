@@ -39,7 +39,7 @@ flowchart TD
     B3D --> REND["outputs/models_3d/ & outputs/renders/page12..17_*.png"]
     REND --> OUT
 
-    OUT --> VERIFY["250-DPI Zoom Audit + pytest (tests/) + git commit (local)"]
+    OUT --> VERIFY["250-DPI Zoom Audit + pytest (tests/) + git commit & push"]
 ```
 
 ---
@@ -55,7 +55,7 @@ flowchart TD
 | **Phase-2 Future Plan (`FUT-R1..11`, `FUT-BAL`)** (`Page 2`, `Roadmap`) | 1. **`Page 2` Faded Architectural Blueprint & Right Legend** (full faded CAD walls on `G0 IW1/IW5/IW8/IW10/IW11`, faded doors `FUT-D1/D2/D11/D14` + 90° arcs, faded windows `FUT-W1/W5/W6/W7`, `FUT-LT` skylight, faded furniture & exact remaining `sq. ft.` — zero openings into neighbor plots `OW1`/`OW4`)<br>2. **Verify no Active Utility Clash** (`INV-BAT-1F` clearance on `F-IW4` & Phase-2 forward shift to `F-T1 West`; `FUT-R4` clear of overhead tanks)<br>3. **`docs/FUTURE_PLAN_ROADMAP.md`** |
 | **Rooftop Item (`OHT-1`, `SWH-1`, `13x Compact PV`, `LA`, `MS-STAIR`)** (`Page 3`) | 1. **`Page 3` Built Chhat Polygon + Legend Table Rows 1–6 + Sync Note**<br>2. **Structural Load & Shadow Check** (`OHT-1` over `4`-wall WC core `G0 R3`; single `~385 sf` `19'-0"×25'-10"` `[F-R8]+[F-R6D]` PV cluster `7'-6"×3'-9"` per panel = `7.15-7.61 kWp`; `[F-R9S]` panel-free)<br>3. **`Page 11` Front Elevation** (`X` positions of `OHT-1`, `SWH-1`, `LA`, `INV-BAT-1F @ F-IW4`)<br>4. **`Page 6` / `MEP` Docs** (`LA -> E1`, `OHT-1 -> OW2`, `PV -> INV-BAT-1F @ F-IW4 -> MDB`) |
 | **Outdoor Mechanical (`INV-BAT-1F`, `LPG-1F`)** (`Page 2`) | 1. **`Page 2`** (Single scaled `5'-6"×2'-0"` hood mounted outdoors on shaded `9"` **`F-IW4`** (`[F-R8]` front exterior, West of shifted `F-D7` Slider `X=258..330"`) right below East Chhat PV for shortest DC drop; clear of `[F-R9]` stair exit & `>16'` from `LPG-1F`)<br>2. **`Page 3`** Row 4 legend note · **`Page 11`** facade · **`docs/PROJECT_FAQ.md`** · **`synced_mep_and_plumbing_standards.md`** |
-| **Any Python / Export Change** (`src/house_model/`) | 1. Re-run **`sync_pdf(...)`** -> [`outputs/plans/digitalized_floor_plan_LABELED.pdf`](../outputs/plans/digitalized_floor_plan_LABELED.pdf)<br>2. Re-run **`export_pdf_pages_svg(...)`** -> `outputs/plans/svg/page01..11_*.svg`<br>3. Visually inspect **`250-DPI` cropped zoom PNGs** via `read_file`<br>4. Run **`PYTHONPATH=src ./.venv/bin/pytest -v tests`** + update **`.agents/LOGBOOK.md`** + **local `git commit`** (`never push`) |
+| **Any Python / Export Change** (`src/house_model/`) | 1. Re-run **`sync_pdf(...)`** -> [`outputs/plans/digitalized_floor_plan_LABELED.pdf`](../outputs/plans/digitalized_floor_plan_LABELED.pdf)<br>2. Re-run **`export_pdf_pages_svg(...)`** -> `outputs/plans/svg/page01..11_*.svg`<br>3. Visually inspect **`250-DPI` cropped zoom PNGs** via `read_file`<br>4. Run **`PYTHONPATH=src ./.venv/bin/pytest -v tests`** + update **`.agents/LOGBOOK.md`** + **`git commit` & `git push`** to `origin` |
 
 ---
 
