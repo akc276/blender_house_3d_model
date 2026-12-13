@@ -230,15 +230,15 @@ SWH_H_IN = 47.0                  # 3'-11" max height above roof slab
 SWH_TILT_DEG = 32.0              # Bhiwani winter-optimized SWH collector tilt facing True South (+Y)
 
 # Compact Single-Cluster 7.15/7.61 kWp Solar PV (13 x 550/585W TOPCon, 89.7" x 44.65" / 7'-6" x 3'-9" each)
-# Clustered tightly at 12 deg True South (+Y) in ONE ~385 sf L-block over [F-R8]+[F-R6D]+[F-R6 West] (zero scatter!)
+# Clustered tightly at 8 deg True South (+Y) in ONE ~385 sf L-block over [F-R8]+[F-R6D]+[F-R6 West] so peak stays <= 4'-2" (< 4'-10" front screen!)
 PV_MOD_W_IN = 44.65              # 1134 mm (3'-8.6")
 PV_MOD_L_IN = 89.69              # 2278 mm (7'-5.7")
 SOLAR_X0 = 142.0                 # 5 Portrait cols across X=142..369.2" (19'-0" W) + 1" clamps
 SOLAR_W_IN = 227.25
-SOLAR_Y0 = 287.0                 # Bounded inside 287..596.9" (25'-10" D)
-SOLAR_D_IN = 309.9
-SOLAR_RAIL_BASE_IN = 24.0        # 2'-0" clearance at South low edge over +26'-0" roof waterproofing
-SOLAR_TILT_DEG = 12.0            # Low-wind coplanar South tilt in single dense cluster (0 inter-row gap)
+SOLAR_Y0 = 287.0                 # Bounded inside 287..600.7" (26'-2" D, peak height ~50.1" strictly below 58.5" screen parapet!)
+SOLAR_D_IN = 313.7
+SOLAR_RAIL_BASE_IN = 6.0         # 6" low-profile clearance at South edge over +26'-0" roof waterproofing
+SOLAR_TILT_DEG = 8.0             # Low-profile coplanar South tilt so North ridge (50.1") hides behind 4'-10" (58.5") screen wall!
 
 # --- 23 RCC Columns (9" x 15") ---
 COL_W_IN = 9.0

@@ -27,7 +27,7 @@ This document records all **future-ready provisions** engineered into Phase 1 (`
 
 ## 3. Roof Utility & Future Solar Expansion (`PDF Page 3`)
 - **`OHT-1 (2,500 L)` & `SWH-1 (300 LPD)`:** `OHT-1` + `LA` sit over **`[F-R6]` WC / `G0 R3` / `OW2`** (`4`-wall column stack + straight `OW2` plumbing/earthing drops); `SWH-1` (`32°` True South) sits over **`[F-R7]` Kitchen** (zero `OHT-1` shadow, feeds `R7`/`F-R7` + insulated header along `F-IW2` to `[F-R6]`).
-- **Primary `7.15/7.61 kWp` Compact East Solar PV (`13 × 550/585 Wp`, `7'-6" × 3'-9"` each, `12°` True South):** Clustered tightly in ONE `19'-0" × 25'-10"` (`~385 sq. ft.`) block over built `+26'-0"` East Chhat (`[F-R8] + [F-R6D] + [F-R6 West]`), leaving `[F-R9S]` (`104 sq. ft.`) and all Phase-2 terraces (`FUT-R1..R5`, `F-T1`) 100% unshaded & clear.
+- **Primary `7.15/7.61 kWp` Compact East Solar PV (`13 × 550/585 Wp`, `7'-6" × 3'-9"` each, `8°` True South, `6"` base):** Clustered tightly in ONE `19'-0" × 26'-2"` (`~389 sq. ft.`) block over built `+26'-0"` East Chhat (`[F-R8] + [F-R6D] + [F-R6 West]`), peaking at `4'-2"` so it stays hidden behind the `4'-10"` screen parapet while leaving `[F-R9S]` (`104 sq. ft.`) and all Phase-2 terraces (`FUT-R1..R5`, `F-T1`) 100% unshaded & clear.
 - **Reserved Future Solar Expansion:** Keep `[F-R9S]` (`+2 panels / +1.17 kW`) or build East strip only if Phase-2 + EV charging increases load.
 - **Battery Bank Growth:** `8 kW Hybrid Inverter` rack (`INV-BAT-1F` outdoors on `[F-R8]`'s shaded `9"` **`F-IW4`** wall directly under the Solar PV array) includes **8 active + 4 empty expansion trays**.
 

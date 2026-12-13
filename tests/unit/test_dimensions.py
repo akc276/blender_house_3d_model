@@ -73,12 +73,13 @@ def test_critical_overrides() -> None:
     assert (d.X_G2_END - d.X_G2_START) == d.G2_GATE_W_IN == 156.0
 
     # Override 5: G+1 roof slab at +26'-0" (12'-6" F2F), SE OHT-1 over [F-R6] WC Core (G0 R3), NW SWH-1 over [F-R7],
-    # compact 13-panel 12-deg East Solar PV cluster, MS-STAIR stacked over R9 shaft, & outdoor INV-BAT-1F on shaded F-IW4
+    # compact 13-panel 8-deg East Solar PV cluster (< 58.5" front screen parapet), MS-STAIR stacked over R9 shaft, & INV-BAT-1F on F-IW4
     assert d.Z_ROOF_TOP_IN == 312.0
     assert d.OHT_X0 >= d.X_FR6_WC_START and d.OHT_X1 <= d.X_FR6_END
     assert d.OHT_Y0 >= d.Y_FR6_END and d.OHT_Y1 <= d.Y_FR6_WC_END
     assert d.SWH_X1 < d.HOUSE_W_IN / 2.0
-    assert d.SOLAR_TILT_DEG == 12.0
+    assert d.SOLAR_TILT_DEG == 8.0
+    assert d.SOLAR_RAIL_BASE_IN == 6.0
     assert d.SWH_TILT_DEG == 32.0
     assert d.PV_MOD_W_IN == 44.65 and d.PV_MOD_L_IN == 89.69
     assert d.MS_STAIR_X0 == d.X_FR9_START == 14.0 and d.MS_STAIR_X1 == 98.0

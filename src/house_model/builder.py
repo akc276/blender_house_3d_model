@@ -1180,13 +1180,13 @@ def _build_upper_chhat_utilities(mats: dict[str, bpy.types.Material], col: bpy.t
             segments=12,
         )
 
-    # 4. Compact Single-Cluster 13-Panel Solar PV Array (7.15/7.61 kWp @ 12 deg True South +Y coplanar plane!)
+    # 4. Compact Single-Cluster 13-Panel Solar PV Array (7.15/7.61 kWp @ 8 deg True South +Y coplanar plane!)
     # Standard Indian 550W/585W TOPCon: 89.7" x 44.65" (7'-6" x 3'-9") -> ONE dense East Chhat cluster over [F-R8]+[F-R6D]+[F-R6 West]!
-    tilt_rad = math.radians(d.SOLAR_TILT_DEG)  # 12 deg gentle coplanar slope
+    tilt_rad = math.radians(d.SOLAR_TILT_DEG)  # 8 deg low-profile coplanar slope
     pw = d.PV_MOD_W_IN   # 44.65"
     pl = d.PV_MOD_L_IN   # 89.69"
-    # Continuous sloped plane anchored at South edge Y=596.9" -> Z = z_roof + 24" (rising gently Northward to ~88" at Y=287")
-    y_plane_s = 596.9
+    # Continuous sloped plane anchored at South edge Y=600.7" -> Z = z_roof + 6" (max ridge ~50.1" strictly below 58.5" screen parapet!)
+    y_plane_s = 600.7
     z_plane_s = z_roof + d.SOLAR_RAIL_BASE_IN
 
     def _plane_z(yc: float) -> float:

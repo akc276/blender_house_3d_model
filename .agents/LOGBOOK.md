@@ -955,3 +955,14 @@
 - **Rebuilt Exports & Docs (`outputs/`, `cad_export.py`, `pdf_sync.py`, `tests/unit/test_dimensions.py`, `README.md`, `docs/KNOWLEDGE_GRAPH.md`):**
   - Exported `.blend` (`page11-17_digitalized_house_3d_model.blend`, `page11-17_house_3d_model.blend`), `.fbx`, `.glb`, all `11` Cycles Metal renders (`page12..17_*.png`), multi-sheet `DXF` (`page01-03_floor_and_roof_plans.dxf`), `22`-page `digitalized_floor_plan_LABELED.pdf`, and `page01..11_*.svg`.
   - Updated `test_critical_overrides` to assert frozen `1F`/Chhat specs; verified `7 passed` in `pytest`.
+
+---
+
+## 2026-12-13 09:16 IST — Lowered East Chhat Solar PV Below `4'-10"` Front Screen Parapet (`8° S`, `6"` Base)
+
+### User Directive
+- Reduce height of the `13`-panel East Chhat Solar PV array so it hides completely behind the `4'-10"` (`58.5"`) front screen parapet.
+
+### Changes Applied
+- **`src/house_model/dimensions.py` & `src/house_model/builder.py`:** Lowered `SOLAR_RAIL_BASE_IN` (`24.0"` -> `6.0"`) and `SOLAR_TILT_DEG` (`12.0°` -> `8.0°`), bringing the North array ridge to `50.1"` (`4'-2.1"`, `+30'-2.1"`) — strictly `8.4"` below `Roof_Parapet_FrontCap_Master` (`58.5"`).
+- **Synced Exports & Docs:** Updated projected footprints (`88.82"×44.65"`, `SOLAR_D_IN = 313.7"`), `cad_export.py` Sheet 3 DXF, `pdf_sync.py` (Pages `03/11/12/13/14`), `annotations.py` (`Tag_SolarCompact`, `Rear_SolarCompact`, `Tag_SWH1`), `tests/unit/test_dimensions.py`, `docs/PROJECT_FAQ.md`, `docs/FUTURE_PLAN_ROADMAP.md`, and `README.md`; rebuilt `.blend`/`.fbx`/`.glb`/`.dxf`/`PDF`/`SVGs` and visually verified zero PV protrusion in `View 1A/B` and tucked profile in `View 2A/B` & `View 3A/B`.

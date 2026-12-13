@@ -146,8 +146,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
     # 2. Front Elevation / Rooftop / Garden Callout Tags (cleanly staggered so zero overlap)
     front_tags = [
         ("Tag_OHT1", "OHT-1 (2,500 L SE [F-R6] WC)", (350.0, 628.0, 418.0), (90.0, 0.0, 0.0), 7.0, red),
-        ("Tag_SWH1", "SWH-1 (300 LPD, 32 deg S)", (66.0, 382.0, 382.0), (90.0, 0.0, 0.0), 6.5, navy),
-        ("Tag_SolarCompact", "7.15/7.61 kWp COMPACT SOLAR (13x @ 12 deg S)", (268.0, 290.0, 416.0), (90.0, 0.0, 0.0), 6.2, navy),
+        ("Tag_SWH1", "SWH-1 (300 LPD, 32 deg S)", (66.0, 382.0, 392.0), (90.0, 0.0, 0.0), 6.5, navy),
+        ("Tag_SolarCompact", "4'-10\" SCREEN HIDES 7.15/7.61 kWp SOLAR (8 deg S)", (292.0, 276.0, 382.0), (90.0, 0.0, 0.0), 5.8, navy),
         ("Tag_InvBat", "INV-BAT-1F (@ SHADED F-IW4)", (218.0, 252.0, 250.0), (90.0, 0.0, 0.0), 5.4, red),
         ("Tag_FD7", "[F-R8] SUITE + F-D7 6'-0\" SLIDER", (292.0, 272.0, 282.0), (90.0, 0.0, 0.0), 5.6, navy),
         ("Tag_FR9S", "[F-R9S] STORE + [F-R9] + LPG-1F", (68.0, 102.0, 286.0), (90.0, 0.0, 0.0), 5.6, navy),
@@ -189,7 +189,7 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Rear_FW2", "F-W2 + OPEN REAR TERRACE (FUT-R1..R5)", (122.0, 476.0, 246.0), (90.0, 0.0, 180.0), 6.2, navy),
         ("Rear_OHT1", "OHT-1 (2,500 L SE [F-R6] WC) + LA", (350.0, 712.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
         ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg S ON [F-R7])", (66.0, 464.0, 384.0), (90.0, 0.0, 180.0), 6.3, navy),
-        ("Rear_SolarCompact", "7.15/7.61 kWp EAST CLUSTER (13x, 12 deg S)", (265.0, 606.0, 372.0), (90.0, 0.0, 180.0), 6.2, red),
+        ("Rear_SolarCompact", "7.15/7.61 kWp EAST CLUSTER (13x @ 8 deg S, <=4'-2\" H)", (265.0, 606.0, 366.0), (90.0, 0.0, 180.0), 6.0, red),
         ("Rear_FR6_Core", "[F-R6] WC CORE (OVER G0 R3)", (352.0, 712.0, 232.0), (90.0, 0.0, 180.0), 5.6, red),
         ("Rear_Compost", "COMPOST 3'x3' & VEG BEDS 1-2", (510.0, 635.0, 48.0), (90.0, 0.0, 180.0), 6.8, navy),
     ]

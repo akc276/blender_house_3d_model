@@ -873,40 +873,39 @@ def _fix_page3(page: pymupdf.Page) -> None:
 
     # 4) SINGLE CONGESTED EAST CHHAT SOLAR CLUSTER (ZERO SPREAD ONTO [F-L1] / [F-ST]!)
     # Real Indian 550W / 585W TOPCon 144-cell module: 2278 x 1134 mm = 89.7" x 44.65" (7'-6" x 3'-9", 27.8 sq. ft. each)
-    # Mounted coplanar @ 12 deg True South (+Y) with 1" mid-clamp gaps -> projected footprint 87.7" x 44.65" (Portrait) / 89.7" x 43.7" (Landscape P13)
-    # Allocated Array Block: 19'-0" W x 25'-10" L (~385 sq. ft. rack inside 483 sq. ft. East Chhat slab [F-H1]+[F-DR]+[F-R6 West])
-    # Dashed magenta/blue bounding zone around the single array setup space
+    # Mounted coplanar @ 8 deg True South (+Y) with 1" mid-clamp gaps so max ridge (4'-2") hides behind 4'-10" front screen wall
+    # Projected footprint 88.8" x 44.65" (Portrait) / 89.7" x 44.2" (Landscape P13) in 19'-0" x 26'-2" (~389 sf rack)
     setup_poly = [
         pymupdf.Point(px3(139.0), py3(285.0)),
         pymupdf.Point(px3(373.0), py3(285.0)),
-        pymupdf.Point(px3(373.0), py3(466.0)),
-        pymupdf.Point(px3(326.0), py3(466.0)),
-        pymupdf.Point(px3(326.0), py3(600.0)),
-        pymupdf.Point(px3(231.0), py3(600.0)),
-        pymupdf.Point(px3(231.0), py3(466.0)),
-        pymupdf.Point(px3(139.0), py3(466.0)),
+        pymupdf.Point(px3(373.0), py3(468.0)),
+        pymupdf.Point(px3(326.0), py3(468.0)),
+        pymupdf.Point(px3(326.0), py3(603.0)),
+        pymupdf.Point(px3(231.0), py3(603.0)),
+        pymupdf.Point(px3(231.0), py3(468.0)),
+        pymupdf.Point(px3(139.0), py3(468.0)),
         pymupdf.Point(px3(139.0), py3(285.0)),
     ]
     page.draw_polyline(setup_poly, color=RED_DARK, width=1.1, dashes="[4 2]")
 
     pv_specs = [
-        # Row 1 (North edge over [F-H1]+Gallery, Y=287..374.7): 5 Portrait cols edge-to-edge (1" clamps)
-        (1, 142.0, 287.0, 44.65, 87.73),
-        (2, 187.65, 287.0, 44.65, 87.73),
-        (3, 233.3, 287.0, 44.65, 87.73),
-        (4, 278.95, 287.0, 44.65, 87.73),
-        (5, 324.6, 287.0, 44.65, 87.73),
-        # Row 2 (Mid over [F-H1]+Gallery, Y=375.7..463.5): 5 Portrait cols edge-to-edge
-        (6, 142.0, 375.73, 44.65, 87.73),
-        (7, 187.65, 375.73, 44.65, 87.73),
-        (8, 233.3, 375.73, 44.65, 87.73),
-        (9, 278.95, 375.73, 44.65, 87.73),
-        (10, 324.6, 375.73, 44.65, 87.73),
-        # Row 3 (Over [F-DR] West, clear West of OHT-1, Y=464.5..552.2): 2 Portrait cols
-        (11, 233.3, 464.46, 44.65, 87.73),
-        (12, 278.95, 464.46, 44.65, 87.73),
-        # Row 4 (Over [F-R6] Bath West, Y=553.2..596.9): 1 Landscape panel (single cluster tail)
-        (13, 233.3, 553.2, 89.69, 43.7),
+        # Row 1 (North edge over [F-R8]+Gallery, Y=287..375.8): 5 Portrait cols edge-to-edge (1" clamps)
+        (1, 142.0, 287.0, 44.65, 88.82),
+        (2, 187.65, 287.0, 44.65, 88.82),
+        (3, 233.3, 287.0, 44.65, 88.82),
+        (4, 278.95, 287.0, 44.65, 88.82),
+        (5, 324.6, 287.0, 44.65, 88.82),
+        # Row 2 (Mid over [F-R8]+Gallery, Y=376.8..465.6): 5 Portrait cols edge-to-edge
+        (6, 142.0, 376.82, 44.65, 88.82),
+        (7, 187.65, 376.82, 44.65, 88.82),
+        (8, 233.3, 376.82, 44.65, 88.82),
+        (9, 278.95, 376.82, 44.65, 88.82),
+        (10, 324.6, 376.82, 44.65, 88.82),
+        # Row 3 (Over [F-R6D] West, clear West of OHT-1, Y=466.6..555.5): 2 Portrait cols
+        (11, 233.3, 466.64, 44.65, 88.82),
+        (12, 278.95, 466.64, 44.65, 88.82),
+        # Row 4 (Over [F-R6] Bath West, Y=556.5..600.7): 1 Landscape panel (single cluster tail)
+        (13, 233.3, 556.46, 89.69, 44.21),
     ]
     for pnum, px0_in, ry0, pw, pd in pv_specs:
         pr = pymupdf.Rect(px3(px0_in), py3(ry0 + pd), px3(px0_in + pw), py3(ry0))
@@ -997,7 +996,7 @@ def _fix_page3(page: pymupdf.Page) -> None:
     page.insert_text(pymupdf.Point(242.7, 1355.5), "(+2 panels / +1.17 kW)", fontname="helv", fontsize=7.1, color=DARK_SLATE)
     page.insert_textbox(
         pymupdf.Rect(388.0, 1061.0, 785.0, 1085.0),
-        "13 Panels (7'-6\"×3'-9\" / 2278×1134mm) = 7.15 kWp (@550W) or 7.61 kWp (@585W TOPCon); packed 12°S in ONE ~385 sf [F-R8]+[F-R6D] block (19'-0\"×25'-10\").",
+        "13 Panels (7'-6\"×3'-9\" / 2278×1134mm) = 7.15 kWp (@550W) or 7.61 kWp (@585W TOPCon); packed 8°S (max 4'-2\" H, 6\" base) behind 4'-10\" screen wall.",
         fontname="helv",
         fontsize=6.7,
         color=SLATE_TEXT,
@@ -1439,7 +1438,7 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
     page.draw_line(pymupdf.Point(px(0.1), py(29.2)), pymupdf.Point(px(33.15), py(29.2)), color=ASPHALT, width=1.1)
     page.insert_textbox(
         pymupdf.Rect(px(0.5), py(30.4), px(32.8), py(26.3)),
-        "4'-10\" FRONT SCREEN PARAPET (+30'-10\")\nScreens 7.15/7.61 kWp Compact East Solar Array (13×550/585W, 12° South)",
+        "4'-10\" FRONT SCREEN PARAPET (+30'-10\")\nHides 7.15/7.61 kWp Compact East Solar Array (13×550/585W, 8° South, max +30'-2\")",
         fontname="hebo",
         fontsize=6.2,
         color=BLUE_HDR,
@@ -1554,7 +1553,7 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
         ("Ground Floor (12'-6\" F2F)", "+1'-0\" to +13'-6\" (10'-0\" POP)", "12'-1\" soffit (25\" HVAC/services plenum); R5 open alcoves to R8 -> wide 4'-0\" D5; R6 D7 (3'-0\") + 6'-6\" Alm_R6."),
         ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-R9 + F-R9S (9'-6\"×6'-6\"); F-R8 w/ F-D7 6'-0\" slider; F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing."),
         ("OHT-1 (Right SE) & SWH-1 (Left)", "+26'-0\" to +33'-10\" Top", "OHT-1 (2,500 L) + LA (-> E1) stacked over [F-R6] WC/G0 R3/OW2; SWH-1 (300L, 32°S) over [F-R7]."),
-        ("7.15/7.61 kWp Solar + Screen", "+26'-0\" to +30'-10\" Parapet", "13×(7'-6\"×3'-9\" / 550-585W) packed in 1 ~385 sf [F-R8]+[F-R6D] cluster (12°S); screened behind 4'-10\" parapet."),
+        ("7.15/7.61 kWp Solar + Screen", "+26'-0\" to +30'-10\" Parapet", "13×(7'-6\"×3'-9\" / 550-585W) packed in 1 East Chhat cluster (8°S, max +30'-2\"); 100% hidden behind 4'-10\" parapet."),
         ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-IW4)", "MS-STAIR stacked over R9 shaft in [F-R9]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) on shaded exterior F-IW4 right below PV!"),
     ]
     for idx, (c1, c2, c3) in enumerate(rows):
@@ -1681,10 +1680,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "Cycles Photorealistic 3D Model (Clean + Contractor-Labeled)  |  Bhiwani 28.8°N North Front  |  +26'-0\" G+1 Roof",
         "VIEW 1A (CLEAN) - G+1 NORTH FRONT ELEVATION (G1 & G2 13'-0\" GATES | [F-R9S]+[F-R8] | 4'-10\" SCREEN PARAPET)",
         rdir / "page12_view1a_front_elevation.png",
-        "Clean street-level view looking South (+Y): G1 (13'-0\"×7'-0\" pillar-free) & G2 (13'-0\"×6'-0\") gates with flared bullnose turning ramps; flat +1'-0\" GF; [F-R9S] Store ([LPG-1F] + F-V3); [F-R8] Master Suite w/ F-D7 6'-0\" slider & INV-BAT-1F on shaded F-IW4; 3'-6\" Teak/WPC F-P3 railing; and 4'-10\" grooved screen parapet + elevated 12° East solar PV canopy.",
+        "Clean street-level view looking South (+Y): G1 (13'-0\"×7'-0\" pillar-free) & G2 (13'-0\"×6'-0\") gates with flared bullnose turning ramps; flat +1'-0\" GF; [F-R9S] Store ([LPG-1F] + F-V3); [F-R8] Master Suite w/ F-D7 6'-0\" slider & INV-BAT-1F on shaded F-IW4; 3'-6\" Teak/WPC F-P3 railing; and 4'-10\" grooved screen parapet completely hiding the 8° East solar PV array.",
         "VIEW 1B (LABELED) - CONTRACTOR DIMENSIONED FRONT ELEVATION (+13'-6\" 1F | +26'-0\" ROOF | 12'-6\" F2F)",
         rdir / "page12_view1b_front_elevation_labeled.png",
-        "Annotated contractor handoff render showing 60'-0\" plot (33'-3\" house + 26'-9\" garden), +13'-6\" 1F & +26'-0\" roof datums (12'-6\" F2F), [F-R9S] Store + INV-BAT-1F @ F-IW4, [F-R8] + F-D7 6'-0\" slider, OHT-1 on SE [F-R6] WC, SWH-1 on NW [F-R7], 13-panel compact East solar cluster, and closed dead-end street at X=60'-0\".",
+        "Annotated contractor handoff render showing 60'-0\" plot (33'-3\" house + 26'-9\" garden), +13'-6\" 1F & +26'-0\" roof datums (12'-6\" F2F), [F-R9S] Store + INV-BAT-1F @ F-IW4, [F-R8] + F-D7 6'-0\" slider, OHT-1 on SE [F-R6] WC, SWH-1 on NW [F-R7], 13-panel compact East solar hidden behind 4'-10\" screen parapet, and closed dead-end street at X=60'-0\".",
     )
 
     _draw_two_render_page(
@@ -1693,10 +1692,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "East OW2 Facade, Flat Zero-Step D8 Exit, Garden Room Exhausts & Kitchen Garden  |  Cycles 3D Model (Clean + Labeled)",
         "VIEW 2A (CLEAN) - EAST OW2 ELEVATION, ZERO-STEP D8 EXIT, [F-R8]/[F-R6], OHT-1 SE & 13'-0\" G2 GATE",
         rdir / "page13_view2a_east_garden.png",
-        "Elevated North-East perspective showcasing 26'-9\"×60'-0\" Kitchen Garden (13'-0\" G2 gate, 4 veg beds, 10'×10' pergola, 6 root-safe fruit trees), zero-step D8 exit, OW2 room exhausts (R3/R6/R7/R8/R11/R13 & [F-R6]/[F-R8]), green RWH pipes, [F-R8] F-W4, SE OHT-1 over [F-R6] WC, and compact East PV cluster.",
+        "Elevated North-East perspective showcasing 26'-9\"×60'-0\" Kitchen Garden (13'-0\" G2 gate, 4 veg beds, 10'×10' pergola, 6 root-safe fruit trees), zero-step D8 exit, OW2 room exhausts (R3/R6/R7/R8/R11/R13 & [F-R6]/[F-R8]), green RWH pipes, [F-R8] F-W4, SE OHT-1 over [F-R6] WC, and low-profile 8° East PV cluster.",
         "VIEW 2B (LABELED) - CONTRACTOR DIMENSIONED EAST & KITCHEN GARDEN PERSPECTIVE",
         rdir / "page13_view2b_east_garden_labeled.png",
-        "Contractor-labeled view marking 26'-9\" garden width, G1/G2 13'-0\" gates, 33'-3\" house width, F-P3 railing, [F-R8] Master Suite + F-D7 slider, INV-BAT-1F @ F-IW4, 7.15/7.61 kWp compact East solar pergola above 4'-10\" screen parapet, SE OHT-1 (2,500 L curved roof), NW SWH-1, and RWH pit/exhaust.",
+        "Contractor-labeled view marking 26'-9\" garden width, G1/G2 13'-0\" gates, 33'-3\" house width, F-P3 railing, [F-R8] Master Suite + F-D7 slider, INV-BAT-1F @ F-IW4, 7.15/7.61 kWp compact East solar (max 4'-2\" H) tucked behind 4'-10\" screen parapet, SE OHT-1 (2,500 L curved roof), NW SWH-1, and RWH pit/exhaust.",
     )
 
     _draw_two_render_page(
@@ -1705,10 +1704,10 @@ def sync_pdf(pdf_path: str | Path, renders_dir: str | Path) -> dict[str, int]:
         "Blind Neighbor OW1 Wall, SE OHT-1 + LA Over [F-R6] WC Core, NW SWH-1 & 13-Panel Compact Solar  |  Clean + Labeled",
         "VIEW 3A (CLEAN) - REAR OW1, OPEN REAR TERRACE (FUT-R1..R5), SE OHT-1, NW SWH-1 & COMPACT EAST PV",
         rdir / "page14_view3a_rear_northeast.png",
-        "Rear perspective showing blind OW1 boundary wall (zero neighbor openings), Open Rear Terrace @ +13'-6\" (FUT-R1..R5), SE [F-R6] WC wet core stacked over G0 R3 with curved OHT-1 (2,500 L) + LA spike on top, NW SWH-1 over [F-R7], and 13×(7'-6\"×3'-9\") compact East PV panels (12° S) with zero overhang.",
+        "Rear perspective showing blind OW1 boundary wall (zero neighbor openings), Open Rear Terrace @ +13'-6\" (FUT-R1..R5), SE [F-R6] WC wet core stacked over G0 R3 with curved OHT-1 (2,500 L) + LA spike on top, NW SWH-1 over [F-R7], and 13×(7'-6\"×3'-9\") compact low-profile East PV panels (8° S) with zero overhang.",
         "VIEW 3B (LABELED) - CONTRACTOR DIMENSIONED REAR, COMPACT EAST SOLAR & SE OHT-1 CORE",
         rdir / "page14_view3b_rear_northeast_labeled.png",
-        "Annotated rear view highlighting blind OW1 rule, Open Rear Terrace F-W2 opening, 7.15/7.61 kWp East Chhat solar cluster (13×, 12° South in ~385 sf), NW SWH-1 (300 LPD, 32° S on [F-R7]), SE OHT-1 (2,500 L + LA -> OW2 -> E1) over [F-R6] WC Core (G0 R3), and compost/veg beds.",
+        "Annotated rear view highlighting blind OW1 rule, Open Rear Terrace F-W2 opening, 7.15/7.61 kWp East Chhat solar cluster (13×, 8° South, max 4'-2\" H behind 4'-10\" parapet), NW SWH-1 (300 LPD, 32° S on [F-R7]), SE OHT-1 (2,500 L + LA -> OW2 -> E1) over [F-R6] WC Core (G0 R3), and compost/veg beds.",
     )
 
     _draw_two_render_page(

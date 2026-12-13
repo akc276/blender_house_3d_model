@@ -280,8 +280,8 @@ def export_dxf(output_path: str | Path) -> Path:
     msp.add_text("OHT-1 2500L (SE [F-R6])", height=5.5, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.OHT_X0 + 2.0, d.OHT_Y0 + 28.0))
     _add_rect(msp, ox3 + d.SWH_X0, d.SWH_Y0, ox3 + d.SWH_X1, d.SWH_Y1, "A-ROOF-UTIL")
     msp.add_text("SWH-1 300L (32D S, [F-R7])", height=5.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3 + d.SWH_X0 + 4.0, d.SWH_Y0 + 28.0))
-    # Compact 13-panel East Chhat Solar PV cluster (7'-6" x 3'-9" each)
-    pw, pd_p = d.PV_MOD_W_IN, 87.73
+    # Compact 13-panel East Chhat Solar PV cluster (7'-6" x 3'-9" each, 8 deg S low-profile)
+    pw, pd_p = d.PV_MOD_W_IN, 88.82
     for r_y in (287.0, 287.0 + pd_p + 1.0):
         for c in range(5):
             px0 = ox3 + 142.0 + c * (pw + 1.0)
@@ -289,8 +289,8 @@ def export_dxf(output_path: str | Path) -> Path:
     for c in range(2):
         px0 = ox3 + 233.3 + c * (pw + 1.0)
         _add_rect(msp, px0, 287.0 + 2.0 * (pd_p + 1.0), px0 + pw, 287.0 + 2.0 * (pd_p + 1.0) + pd_p, "A-SOLAR-PV")
-    _add_rect(msp, ox3 + 233.3, 553.2, ox3 + 233.3 + d.PV_MOD_L_IN, 596.9, "A-SOLAR-PV")
-    msp.add_text("13x (7'-6\"x3'-9\") COMPACT EAST PV CLUSTER (~385 SF, 7.15/7.61 kWp @ 12D S)", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -80.0))
+    _add_rect(msp, ox3 + 233.3, 556.5, ox3 + 233.3 + d.PV_MOD_L_IN, 600.7, "A-SOLAR-PV")
+    msp.add_text("13x (7'-6\"x3'-9\") COMPACT EAST PV CLUSTER (~385 SF, 7.15/7.61 kWp @ 8D S <=4'-2\" H)", height=6.0, dxfattribs={"layer": "A-ANNO-TEXT"}).set_placement((ox3, -80.0))
 
     doc.saveas(out)
     return out
