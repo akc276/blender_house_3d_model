@@ -192,7 +192,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Rear_OHT1", "OHT-1 (2,500 L SE [F-R6] WC) + LA", (350.0, 712.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
         ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg S ON [F-R7])", (66.0, 464.0, 384.0), (90.0, 0.0, 180.0), 6.3, navy),
         ("Rear_SolarCompact", "7.15/7.61 kWp EAST CLUSTER (13x @ 8 deg S, <=4'-2\" H)", (265.0, 606.0, 366.0), (90.0, 0.0, 180.0), 6.0, red),
-        ("Rear_FR6_Core", "MS-STAIR + INV-BAT-1F (@ [F-R6] WC)", (288.0, 712.0, 248.0), (90.0, 0.0, 180.0), 5.6, red),
+        ("Rear_FR6_Core", "OPEN MS-STAIR (+13'-6\"->+26') + INV-BAT-1F", (288.0, 712.0, 248.0), (90.0, 0.0, 180.0), 5.6, red),
+        ("Roof_FR9_Sunroof", "R9->1F STAIR SUNROOF (SARIYA + GLASS)", (56.0, 290.0, 332.0), (90.0, 0.0, 0.0), 5.0, navy),
         ("Rear_Compost", "COMPOST 3'x3' & VEG BEDS 1-2", (510.0, 635.0, 48.0), (90.0, 0.0, 180.0), 6.8, navy),
     ]
     for name, txt, loc, rot, sz, mat in rear_tags:
@@ -207,7 +208,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Drv_D9", "D9 DOOR TO R8", (124.0, 310.0, 96.0), (90.0, 0.0, -90.0), 3.4, navy),
         ("Drv_W5", "W5 (4'-0\")", (124.0, 165.0, 104.0), (90.0, 0.0, -90.0), 4.0, navy),
         ("Drv_Stair", "3-TURN STAIR (17'-8\" CAR)", (52.0, 222.0, 34.0), (90.0, 0.0, 0.0), 4.0, red),
-        ("Ter_FR9S", "[F-R9S] STORE + LPG-1F + F-V3", (96.0, 104.0, 272.0), (90.0, 0.0, 15.0), 4.6, red),
+        ("Ter_FR9S", "[F-R9S] STORE + F-V3", (112.0, 104.0, 272.0), (90.0, 0.0, 15.0), 4.4, red),
+        ("Ter_LPG_Cab", "LPG-1F CABINET -> [F-R7]", (66.0, 104.5, 202.0), (90.0, 0.0, 15.0), 3.6, navy),
         ("Ter_FW1B", "[F-R9] STAIRS + F-W1B", (134.0, 210.0, 248.0), (90.0, 0.0, 75.0), 4.2, navy),
         ("Ter_FD11", "F-D11 (3' TO F-T1/FUT-R10)", (168.0, 220.0, 276.0), (90.0, 0.0, 0.0), 3.6, red),
         ("Ter_InvBat", "CLEAR N-SHADED F-IW4 WALL", (224.0, 254.0, 246.0), (90.0, 0.0, 0.0), 4.0, navy),
