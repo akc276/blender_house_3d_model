@@ -998,3 +998,19 @@
 ## 2026-12-13 09:46 IST — Tracked & Pushed `outputs/renders/page12..17_*.png`
 
 - Removed `outputs/renders/` from `.gitignore`, updated `labeling_dimensions_and_git_sop.md`, verified `pytest`, committed all `11` Cycles renders (`34 MB` total), and pushed `main` to `origin`.
+
+---
+
+## 2026-12-13 10:52 IST — Added `OTS-R2` Open Roof (`Sariya Mesh + E-W Pull-Slider`), `WM-R2` Chhajja & Relocated `2`-Turn `MS-STAIR` + Under-Stair `INV-BAT-1F` Beside `[F-R6]` WC
+
+### User Directives
+- Keep open roof (`OTS-R2`) over `R2 Back Lobby` with `12mm` MS `sariya` safety mesh, horizontal length-wise (`E-W`) sliding cover operable from `G0 R2` below, and a protective chhajja for the `R2` Washing Machine (`WM-R2`).
+- Move ONLY the `1F -> +26'-0" Roof` (`MS-STAIR`) 2-turn U-turn stairs beside `[F-R6]` Washroom (`over R2 East`) and keep `8 kW INV-BAT-1F` cabinet tucked below the stairs (`keeping R9 G0->1F 3-turn stairs unchanged`).
+
+### Changes Applied
+- **`dimensions.py` & `builder.py`:**
+  - Cut `OTS-R2` (`7'-4"×4'-0"`, `X=138..226"`, `Y=642..690"`) cleanly inside columns `C17–C18–C22–C21` over `D5 (4'-0")`; built `6"` waterproof curb, `12mm` MS `sariya` grid, `15'-0"` E-W tracks (`X=48..228"`), frosted horizontal pull-slider + SS pull-rod reaching `G0 R2`, and `3'-8"×3'-2"` `R2_WM_Chajja` over SE `R2_WashingMachine` (`X=240..264", Y=680..704"`).
+  - Relocated `2`-turn `MS-STAIR` (`X=241..308.5", Y=622..706"`) beside `[F-R6]` WC Core (`[F-R9]` `+26'-0"` roof restored solid & leak-free; `Wing A` Chhat extended West cleanly to `X=232"`).
+- **`mep_and_furniture.py`, `annotations.py`, `cad_export.py`, `pdf_sync.py`, `tests/` & `docs/`:**
+  - Tucked ventilated `8 kW INV-BAT-1F` cabinet (`X=241..307", Y=678..706", Z=162..226"`) beneath the `228.6"` `MS-STAIR` mid-landing with `~9 ft` Solar DC drop down `F-IW13` and cleared `F-IW4`.
+  - Updated live open Blender GUI via MCP (`execute_blender_code`), regenerated `.blend`/`.fbx`/`.glb`/`.dxf`/`PDF Pages 1..17`/`SVGs`, verified `7/7` `pytest`, committed & pushed to `origin/main`.

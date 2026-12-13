@@ -199,22 +199,31 @@ Y_FR9_DIV_Y0 = 193.0             # F-IW12 9" / 4.5" divider (F-D10 2'-6" @ X=82.
 Y_FR9_DIV_Y1 = 202.0
 Y_FR9_END = 325.0
 
-# Stairwell cutout & Enclosed MS-STAIR directly over R9 3-Turn Stair Shaft (X=14..98", Y=256..324")
+# Stairwell cutout for R9 3-Turn Driveway Stair Shaft (X=14..98", Y=256..324" — stops cleanly at 1F!)
 FT1_CUT_X0 = 14.0
 FT1_CUT_X1 = 98.0
 FT1_CUT_Y0 = 256.0
 FT1_CUT_Y1 = 324.0
-MS_STAIR_X0 = 14.0
-MS_STAIR_X1 = 98.0
-MS_STAIR_Y_START = 256.0
-MS_STAIR_Y_END = 324.0
 
-# Ventilated Outdoor 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) on Cool North-Shaded 9" F-IW4!
-INV_CAB_X0 = 186.0               # Clear East of [F-R9] Pocket (185") and 6" West of F-D7 Slider (258")
-INV_CAB_X1 = 252.0               # 66" (5'-6") W
-INV_CAB_Y0 = 259.0               # 24" (2'-0") D outdoors on F-T1 facing North (-Y)
-INV_CAB_Y1 = 283.0               # Flush against F-IW4 9" masonry wall directly below East Chhat PV array!
-INV_CAB_Z1 = Z_FF_FFL_IN + 78.0  # 240" (6'-6" H ventilated cabinet w/ RCC rain hood)
+# OTS-R2: Open-to-Sky Lightwell over G0 R2 Back Lobby (X=138..226", Y=642..690" = 7'-4" x 4'-0", inside C17-C18-C22-C21!)
+# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks West over X=50..138")
+OTS_X0 = 138.0
+OTS_X1 = 226.0
+OTS_Y0 = 642.0
+OTS_Y1 = 690.0
+
+# 2-Turn MS-STAIR (1F -> +26'-0" Roof) stacked beside [F-R6] WC Core (X=241..308.5", Y=622..706" over R2 East)
+MS_STAIR_X0 = 241.0
+MS_STAIR_X1 = 308.5
+MS_STAIR_Y_START = 622.0
+MS_STAIR_Y_END = 706.0
+
+# Ventilated Lockable 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) tucked BELOW MS-STAIR Landing (Y=678..706")!
+INV_CAB_X0 = 241.0               # Recessed cleanly between FF_Stair_WestWall (241") and [F-R6] F-IW13 (308.5")
+INV_CAB_X1 = 307.0               # 66" (5'-6") W
+INV_CAB_Y0 = 678.0               # 28" (2'-4") D outdoors under MS-STAIR mid-landing facing North (-Y)
+INV_CAB_Y1 = 706.0               # Flush against OW1 inner masonry wall (solid firewall!)
+INV_CAB_Z1 = Z_FF_FFL_IN + 64.0  # 226" (5'-4" H ventilated cabinet tucked cleanly under 228.6" landing!)
 INV_BATTERY_ACTIVE = 8           # 96V bank (8 x 12V 200Ah tubular or LiFePO4 modules)
 INV_BATTERY_SPARE = 4            # 4 extra open expansion trays
 INV_BATTERY_TOTAL_BAYS = 12      # Two 6-bay GI rack tiers

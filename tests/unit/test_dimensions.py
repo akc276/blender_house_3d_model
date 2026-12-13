@@ -73,7 +73,7 @@ def test_critical_overrides() -> None:
     assert (d.X_G2_END - d.X_G2_START) == d.G2_GATE_W_IN == 156.0
 
     # Override 5: G+1 roof slab at +26'-0" (12'-6" F2F), SE OHT-1 over [F-R6] WC Core (G0 R3), NW SWH-1 over [F-R7],
-    # compact 13-panel 8-deg East Solar PV cluster (< 58.5" front screen parapet), MS-STAIR stacked over R9 shaft, & INV-BAT-1F on F-IW4
+    # compact 13-panel 8-deg East Solar PV cluster (< 58.5" parapet), OTS-R2 over R2, 2-turn MS-STAIR & under-stair INV-BAT beside [F-R6] WC
     assert d.Z_ROOF_TOP_IN == 312.0
     assert d.OHT_X0 >= d.X_FR6_WC_START and d.OHT_X1 <= d.X_FR6_END
     assert d.OHT_Y0 >= d.Y_FR6_END and d.OHT_Y1 <= d.Y_FR6_WC_END
@@ -82,11 +82,12 @@ def test_critical_overrides() -> None:
     assert d.SOLAR_RAIL_BASE_IN == 6.0
     assert d.SWH_TILT_DEG == 32.0
     assert d.PV_MOD_W_IN == 44.65 and d.PV_MOD_L_IN == 89.69
-    assert d.MS_STAIR_X0 == d.X_FR9_START == 14.0 and d.MS_STAIR_X1 == 98.0
-    assert d.MS_STAIR_Y_START == 256.0 and d.MS_STAIR_Y_END == 324.0
+    assert d.OTS_X0 == 138.0 and d.OTS_X1 == 226.0
+    assert d.OTS_Y0 == 642.0 and d.OTS_Y1 == 690.0
+    assert d.MS_STAIR_X0 == 241.0 and d.MS_STAIR_X1 == 308.5
+    assert d.MS_STAIR_Y_START == 622.0 and d.MS_STAIR_Y_END == 706.0
     assert d.FD11_DOOR_X0 == 140.0 and d.FD11_DOOR_X1 == 176.0
-    assert d.INV_CAB_X0 >= d.X_FR9_POCKET_X1 + 1.0
-    assert d.INV_CAB_X1 <= d.FD7_SLIDER_X0 - 6.0
-    assert d.INV_CAB_Y1 == d.Y_FR8_SOUTH_WALL0 == 283.0
-    assert d.INV_CAB_Z1 <= d.Z_FF_FFL_IN + 78.0
+    assert d.INV_CAB_X0 == 241.0 and d.INV_CAB_X1 == 307.0
+    assert d.INV_CAB_Y0 == 678.0 and d.INV_CAB_Y1 == 706.0
+    assert d.INV_CAB_Z1 <= d.Z_FF_FFL_IN + 66.0
     assert d.INV_BATTERY_SPARE >= 3

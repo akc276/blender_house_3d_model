@@ -52,10 +52,9 @@ Structured record of key engineering questions, pushbacks, and design decisions 
 - **Design Resolution:**
   - Opening `R5` (`5'-5" × 12'-0"`) into `R8` Middle Hall + widening `D5` to `4'-0"` gives step-free indoor circulation on `G0` (and keeps `R6` Almirah on `IW2` clear of `D7`).
   - `R9` Stair starts facing `D9` (living room door), climbs West parallel to `W4` window with `LPG Bay` / cabinet tucked below (`20'-0" × 9'-6"` unobstructed SUV parking behind `G1`).
-  - **Inverter & Battery Placement (`INV-BAT-1F` Outdoors on `[F-R8]`'s North-Shaded `F-IW4` Wall):** Located on the **exterior North-facing `9"` masonry wall `F-IW4` of `[F-R8]`** (`X = 186..252"`, `Y = 259..283"`, `5'-6" W × 2'-0" D × 6'-6" H`, West of shifted `F-D7` Slider `X=258..330"`). Why **`F-IW4` > `[F-R9S] East`**:
-    1. **Shortest PV DC Run (`~14–16 ft`):** Drops vertically straight from the compact `[F-R8]+[F-R6D]` Solar PV array immediately overhead (less DC drop + zero long horizontal roof trays).
-    2. **Constant North Shade:** `F-IW4` faces North (`-Y`) under `[F-R8]`'s shade all day in Bhiwani heat — extending LiFePO4 battery life vs morning/sun-exposed `[F-R9S] East`.
-    3. **`9"` Solid Brick Fire/Acoustic Barrier & Safe Distance:** `>16 ft` from `LPG-1F (Out)`, outside `[F-R9]` stair exit, and short `~10 ft` run along `G0 IW4 -> IW10 MDB`.
+  - **`MS-STAIR` (`1F -> Chhat`), `INV-BAT-1F` & `OTS-R2` Back Lobby Sky Well:**
+    1. **`MS-STAIR` (`2`-Turn U-Turn Beside `[F-R6]` WC Core):** Climbs `1F -> +26'-0"` Chhat at `X = 241..308.5"`, `Y = 622..706"` (`over R2 East`, freeing `[F-R9]` from a Chhat roof hatch), with **`INV-BAT-1F` (`5'-6"×2'-4"`)** safely tucked under its mid-landing (`228.6"` headroom, ventilated North doors facing `FUT-R2`, `~9 ft` DC drop down `F-IW13` from Solar PV!).
+    2. **`OTS-R2` Open Roof Over `R2` Back Lobby (`7'-4" × 4'-0"`, `X = 138..226"`, `Y = 642..690"`):** Sits cleanly inside columns `C17–C18–C22–C21` (`0` new beams), topped with `12mm` MS `sariya` mesh + `15'-0"` E-W tracks + horizontal sliding cover pull-operated from `G0 R2` below (parks West over `X=50..138"`). **`WM-R2` (`Washing Machine`)** sits in `R2`'s dry SE corner (`X=240..264", Y=680..704"`) shielded by solid `MS-STAIR` slab + lower **`2'-6"` `R2_WM_Chajja`**.
 
 ---
 
