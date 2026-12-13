@@ -176,20 +176,20 @@ X_FR6_WC_WALL0 = 308.5           # 9" wall aligns G0 R2/R3 divider
 X_FR6_WC_START = 317.5           # 67.5" (5'-7.5") x 84" (7'-0") = 39.4 sf
 Y_FR6_WC_END = 706.0             # Aligns rear OW1 inner face
 
-# [F-R8] Master Bedroom Suite (16'-10" x 14'-9" = ~248 sf, stacked over G0 R8 -> OW2)
-X_FR8_GALLERY_WALL0 = 179.0      # F-IW6 4.5" AAC West Gallery wall (TB-GAL 12"x10" shallow rib)
-X_FR8_START = 183.5
+# [F-R8] Master Bedroom Suite (12'-0" x 14'-0" = 168.0 sf, stacks West on G-C -> OW2) & [F-L1] Gallery (7'-11" x 14'-0" = 110.8 sf)
+X_FR8_GALLERY_WALL0 = 232.0      # F-IW6 9" wall stacked 100% directly on Grid G-C (C10<->C14) -> ZERO TB-GAL drop beam!
+X_FR8_START = 241.0              # 385 - 241 = 144" (exact 12'-0" W, aligns flush with F-IW11 [F-R6D] & FUT-IW11!)
 X_FR8_END = 385.0
-Y_FR8_SOUTH_WALL0 = 283.0        # F-IW4 9" wall stacked over G0 IW4
-Y_FR8_START = 292.0
-Y_FR8_END = 460.0                # Aligns F-IW2 (460..469")
-FD7_SLIDER_X0 = 258.0            # Shifted 11" East to leave clear F-IW4 wall for INV-BAT-1F
-FD7_SLIDER_X1 = 330.0            # 72" (6'-0") Wide Glass Slider <-> F-T1 Open Terrace
+Y_FR8_SOUTH_WALL0 = 283.0        # F-IW4 9" North facade wall stacked over G0 IW4 (name kept for API compat)
+Y_FR8_START = 292.0              # 460 - 292 = 168" (exact 14'-0" N-S interior depth)
+Y_FR8_END = 460.0                # Aligns F-IW2 South divider (460..469")
+FD7_SLIDER_X0 = 262.0            # Centered nicely inside 12'-0" [F-R8] (X=241..385") w/ 51" West louver pier
+FD7_SLIDER_X1 = 334.0            # 72" (6'-0") Wide Glass Slider <-> North F-T1 Open Terrace
 
-# [F-R9] Stacked Stair Hub + 3'-6" Entry Gallery (over G0 R9) & [F-R9S] Store Room (9'-6" x 6'-6" = 61.8 sf)
+# [F-R9] Stacked Stair Hub + [F-L1] 7'-11" Gallery (East side over G0 R9/R8) & [F-R9S] Store Room (9'-6" x 6'-6" = 61.8 sf)
 X_FR9_START = 14.0
 X_FR9_END = 128.0                # 114" (9'-6") aligns G0 IW10 (128..137")
-X_FR9_POCKET_X1 = 185.0          # Entry pocket Y=228..283" joining 3'-6" Gallery
+X_FR9_POCKET_X1 = 241.0          # Entry pocket Y=228..283" aligns East/West wall line flush with F-IW6 on Grid G-C!
 FD11_DOOR_X0 = 140.0             # F-D11 (3'-0") exterior door on FF_FR9_Pocket_S opening onto F-T1 / FUT-R10!
 FD11_DOOR_X1 = 176.0
 Y_FR9S_FRONT_Y0 = 106.0          # F-C4C5 4.5" AAC over G-2 (C4<->C5) on TB-C4C5 (0" flush)
@@ -206,47 +206,47 @@ FT1_CUT_Y0 = 256.0
 FT1_CUT_Y1 = 324.0
 
 # OTS-R2: Open-to-Sky Lightwell over G0 R2 Back Lobby (X=138..226", Y=642..690" = 7'-4" x 4'-0", inside C17-C18-C22-C21!)
-# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks West over X=50..138")
+# Includes 12mm MS sariya mesh + E-W horizontal pull-slider operable from G0 R2 (parks East over X=50..138", pulls West to shut!)
 OTS_X0 = 138.0
 OTS_X1 = 226.0
 OTS_Y0 = 642.0
 OTS_Y1 = 690.0
 
-# 2-Turn MS-STAIR (1F -> +26'-0" Roof) stacked beside [F-R6] WC Core (X=241..308.5", Y=622..706" over R2 East)
+# 2-Turn MS-STAIR (1F -> +26'-0" Roof) stacked beside [F-R6] WC Core (X=241..308.5", Y=622..706" over R2 West side)
 MS_STAIR_X0 = 241.0
 MS_STAIR_X1 = 308.5
 MS_STAIR_Y_START = 622.0
 MS_STAIR_Y_END = 706.0
 
 # Ventilated Lockable 8 kW Hybrid Inverter + 8(+4) Battery Cabinet (INV-BAT-1F) tucked BELOW MS-STAIR Landing (Y=678..706")!
-INV_CAB_X0 = 241.0               # Recessed cleanly between FF_Stair_WestWall (241") and [F-R6] F-IW13 (308.5")
+INV_CAB_X0 = 241.0               # Recessed cleanly between FF_Stair_SplashWall (241") and [F-R6] F-IW13 (308.5")
 INV_CAB_X1 = 307.0               # 66" (5'-6") W
 INV_CAB_Y0 = 678.0               # 28" (2'-4") D outdoors under MS-STAIR mid-landing facing North (-Y)
-INV_CAB_Y1 = 706.0               # Flush against OW1 inner masonry wall (solid firewall!)
+INV_CAB_Y1 = 706.0               # Flush against South OW1 inner masonry wall (solid firewall!)
 INV_CAB_Z1 = Z_FF_FFL_IN + 64.0  # 226" (5'-4" H ventilated cabinet tucked cleanly under 228.6" landing!)
 INV_BATTERY_ACTIVE = 8           # 96V bank (8 x 12V 200Ah tubular or LiFePO4 modules)
 INV_BATTERY_SPARE = 4            # 4 extra open expansion trays
 INV_BATTERY_TOTAL_BAYS = 12      # Two 6-bay GI rack tiers
 
 # --- Upper Chhat Rooftop Items (inches) — Synced w/ PDF Page 3 Built +26'-0" Chhat Polygon ---
-# OHT-1 (2,500 L RCC): 5'-6" x 5'-6" x 4'-0" H on RIGHT-REAR (SE) over [F-R6] WC Wet Core / G0 R3 / OW2!
+# OHT-1 (2,500 L RCC): 5'-6" x 5'-6" x 4'-0" H on SOUTH-WEST (SW) over [F-R6] WC Wet Core / G0 R3 / West OW2!
 OHT_X0, OHT_X1 = 318.0, 384.0    # 66" (5'-6")
 OHT_Y0, OHT_Y1 = 636.0, 702.0    # 66" (5'-6")
 OHT_H_IN = 48.0                  # 4'-0"
 
-# SWH-1 (300 LPD True South-facing (+Y) at 32 deg): 8'-0" W x 5'-4" D on LEFT-REAR (NW) over [F-R7] Kitchen!
+# SWH-1 (300 LPD True South-facing (+Y) at 32 deg): 8'-0" W x 5'-4" D on EAST Chhat over [F-R7] Kitchen!
 SWH_X0, SWH_X1 = 18.0, 114.0     # 96" (8'-0")
 SWH_Y0, SWH_Y1 = 392.0, 456.0    # 64" (5'-4")
 SWH_H_IN = 47.0                  # 3'-11" max height above roof slab
 SWH_TILT_DEG = 32.0              # Bhiwani winter-optimized SWH collector tilt facing True South (+Y)
 
-# Compact Single-Cluster 7.15/7.61 kWp Solar PV (13 x 550/585W TOPCon, 89.7" x 44.65" / 7'-6" x 3'-9" each)
-# Clustered tightly at 8 deg True South (+Y) in ONE ~385 sf L-block over [F-R8]+[F-R6D]+[F-R6 West] so peak stays <= 4'-2" (< 4'-10" front screen!)
+# Compact Single-Cluster 7.15/7.61 kWp West Chhat Solar PV (13 x 550/585W TOPCon, 89.7" x 44.65" / 7'-6" x 3'-9" each)
+# Clustered tightly at 8 deg True South (+Y) in ONE ~385 sf L-block over [F-R8]+[F-R6D]+[F-R6] + [F-L1] East edge; hides behind North 4'-10" screen!
 PV_MOD_W_IN = 44.65              # 1134 mm (3'-8.6")
 PV_MOD_L_IN = 89.69              # 2278 mm (7'-5.7")
 SOLAR_X0 = 142.0                 # 5 Portrait cols across X=142..369.2" (19'-0" W) + 1" clamps
 SOLAR_W_IN = 227.25
-SOLAR_Y0 = 287.0                 # Bounded inside 287..600.7" (26'-2" D, peak height ~50.1" strictly below 58.5" screen parapet!)
+SOLAR_Y0 = 287.0                 # Bounded inside 287..600.7" (26'-2" D, peak height ~50.1" strictly below 58.5" North screen!)
 SOLAR_D_IN = 313.7
 SOLAR_RAIL_BASE_IN = 6.0         # 6" low-profile clearance at South edge over +26'-0" roof waterproofing
 SOLAR_TILT_DEG = 8.0             # Low-profile coplanar South tilt so North ridge (50.1") hides behind 4'-10" (58.5") screen wall!

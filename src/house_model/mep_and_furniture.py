@@ -294,10 +294,10 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _add_switchboard("R6_Bedside_SB", 384.5, 502.0, zg + 24.0, "X", mats, col)
     _add_split_ac("AC_R6", 325.0, 612.5, zg + 90.0, "S", mats, col)
 
-    # [F-R8] Master Suite 1F Electrical & AC + [F-R6D] + [F-R9S] Store
-    _add_switchboard("FR8_Main_SB", 184.0, 316.0, zf + 48.0, "X", mats, col)
-    _add_switchboard("FR8_Bedside_SB", 242.0, 459.5, zf + 24.0, "Y", mats, col)
-    _add_split_ac("AC_FR8", 285.0, 459.5, zf + 90.0, "S", mats, col)
+    # [F-R8] Master Suite (12'x14') 1F Electrical & AC + [F-R6D] + [F-R9S] Store
+    _add_switchboard("FR8_Main_SB", 241.5, 316.0, zf + 48.0, "X", mats, col)
+    _add_switchboard("FR8_Bedside_SB", 274.0, 459.5, zf + 24.0, "Y", mats, col)
+    _add_split_ac("AC_FR8", 324.0, 459.5, zf + 90.0, "S", mats, col)
     _add_switchboard("FR9S_Store_SB", 118.0, 192.5, zf + 48.0, "Y", mats, col)
 
     # R12 Porch / Gate Motor & Pump Switch
@@ -371,7 +371,8 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
         ("POP_GF_R8", 142.0, 381.0, 296.0, 456.0, zg_pop),
         ("POP_GF_R10", 142.0, 228.0, 118.0, 279.0, zg_pop),
         ("POP_GF_R11", 268.0, 381.0, 118.0, 279.0, zg_pop),
-        ("POP_FF_FR8", 186.0, 381.0, 296.0, 456.0, zf_pop),
+        ("POP_FF_FR8", 244.0, 381.0, 296.0, 456.0, zf_pop),
+        ("POP_FF_FL1", 140.0, 229.0, 296.0, 456.0, zf_pop),
         ("POP_FF_FR6D", 244.0, 381.0, 472.0, 532.0, zf_pop),
     ]
     for pname, px0, px1, py0, py1, pz in pop_zones:
@@ -384,8 +385,8 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     _box("HVAC_GF_Branch_Bed_R4", 84.0, 200.0, 540.0, 552.0, zg_pop + 2.5, zg_pop + 11.5, mats["gi_steel"], col)
     _box("HVAC_GF_Branch_Bed_R6", 214.0, 325.0, 540.0, 552.0, zg_pop + 2.5, zg_pop + 11.5, mats["gi_steel"], col)
     _box("HVAC_GF_Branch_Draw_R11", 214.0, 325.0, 190.0, 202.0, zg_pop + 2.5, zg_pop + 11.5, mats["gi_steel"], col)
-    _box("HVAC_FF_Trunk_1F", 225.0, 239.0, 300.0, 520.0, zf_pop + 2.5, zf_pop + 12.5, mats["gi_steel"], col)
-    _box("HVAC_FF_Branch_FR8", 239.0, 355.0, 370.0, 382.0, zf_pop + 2.5, zf_pop + 11.5, mats["gi_steel"], col)
+    _box("HVAC_FF_Trunk_1F", 210.0, 224.0, 300.0, 520.0, zf_pop + 2.5, zf_pop + 12.5, mats["gi_steel"], col)
+    _box("HVAC_FF_Branch_FR8", 224.0, 360.0, 370.0, 382.0, zf_pop + 2.5, zf_pop + 11.5, mats["gi_steel"], col)
 
     gf_rooms_fans = [
         ("R4", 86.0, 545.0), ("R6", 313.0, 545.0),
@@ -401,11 +402,12 @@ def _build_electrical_lan_cctv(mats: dict, col: bpy.types.Collection) -> None:
     for wtag, lx, ly, zb in (("R1", 48.0, 664.0, zg), ("R3", 351.0, 664.0, zg), ("R13", 355.0, 60.0, zg), ("FR6", 313.0, 576.0, zf), ("FR6_WC", 351.0, 664.0, zf)):
         _add_led_bulb_panel(f"LED_Wash_{wtag}", lx, ly, zg_ceil if zb == zg else zf_ceil, mats, col)
 
-    for rtag, fx, fy in (("FR8", 285.0, 376.0), ("FR7", 71.0, 392.0), ("FR9", 72.0, 232.0)):
+    for rtag, fx, fy in (("FR8", 324.0, 376.0), ("FR7", 71.0, 392.0), ("FR9", 72.0, 232.0)):
         fz = zf_pop if rtag == "FR8" else zf_ceil
         _add_ceiling_fan(f"Fan_FF_{rtag}", fx, fy, fz, mats, col)
         _add_led_bulb_panel(f"LED_FF_{rtag}_1", fx - 20.0, fy, fz, mats, col)
         _add_led_bulb_panel(f"LED_FF_{rtag}_2", fx + 20.0, fy, fz, mats, col)
+    _add_led_bulb_panel("LED_FF_FL1", 184.5, 376.0, zf_pop, mats, col)
     _add_led_bulb_panel("LED_FF_FR9S", 71.0, 154.0, zf_ceil, mats, col)
     _add_led_bulb_panel("LED_FF_FR6D", 313.0, 502.0, zf_pop, mats, col)
 
@@ -619,7 +621,7 @@ def _build_furniture(mats: dict, col: bpy.types.Collection) -> None:
     # Bedrooms: R4, R6 (G0) + [F-R8] Master Suite (1F)
     _add_bed("Bed_R4", 84.0, 612.0, zg, mats, col)
     _add_bed("Bed_R6", 313.0, 612.0, zg, mats, col)
-    _add_bed("Bed_FR8", 295.0, 459.0, zf, mats, col)
+    _add_bed("Bed_FR8", 324.0, 459.0, zf, mats, col)
 
     # Kitchens: R7, F-R7
     _add_kitchen_fitout("Kit_R7", zg, mats, col)

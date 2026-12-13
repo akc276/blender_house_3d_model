@@ -146,10 +146,10 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
 
     # 2. Front Elevation / Rooftop / Garden Callout Tags (cleanly staggered so zero overlap)
     front_tags = [
-        ("Tag_OHT1", "OHT-1 (2,500 L SE [F-R6] WC)", (350.0, 628.0, 418.0), (90.0, 0.0, 0.0), 7.0, red),
-        ("Tag_SWH1", "SWH-1 (300 LPD, 32 deg S)", (66.0, 382.0, 392.0), (90.0, 0.0, 0.0), 6.5, navy),
-        ("Tag_SolarCompact", "4'-10\" SCREEN HIDES 7.15/7.61 kWp SOLAR (8 deg S)", (292.0, 276.0, 382.0), (90.0, 0.0, 0.0), 5.8, navy),
-        ("Tag_FD7", "[F-R8] SUITE + F-D7 6'-0\" SLIDER", (292.0, 272.0, 282.0), (90.0, 0.0, 0.0), 5.6, navy),
+        ("Tag_OHT1", "OHT-1 (2,500 L SW [F-R6] WC)", (350.0, 628.0, 418.0), (90.0, 0.0, 0.0), 7.0, red),
+        ("Tag_SWH1", "SWH-1 (300 LPD, 32 deg S ON EAST [F-R7])", (66.0, 382.0, 392.0), (90.0, 0.0, 0.0), 6.2, navy),
+        ("Tag_SolarCompact", "4'-10\" SCREEN HIDES 7.15/7.61 kWp WEST SOLAR (8 deg S)", (292.0, 276.0, 382.0), (90.0, 0.0, 0.0), 5.6, navy),
+        ("Tag_FD7", "[F-R8] SUITE (12'x14') + F-D7 6'-0\" SLIDER", (312.0, 272.0, 282.0), (90.0, 0.0, 0.0), 5.6, navy),
         ("Tag_FR9S", "[F-R9S] STORE + [F-R9] + LPG-1F", (68.0, 102.0, 286.0), (90.0, 0.0, 0.0), 5.6, navy),
         ("Tag_FP3", "F-P3: 3'-6\" TEAK/WPC & MS RAILING", (200.0, -4.0, 226.0), (90.0, 0.0, 0.0), 6.8, navy),
         ("Tag_R13", "R13 WASH + D14 IN R11", (357.0, -4.0, 96.0), (90.0, 0.0, 0.0), 5.8, navy),
@@ -189,9 +189,9 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
     rear_tags = [
         ("Rear_OW1_Blind", "OW1 SOUTH REAR BOUNDARY (BLIND - NO WINDOWS)", (200.0, 724.0, 95.0), (90.0, 0.0, 180.0), 7.2, red),
         ("Rear_FW2", "F-W2 + OTS-R2 SKYLIGHT & MS-STAIR", (142.0, 476.0, 246.0), (90.0, 0.0, 180.0), 6.0, navy),
-        ("Rear_OHT1", "OHT-1 (2,500 L SE [F-R6] WC) + LA", (350.0, 712.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
-        ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg S ON [F-R7])", (66.0, 464.0, 384.0), (90.0, 0.0, 180.0), 6.3, navy),
-        ("Rear_SolarCompact", "7.15/7.61 kWp EAST CLUSTER (13x @ 8 deg S, <=4'-2\" H)", (265.0, 606.0, 366.0), (90.0, 0.0, 180.0), 6.0, red),
+        ("Rear_OHT1", "OHT-1 (2,500 L SW [F-R6] WC) + LA", (350.0, 712.0, 424.0), (90.0, 0.0, 180.0), 6.8, red),
+        ("Rear_SWH1", "SWH-1 (300 LPD, 32 deg S ON EAST [F-R7])", (66.0, 464.0, 384.0), (90.0, 0.0, 180.0), 6.3, navy),
+        ("Rear_SolarCompact", "7.15/7.61 kWp WEST CLUSTER (13x @ 8 deg S, <=4'-2\" H)", (265.0, 606.0, 366.0), (90.0, 0.0, 180.0), 6.0, red),
         ("Rear_FR6_Core", "OPEN MS-STAIR (+13'-6\"->+26') + INV-BAT-1F", (288.0, 712.0, 248.0), (90.0, 0.0, 180.0), 5.6, red),
         ("Roof_FR9_Sunroof", "R9->1F STAIR SUNROOF (SARIYA + GLASS)", (56.0, 290.0, 332.0), (90.0, 0.0, 0.0), 5.0, navy),
         ("Rear_Compost", "COMPOST 3'x3' & VEG BEDS 1-2", (510.0, 635.0, 48.0), (90.0, 0.0, 180.0), 6.8, navy),
@@ -212,8 +212,8 @@ def build_annotations(mats: dict[str, bpy.types.Material]) -> int:
         ("Ter_LPG_Cab", "LPG-1F CABINET -> [F-R7]", (66.0, 104.5, 202.0), (90.0, 0.0, 15.0), 3.6, navy),
         ("Ter_FW1B", "[F-R9] STAIRS + F-W1B", (134.0, 210.0, 248.0), (90.0, 0.0, 75.0), 4.2, navy),
         ("Ter_FD11", "F-D11 (3' TO F-T1/FUT-R10)", (168.0, 220.0, 276.0), (90.0, 0.0, 0.0), 3.6, red),
-        ("Ter_InvBat", "CLEAR N-SHADED F-IW4 WALL", (224.0, 254.0, 246.0), (90.0, 0.0, 0.0), 4.0, navy),
-        ("Ter_FD7", "[F-R8] SUITE + F-D7 6'-0\" SLIDER", (296.0, 276.0, 260.0), (90.0, 0.0, 0.0), 4.6, navy),
+        ("Ter_InvBat", "[F-L1] 7'-11\"x14' GALLERY -> F-D8 -> FUT-R5", (196.0, 254.0, 246.0), (90.0, 0.0, 0.0), 3.8, navy),
+        ("Ter_FD7", "[F-R8] 12'x14' + F-D7 6'-0\" SLIDER", (310.0, 276.0, 260.0), (90.0, 0.0, 0.0), 4.6, navy),
         ("Plan_RoomExh", "GARDEN-SIDE ROOM EXHAUSTS (R3/R6/R7/R8/R11/R13/F-R6/F-R8)", (405.0, 460.0, 138.0), (90.0, 0.0, -90.0), 5.2, red),
     ]
     for name, txt, loc, rot, sz, mat in drive_terrace_tags:

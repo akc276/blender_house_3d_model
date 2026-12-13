@@ -72,9 +72,14 @@ def test_critical_overrides() -> None:
     assert d.X_R13_END == d.X_OW2_IN
     assert (d.X_G2_END - d.X_G2_START) == d.G2_GATE_W_IN == 156.0
 
-    # Override 5: G+1 roof slab at +26'-0" (12'-6" F2F), SE OHT-1 over [F-R6] WC Core (G0 R3), NW SWH-1 over [F-R7],
-    # compact 13-panel 8-deg East Solar PV cluster (< 58.5" parapet), OTS-R2 over R2, 2-turn MS-STAIR & under-stair INV-BAT beside [F-R6] WC
+    # Override 5: G+1 roof slab at +26'-0" (12'-6" F2F), SW OHT-1 over [F-R6] WC Core (G0 R3), East SWH-1 over [F-R7],
+    # compact 13-panel 8-deg West Solar PV cluster (< 58.5" North parapet), [F-R8] = 12'x14' on Grid G-C -> [FUT-R5] clear path,
+    # OTS-R2 over R2, OPEN 2-turn MS-STAIR & under-stair INV-BAT beside [F-R6] WC
     assert d.Z_ROOF_TOP_IN == 312.0
+    assert (d.X_FR8_END - d.X_FR8_START) == 144.0  # 12'-0" [F-R8] E-W width
+    assert (d.Y_FR8_END - d.Y_FR8_START) == 168.0  # 14'-0" [F-R8] N-S depth (HB3..HB2)
+    assert d.X_FR8_GALLERY_WALL0 == 232.0 and d.X_FR8_START == 241.0  # Stacks directly on Grid G-C!
+    assert d.X_FR9_POCKET_X1 == d.X_FR8_START
     assert d.OHT_X0 >= d.X_FR6_WC_START and d.OHT_X1 <= d.X_FR6_END
     assert d.OHT_Y0 >= d.Y_FR6_END and d.OHT_Y1 <= d.Y_FR6_WC_END
     assert d.SWH_X1 < d.HOUSE_W_IN / 2.0

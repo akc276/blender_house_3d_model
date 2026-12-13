@@ -680,12 +680,10 @@ def _build_structure_rcc(mats: dict[str, bpy.types.Material], col: bpy.types.Col
     _add_box_in("Beam_HB1_Front", 0.0, d.X_OW2_OUT, 0.0, 14.0, d.Z_FF_FFL_IN - 18.0, d.Z_FF_SLAB_BOT_IN, mats["stucco_ivory"], col)
     # Architectural dark slate fascia band along First Floor Slab edge + crisp light coping reveal
     _add_box_in("Beam_O4_Driveway", d.X_OW4_IN, d.X_R7_END, d.Y_FRONT_ROW_END, d.Y_IW5_END, d.Z_FF_FFL_IN - 15.0, d.Z_FF_SLAB_BOT_IN, mats["stucco_ivory"], col)
-    # Synced 1F Support Beams (Page 7): 0"-drop 18"x6" slab-flush bands (TB-C4C5, TB-L1, TB-POCK, TB-DR) + TB-GAL (12"x10" shallow rib)
+    # Synced 1F Support Beams (Page 7): 0"-drop 18"x6" slab-flush bands (TB-C4C5, TB-L1, TB-POCK_EW, TB-DR) — F-IW6 & Pocket East stack directly on Grid G-C (ZERO TB-GAL drop beam!)
     _add_box_in("Beam_1F_TB_C4C5_Flush", d.X_OW4_OUT + 7.0, d.X_IW10_END - 4.5, d.Y_FR9S_FRONT_Y0 - 4.0, d.Y_FR9S_START + 4.0, d.Z_FF_SLAB_BOT_IN - 1.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
     _add_box_in("Beam_1F_TB_L1_Flush", d.X_OW4_OUT + 7.0, d.X_IW10_END - 4.5, d.Y_FR9_DIV_Y0 - 4.0, d.Y_FR9_DIV_Y1 + 4.0, d.Z_FF_SLAB_BOT_IN - 1.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
-    _add_box_in("Beam_1F_TB_POCK_EW", d.X_IW10_END - 4.5, d.X_FR9_POCKET_X1, 222.0, 240.0, d.Z_FF_SLAB_BOT_IN - 1.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
-    _add_box_in("Beam_1F_TB_POCK_NS", d.X_FR8_GALLERY_WALL0 - 4.0, d.X_FR9_POCKET_X1 + 4.0, 228.0, d.Y_FR8_SOUTH_WALL0 + 4.5, d.Z_FF_SLAB_BOT_IN - 1.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
-    _add_box_in("Beam_1F_TB_GAL_Shallow", d.X_FR8_GALLERY_WALL0 - 4.0, d.X_FR8_START + 4.0, d.Y_FR8_SOUTH_WALL0, d.Y_R8_END, d.Z_FF_SLAB_BOT_IN - 4.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
+    _add_box_in("Beam_1F_TB_POCK_EW", d.X_IW10_END - 4.5, d.X_FR8_GALLERY_WALL0 + 4.5, 222.0, 240.0, d.Z_FF_SLAB_BOT_IN - 1.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
     _add_box_in("Beam_1F_TB_DR_Flush", d.GRID_X_CENTERS["G-C"], d.GRID_X_CENTERS["G-D"], d.Y_FR6_WALL_Y0 - 6.0, d.Y_FR6_WALL_Y1 + 6.0, d.Z_FF_SLAB_BOT_IN - 1.0, d.Z_FF_FFL_IN, mats["rcc_concrete"], col)
 
     # Full First Floor RCC Slab (33'-3" x 60'-0", Z = 157" to 162" = +13'-6") notched cleanly around BOTH R9 Stair (14..98, 256..324) AND OTS-R2 (138..226, 642..690)
@@ -1022,31 +1020,31 @@ def _build_first_floor(mats: dict[str, bpy.types.Material], col: bpy.types.Colle
     _build_wall_y("FF_IW10_FR7_Gallery", d.X_R7_END, d.X_IW10_END, d.Y_R7_SOUTH_WALL_END, d.Y_R8_END, zf, zt, [op_fd4], mats["interior_wall"], col)
     _add_door_assembly_y("F-D4", op_fd4, 0.5 * (d.X_R7_END + d.X_IW10_END), mats, col)
 
-    # --- [F-R8] MASTER SUITE FACADE F-IW4 (Y=283..292") w/ INV-BAT-1F Wall + Shifted F-D7 Slider (258..330") ---
-    op_gal_ent = Opening("Gallery_Open", 142.0, 178.0, zf, zf + 96.0, "arch")
+    # --- [F-R8] MASTER SUITE NORTH FACADE F-IW4 (Y=283..292") w/ Clean N-Shaded Wall + F-D7 Slider (262..334") ---
+    op_gal_ent = Opening("Gallery_Open", 142.0, 226.0, zf, zf + 96.0, "arch")
     op_fd7 = Opening("F-D7", d.FD7_SLIDER_X0, d.FD7_SLIDER_X1, zf, zf + d.DOOR_H_IN, "slider")
     _build_wall_x("FF_IW4_MasterFront", d.X_IW10_END, d.X_OW2_IN, d.Y_FR8_SOUTH_WALL0, d.Y_FR8_START, zf, zt, [op_gal_ent, op_fd7], mats["stucco_white"], col)
     _add_door_assembly_x("F-D7", op_fd7, 0.5 * (d.Y_FR8_SOUTH_WALL0 + d.Y_FR8_START), mats, col)
-    # Contemporary teak louver cladding & travertine lintel flanking F-D7 East of INV-BAT-1F (X=332..385")
-    _add_box_in("FR8_WoodBack_E", 332.0, d.X_OW2_IN, d.Y_FR8_SOUTH_WALL0 - 0.5, d.Y_FR8_SOUTH_WALL0 + 0.1, zf + 1.0, zt - 1.0, mats["ms_charcoal"], col)
+    # Contemporary teak louver cladding & travertine lintel West of F-D7 toward OW2 (X=336..385")
+    _add_box_in("FR8_WoodBack_E", d.FD7_SLIDER_X1 + 2.0, d.X_OW2_IN, d.Y_FR8_SOUTH_WALL0 - 0.5, d.Y_FR8_SOUTH_WALL0 + 0.1, zf + 1.0, zt - 1.0, mats["ms_charcoal"], col)
     for pi in range(13):
         pz = zf + 2.0 + pi * 11.0
         if pz + 9.6 <= zt - 1.0:
-            _add_box_in(f"FR8_WoodClad_E_{pi}", 332.0, d.X_OW2_IN, d.Y_FR8_SOUTH_WALL0 - 1.0, d.Y_FR8_SOUTH_WALL0 - 0.3, pz, pz + 9.6, mats["teak_wood"], col)
+            _add_box_in(f"FR8_WoodClad_E_{pi}", d.FD7_SLIDER_X1 + 2.0, d.X_OW2_IN, d.Y_FR8_SOUTH_WALL0 - 1.0, d.Y_FR8_SOUTH_WALL0 - 0.3, pz, pz + 9.6, mats["teak_wood"], col)
     _add_box_in("FR8_StoneLintel", d.FD7_SLIDER_X0, d.FD7_SLIDER_X1, d.Y_FR8_SOUTH_WALL0 - 0.8, d.Y_FR8_SOUTH_WALL0, zf + d.DOOR_H_IN, zt, mats["travertine_stone"], col)
     # Architectural teak soffit louvers over [F-R9S] & [F-R8] cornice
     for lx in range(188, int(d.X_OW2_IN) - 4, 14):
         _add_box_in(f"Roof_Soffit_Slat_{lx}", float(lx), float(lx) + 3.0, 277.0, 283.0, d.Z_ROOF_BOT_IN - 1.5, d.Z_ROOF_BOT_IN, mats["teak_wood"], col)
 
-    # [F-R8] West 4.5" AAC Gallery Wall F-IW6 (X=179..183.5, Y=283..460") w/ F-D5 (3'-0") & 6'-6" Flush Almirah
+    # [F-R8] East Wall F-IW6 (X=232..241" stacked straight on Grid G-C! Y=283..460") w/ F-D5 (3'-0") & 6'-6" Flush Almirah
     op_fd5 = Opening("F-D5", 324.0, 360.0, zf, zf + d.DOOR_H_IN, "door")
-    _build_wall_y("FF_IW6_GalleryWest", d.X_FR8_GALLERY_WALL0, d.X_FR8_START, d.Y_FR8_SOUTH_WALL0, d.Y_R8_END, zf, zt, [op_fd5], mats["interior_wall"], col)
+    _build_wall_y("FF_IW6_GalleryWest", d.X_FR8_GALLERY_WALL0, d.X_FR8_START, d.Y_FR8_SOUTH_WALL0, d.Y_R8_END, zf, zt, [op_fd5], mats["stucco_ivory"], col)
     _add_door_assembly_y("F-D5", op_fd5, 0.5 * (d.X_FR8_GALLERY_WALL0 + d.X_FR8_START), mats, col)
-    _add_flush_almirah("Alm_FR8", d.X_FR8_START, d.X_FR8_START + 22.0, 380.0, 458.0, zf, "face_west", mats, col)
+    _add_flush_almirah("Alm_FR8", d.X_FR8_START, d.X_FR8_START + 22.0, 380.0, 458.0, zf, "face_east", mats, col)
 
-    # --- F-IW2 DIVIDER (Y=460..469"): F-W2 (4'-0"), F-D8 (3'-0" to Rear Terrace), F-D6 (3'-0" to [F-R6D]) ---
+    # --- F-IW2 DIVIDER (Y=460..469"): F-W2 (4'-0"), F-D8 (3'-0" Flush w/ F-R8 Wall X=196..232" -> FUT-R5!), F-D6 (3'-0" -> [F-R6D]) ---
     op_fw2 = Opening("F-W2", 46.0, 94.0, zf + d.WIN_SILL_IN, zf + d.WIN_SILL_IN + d.WIN_H_IN, "window")
-    op_fd8 = Opening("F-D8", 142.0, 174.0, zf, zf + d.DOOR_H_IN, "door")
+    op_fd8 = Opening("F-D8", 196.0, 232.0, zf, zf + d.DOOR_H_IN, "door")
     op_fd6 = Opening("F-D6", 292.0, 328.0, zf, zf + d.DOOR_H_IN, "door")
     _build_wall_x("FF_IW2", d.X_OW4_IN, d.X_OW2_IN, d.Y_R8_END, d.Y_IW2_END, zf, zt, [op_fw2, op_fd8, op_fd6], mats["stucco_ivory"], col)
     _add_window_assembly_x("F-W2", op_fw2, 0.5 * (d.Y_R8_END + d.Y_IW2_END), d.INNER_WALL_IN, mats, col)
@@ -1362,7 +1360,7 @@ def _setup_lighting_and_view1_camera(col: bpy.types.Collection) -> bpy.types.Obj
         lobj.rotation_euler = (0.0, 0.0, 0.0)  # Points straight down (-Z)
         _link_obj(lobj, col)
 
-    # View 1 Camera: Front Elevation from across the 15'-0" Dead-End Street looking North (+Y)
+    # View 1 Camera: Front Elevation from across the 15'-0" Dead-End Street looking South (+Y) at North Facade
     cam_data = bpy.data.cameras.new("Cam_View1_Front_Elevation")
     cam_data.lens = 28.0
     cam_data.sensor_width = 36.0
@@ -1375,7 +1373,7 @@ def _setup_lighting_and_view1_camera(col: bpy.types.Collection) -> bpy.types.Obj
     direction = target - cam_obj.location
     cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
-    # View 2 Camera: South-East Elevated 3/4 View (East OW2 facade, flat D8 exit, Kitchen Garden, MS-STAIR, OHT-1, SWH-1, Solar)
+    # View 2 Camera: North-West Garden Elevated 3/4 View (West OW2 facade, flat D8 exit, Kitchen Garden, OPEN MS-STAIR, OHT-1 SW, SWH-1 E, Solar)
     cam2_data = bpy.data.cameras.new("Cam_View2_East_Garden")
     cam2_data.lens = 26.0
     cam2_data.sensor_width = 36.0
@@ -1385,7 +1383,7 @@ def _setup_lighting_and_view1_camera(col: bpy.types.Collection) -> bpy.types.Obj
     target2 = Vector((in_to_m(340.0), in_to_m(340.0), in_to_m(130.0)))
     cam2_obj.rotation_euler = (target2 - cam2_obj.location).to_track_quat("-Z", "Y").to_euler()
 
-    # View 3 Camera: North-East Rear Elevated 3/4 View (blind rear OW1, G+1 rear terrace windows F-W1/F-W2, OHT-1, SWH-1, MS-STAIR, rear garden)
+    # View 3 Camera: South-West Rear Elevated 3/4 View (blind South OW1, OTS-R2, OPEN MS-STAIR, OHT-1 SW, SWH-1 East, West Solar)
     cam3_data = bpy.data.cameras.new("Cam_View3_Rear_NorthEast")
     cam3_data.lens = 26.0
     cam3_data.sensor_width = 36.0
@@ -1395,7 +1393,7 @@ def _setup_lighting_and_view1_camera(col: bpy.types.Collection) -> bpy.types.Obj
     target3 = Vector((in_to_m(320.0), in_to_m(440.0), in_to_m(150.0)))
     cam3_obj.rotation_euler = (target3 - cam3_obj.location).to_track_quat("-Z", "Y").to_euler()
 
-    # View 4 Camera: Inside G1 Entry Looking North into R9 Driveway (W4, LPG Bay, R7 6" Chimney Cowl, MDB/Inverter, D13/D9, W5, R12 Porch edge)
+    # View 4 Camera: Inside North G1 Entry Looking South (+Y) into R9 East Driveway (W4, LPG Bay, R7 Chimney, MDB, D9, W5)
     cam4_data = bpy.data.cameras.new("Cam_View4_Driveway_Entry")
     cam4_data.lens = 21.0
     cam4_data.sensor_width = 36.0
@@ -1405,7 +1403,7 @@ def _setup_lighting_and_view1_camera(col: bpy.types.Collection) -> bpy.types.Obj
     target4 = Vector((in_to_m(86.0), in_to_m(290.0), in_to_m(76.0)))
     cam4_obj.rotation_euler = (target4 - cam4_obj.location).to_track_quat("-Z", "Y").to_euler()
 
-    # View 5 Camera: First Floor Open Terrace (F-T1) Looking NW at [F-R9S], [F-R9] F-W1B, INV-BAT-1F @ F-IW4, F-D7 Slider & F-P3
+    # View 5 Camera: First Floor North Terrace (F-T1) Looking South-East at [F-R9S], [F-R9] F-D11, Clean F-IW4, F-D7 Slider & F-P3
     cam5_data = bpy.data.cameras.new("Cam_View5_1F_Terrace")
     cam5_data.lens = 22.0
     cam5_data.sensor_width = 36.0
