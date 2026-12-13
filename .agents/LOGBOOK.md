@@ -904,3 +904,33 @@
   - Redacted old stacked beam labels/lines and drew exact grid-synced `1F` wall support beams: `TB-C4C5` (`9'-6"`, `18"×6"` flush), `TB-L1` (`9'-6"`, `18"×6"` flush), `TB-POCK` (`4'-9"` + `3'-0"`, `18"×6"` flush), `TB-GAL` (`14'-0"` span between `HB2` & `HB3`, `12"×10"` shallow rib for `[F-H1]` West Gallery wall), and `TB-DR` (`12'-0"`, `18"×6"` flush between `[F-DR]` & `[F-R6]`), plus restored continuous grid beams & column caps.
 - **Compact Single-Cluster Solar PV Layout (`Page 3`, `Page 11`, `docs/PROJECT_FAQ.md`, `docs/KNOWLEDGE_GRAPH.md`):**
   - Eliminated scattered panels across `[F-L1]` and `[F-ST]`; packed **13 standard Indian panels (`7'-6" × 3'-9"` / `2278 × 1134 mm` = `27.8 sq. ft.` each)** tightly at `12°` South in **ONE contiguous East Chhat cluster (`19'-0" × 25'-10"` L-footprint = `~385 sq. ft.` allocated inside `483 sq. ft.` `[F-H1]+[F-DR]+[F-R6 West]`)** yielding **`7.15 kWp (@550W)` / `7.61 kWp (@585W TOPCon)`** (`12` panels = `6.60/7.02 kWp` strict zero AM `OHT-1` shade; optional `+2` on `[F-ST]` = `8.25/8.78 kWp`).
+
+---
+
+## 2026-12-13 04:55 IST — Full Faded Phase-2 Future Construction Detailing on `Page 2`
+
+### User Directive
+- Include full future construction plan (`FUT-R1`, `FUT-R2`, `FUT-R4`, `FUT-R5`, `FUT-R10`, `FUT-R11`, `FUT-BAL`) on `Page 02` using the same architectural CAD detailing as active Phase-1 rooms, styled in a faded palette for clear visual distinction.
+
+### Changes Applied
+- **`Page 2` Faded Phase-2 Blueprint (`src/house_model/pdf_sync.py`, `outputs/plans/svg/page02_first_floor_plan.svg`):**
+  - Parameterized `_draw_swing_door(..., stroke_col=..., leaf_width=...)` to reuse exact 90-deg swing-arc CAD logic for muted amber Phase-2 doors.
+  - Added faded room fills, `G0`-stacked `IW1/IW5/IW8/IW10/IW11` dashed-edge partition walls, interior furniture & wet fixtures (WC/basin/bed/almirah/study desk/lounge daybed/table), doors (`FUT-D1`, `FUT-D2`, `FUT-D11`, `FUT-D14`), North/East/Shaft windows (`FUT-W1`, `FUT-W5`, `FUT-W6`, `FUT-W7`, `FUT-LT` skylight — zero windows into neighbor `OW1`/`OW4`), and `[FUT] INV-BAT` relocation bay on `F-T1 West`.
+- **Synced Docs (`docs/FUTURE_PLAN_ROADMAP.md`, `docs/KNOWLEDGE_GRAPH.md`):** Updated Phase-2 structural/window specs & aligned Solar section to the `13`-panel East Chhat cluster.
+
+---
+
+## 2026-12-13 05:00 IST — Relocated `INV-BAT-1F` to Shaded `F-IW4` Wall, Added All `G+1` Wall IDs & Unified Room Names to `F-R*`
+
+### User Directives
+- Place `INV-BAT-1F` adjacent to `[F-R8]`'s front exterior wall (`F-IW4`) for shorter Solar DC / AC wires; surface missing wall ID labels on `Page 02`.
+- Rename `G+1` rooms consistently using `F-R*` naming tied to `G0` room stacking.
+
+### Changes Applied
+- **Unified `F-R*` Room Taxonomy (`Page 2`, `Page 3`, `Page 6`, `Page 7`, `Page 11`, `docs/`):**
+  - `[F-H1]` -> **`[F-R8]`** Master Bedroom Suite (`over G0 R8`)
+  - `[F-DR]` -> **`[F-R6D]`** Walk-in Wardrobe Buffer (`for R6`)
+  - `[F-L1]` -> **`[F-R9]`** Stair Hub + Entry Gallery (`over G0 R9`)
+  - `[F-ST]` -> **`[F-R9S]`** Front-of-Stairs Store Room (`over G0 R9`)
+- **`G+1` Wall Labels Added (`Page 2`):** Labeled `OW1`, `OW2`, `OW4`, `F-IW1`, `F-IW2`, `F-IW4`, `F-IW5`, `F-IW6`, `F-IW7`, `F-IW8`, `F-IW9`, `F-IW10`, `F-IW11`, `F-IW12`, `F-IW13`, `F-C4C5`.
+- **`INV-BAT-1F` on Shaded `F-IW4` (`Page 2/3/6/11`):** Shifted `F-D7` (`6'-0"` Slider) `11"` East (`X=258..330"`) and mounted outdoor `INV-BAT-1F` (`5'-6"×2'-0"`) against North-shaded `9"` `F-IW4` (`X=186..252", Y=259..283"`) right below the `13`-panel Solar PV cluster (`~14–16 ft` shortest DC run, cool N-shade, `9"` brick barrier, `~10 ft` run along `IW4->IW10` to `MDB`).

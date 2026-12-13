@@ -52,13 +52,15 @@ def _draw_swing_door(
     angle_end_deg: float,
     dashed: bool = True,
     cutout_fill: tuple[float, float, float] = DOOR_CREAM,
+    stroke_col: tuple[float, float, float] = DOOR_AMBER,
+    leaf_width: float = 1.5,
 ) -> None:
-    """Draw a G0-identical CAD swing door: jamb cutout + 1.5pt leaf + 90-deg dashed quarter arc."""
+    """Draw a G0-identical CAD swing door: jamb cutout + leaf + 90-deg quarter arc."""
     page.draw_rect(cutout_rect, color=None, fill=cutout_fill)
     a0 = math.radians(angle_start_deg)
     a1 = math.radians(angle_end_deg)
     tip = pymupdf.Point(hinge_x + radius * math.cos(a0), hinge_y + radius * math.sin(a0))
-    page.draw_line(pymupdf.Point(hinge_x, hinge_y), tip, color=DOOR_AMBER, width=1.5)
+    page.draw_line(pymupdf.Point(hinge_x, hinge_y), tip, color=stroke_col, width=leaf_width)
     pts = [
         pymupdf.Point(
             hinge_x + radius * math.cos(a0 + (a1 - a0) * k / 18.0),
@@ -67,7 +69,7 @@ def _draw_swing_door(
         for k in range(19)
     ]
     dash_spec = "[3 2] 0" if dashed else None
-    page.draw_polyline(pts, color=DOOR_AMBER, width=0.95, dashes=dash_spec)
+    page.draw_polyline(pts, color=stroke_col, width=0.95, dashes=dash_spec)
 
 
 def _draw_sliding_door(page: pymupdf.Page, rect: pymupdf.Rect) -> None:
@@ -453,7 +455,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
     )
     page.insert_text(
         pymupdf.Point(44.5, 1438.0),
-        "2. Aligned Front Envelope: Flush [F-R7] + [F-L1] + [F-ST] front wing paired with F-D7 (6'-0\") sliding glass portal opening onto sunny F-T1 terrace.",
+        "2. Aligned Front Envelope: Flush [F-R7] + [F-R9] + [F-R9S] front wing paired with F-D7 (6'-0\") sliding glass portal opening onto sunny F-T1 terrace.",
         fontname="helv",
         fontsize=7.2,
         color=GREEN_DARK,
@@ -467,8 +469,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
             return 928.20 - iny * 1.07818
 
         # --- COMPLETE 1F RESTRUCTURING: NO F-R1/F-V1, NO F-R4+F-R5; Master Suite + Big Master Washroom + [F-R7] + [F-L1] + [F-ST] ---
-        _redact_text_rect(page, pymupdf.Rect(195.0, 145.0, 610.0, 815.0))
-        _redact_text_rect(page, pymupdf.Rect(210.0, 815.0, 340.0, 865.0))
+        _redact_text_rect(page, pymupdf.Rect(195.0, 145.0, 625.0, 922.0))
 
         # =========================================================================
         # STRICT CAD Z-ORDER LAYERING (SECTION 1E):
@@ -488,8 +489,33 @@ def _fix_page2(page: pymupdf.Page) -> None:
         st_y_in, st_y_out = py2(115.0), py2(106.0)
         st_ex = px2(137.0)
 
-        # --- LAYER 1: ALL ROOM & OPEN TERRACE FILLS ---
-        page.draw_rect(pymupdf.Rect(px2(14.0), py2(706.0), px2(385.0), py2(115.0)), color=None, fill=(0.945, 0.961, 0.976))
+        # --- LAYER 1: ALL ACTIVE ROOM FILLS + FADED PHASE-2 TERRACE ROOM FILLS ---
+        page.draw_rect(pymupdf.Rect(px2(14.0), py2(706.0), px2(385.0), py2(14.0)), color=None, fill=(0.955, 0.969, 0.980))
+
+        # Faded Phase-2 Blueprint Palette (distinguished cleanly from bold Phase-1 solid built!)
+        fut_wall_fill = (182 / 255, 194 / 255, 209 / 255)
+        fut_wall_edge = (148 / 255, 163 / 255, 184 / 255)
+        fut_room_fill = (245 / 255, 248 / 255, 253 / 255)
+        fut_wash_fill = (241 / 255, 248 / 255, 254 / 255)
+        fut_bal_fill = (244 / 255, 251 / 255, 246 / 255)
+        fut_furn_fill = (244 / 255, 239 / 255, 230 / 255)
+        fut_furn_edge = (203 / 255, 190 / 255, 174 / 255)
+        fut_door_col = (214 / 255, 174 / 255, 134 / 255)
+        fut_door_cream = (252 / 255, 249 / 255, 244 / 255)
+        fut_win_col = (135 / 255, 182 / 255, 212 / 255)
+        fut_win_fill = (240 / 255, 248 / 255, 254 / 255)
+        fut_text = (112 / 255, 128 / 255, 148 / 255)
+
+        # Faded Phase-2 Future Room Fills (Rear FUT-R1/R2/R4/R5 + Front FUT-R10/R11/BAL)
+        page.draw_rect(pymupdf.Rect(px2(14.0), py2(706.0), px2(81.5), py2(622.0)), color=None, fill=fut_wash_fill)
+        page.draw_rect(pymupdf.Rect(px2(90.5), py2(706.0), px2(308.5), py2(622.0)), color=None, fill=fut_room_fill)
+        page.draw_rect(pymupdf.Rect(px2(14.0), py2(613.0), px2(158.0), py2(469.0)), color=None, fill=fut_room_fill)
+        page.draw_rect(pymupdf.Rect(px2(167.0), py2(613.0), px2(232.0), py2(469.0)), color=None, fill=fut_room_fill)
+        page.draw_rect(pymupdf.Rect(px2(137.0), py2(283.0), px2(232.0), py2(115.0)), color=None, fill=fut_room_fill)
+        page.draw_rect(pymupdf.Rect(px2(241.0), py2(283.0), px2(385.0), py2(115.0)), color=None, fill=fut_room_fill)
+        page.draw_rect(pymupdf.Rect(px2(14.0), py2(106.0), px2(385.0), py2(14.0)), color=None, fill=fut_bal_fill)
+
+        # Active Phase-1 Room Fills
         page.draw_rect(pymupdf.Rect(wr_x0, wr_yn, wr_x1, wr_ys), color=None, fill=(254 / 255, 243 / 255, 199 / 255))
         page.draw_rect(pymupdf.Rect(wr_x0, ba_yn_mid, wr_x1, ba_yn_div), color=None, fill=(224 / 255, 242 / 255, 254 / 255))
         page.draw_rect(pymupdf.Rect(r3_x0, ba_yn_r3, wr_x1, ba_yn_mid), color=None, fill=(224 / 255, 242 / 255, 254 / 255))
@@ -501,7 +527,19 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.draw_rect(pymupdf.Rect(fl_x1, fl_y_c9, fl_ex, fl_y_m), color=None, fill=(240 / 255, 253 / 255, 244 / 255))
         page.draw_rect(pymupdf.Rect(fl_x0, fl_y_so, fl_x1, st_y_in), color=None, fill=(237 / 255, 233 / 255, 254 / 255))
 
-        # --- LAYER 2: ALL STRUCTURAL & PARTITION WALLS ---
+        # --- LAYER 2: FADED PHASE-2 WALLS + ACTIVE PHASE-1 STRUCTURAL & PARTITION WALLS ---
+        # Faded Phase-2 9"/4.5" walls stacked strictly over G0 IW1/IW5/IW8/IW10/IW11 (drawn before Phase-1 solid walls!)
+        for fwall in (
+            pymupdf.Rect(px2(81.5), py2(706.0), px2(90.5), py2(622.0)),    # FUT-R1/R2 divider (G0)
+            pymupdf.Rect(px2(14.0), py2(622.0), px2(167.0), py2(613.0)),   # FUT-R4 North IW1
+            pymupdf.Rect(px2(158.0), py2(613.0), px2(167.0), py2(469.0)),  # FUT-R4 East IW8 (FUT-R5 stays open!)
+            pymupdf.Rect(px2(137.0), py2(115.0), px2(385.0), py2(106.0)),  # FUT-R10/R11 Front South IW5
+            pymupdf.Rect(px2(232.0), py2(283.0), px2(241.0), py2(115.0)),  # FUT-R10/R11 Divider IW11
+            pymupdf.Rect(px2(137.0), py2(228.0), px2(142.0), py2(106.0)),  # FUT-R10 West IW10 tie along F-ST/L1
+        ):
+            page.draw_rect(fwall, color=fut_wall_edge, fill=fut_wall_fill, width=0.6, dashes="[3 2]")
+        # Faded outer rear/side wall reinforcement hints for FUT-BAL front railing line (G0 OW3 line Y=0..14)
+        page.draw_rect(pymupdf.Rect(px2(14.0), py2(14.0), px2(385.0), py2(6.0)), color=fut_wall_edge, fill=fut_wall_fill, width=0.6, dashes="[3 2]")
         page.draw_rect(pymupdf.Rect(px2(0.0), py2(720.0), px2(14.0), py2(6.0)), color=None, fill=WALL_STROKE)
         page.draw_rect(pymupdf.Rect(px2(0.0), py2(720.0), px2(399.0), py2(706.0)), color=None, fill=WALL_STROKE)
         page.draw_rect(pymupdf.Rect(px2(385.0), py2(720.0), px2(399.0), py2(6.0)), color=None, fill=WALL_STROKE)
@@ -521,16 +559,41 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.draw_rect(pymupdf.Rect(fl_x1, fl_y_m, st_ex, st_y_out), color=None, fill=DARK_SLATE)
         page.draw_rect(pymupdf.Rect(fl_x0, st_y_in, st_ex, st_y_out), color=None, fill=DARK_SLATE)
 
-        # --- LAYER 3: FUTURE GRID LINES, FURNITURE, STAIR SHAFT & EQUIPMENT ---
-        for frect, flbl in (
-            (pymupdf.Rect(px2(16.0), py2(700.0), px2(81.5), py2(624.0)), "FUTURE Wash L\n(FUT-R1: 5'-7½\"×7'-0\")"),
-            (pymupdf.Rect(px2(90.5), py2(700.0), px2(308.5), py2(624.0)), "OPEN REAR TERRACE\n(FUT-R2: 18'-2\"×7'-0\" Lobby)"),
-            (pymupdf.Rect(px2(16.0), py2(613.0), px2(158.0), py2(472.0)), "OPEN REAR TERRACE\n(FUT-R4: 12'-0\"×12'-0\"\nFuture Rear Bedroom)"),
-            (pymupdf.Rect(px2(167.0), py2(613.0), px2(232.0), py2(472.0)), "OPEN\nTERRACE\n(FUT-R5)"),
-        ):
-            page.draw_rect(frect, color=CARD_BORDER, fill=None, width=0.6, dashes="[3 3]")
-            page.insert_textbox(pymupdf.Rect(frect.x0 + 2.0, frect.y0 + 6.0, frect.x1 - 2.0, frect.y1 - 4.0), flbl, fontname="helv", fontsize=5.8, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
+        # --- LAYER 3: FADED PHASE-2 FURNITURE/FIXTURES + ACTIVE FURNITURE, STAIR SHAFT & EQUIPMENT ---
+        # Faded Phase-2 Interior Furniture & Fixtures (matching Page 1/2 architectural detailing, softly muted)
+        # 1) FUT-R1 Wash L fixtures (WC over G0 OW1 edge, Basin, Shower drain) + Overhead Vent Duct
+        page.draw_rect(pymupdf.Rect(px2(18.0), py2(702.0), px2(42.0), py2(676.0)), color=fut_win_col, fill=WHITE, width=0.6, dashes="[2 2]")
+        page.draw_circle(pymupdf.Point(px2(62.0), py2(688.0)), 6.0, color=fut_win_col, fill=fut_win_fill, width=0.6)
+        page.draw_rect(pymupdf.Rect(px2(20.0), py2(640.0), px2(50.0), py2(624.0)), color=fut_win_col, fill=WHITE, width=0.6, dashes="[2 2]")
+        # 2) FUT-R2 Rear Lobby Vanity Counter + Roof Skylight Shaft (FUT-LT, neighbor OW1 stays solid!)
+        page.draw_rect(pymupdf.Rect(px2(180.0), py2(642.0), px2(236.0), py2(624.0)), color=fut_furn_edge, fill=fut_furn_fill, width=0.6, dashes="[2 2]")
+        page.draw_rect(pymupdf.Rect(px2(138.0), py2(700.0), px2(196.0), py2(674.0)), color=fut_win_col, fill=fut_win_fill, width=0.6, dashes="[2 2]")
+        # 3) FUT-R4 Rear Bedroom Double Bed + Side Tables + Almirah on IW8
+        page.draw_rect(pymupdf.Rect(px2(20.0), py2(582.0), px2(98.0), py2(510.0)), color=fut_furn_edge, fill=fut_furn_fill, width=0.7, dashes="[3 2]")
+        page.draw_rect(pymupdf.Rect(px2(22.0), py2(576.0), px2(40.0), py2(516.0)), color=fut_furn_edge, fill=WHITE, width=0.5)
+        page.draw_rect(pymupdf.Rect(px2(138.0), py2(610.0), px2(158.0), py2(536.0)), color=fut_furn_edge, fill=fut_furn_fill, width=0.7, dashes="[2 2]")
+        # 4) FUT-R10 Study Desk + Shelf (placed in South-West corner clear of [F-R9] & INV-BAT-1F at F-IW4!)
+        page.draw_rect(pymupdf.Rect(px2(142.0), py2(158.0), px2(206.0), py2(120.0)), color=fut_furn_edge, fill=fut_furn_fill, width=0.7, dashes="[3 2]")
+        # 5) FUT-R11 Front Lounge Daybed/Sofa + Table + Wardrobe Niche on IW11
+        page.draw_rect(pymupdf.Rect(px2(242.0), py2(226.0), px2(262.0), py2(154.0)), color=fut_furn_edge, fill=fut_furn_fill, width=0.7, dashes="[2 2]")
+        page.draw_rect(pymupdf.Rect(px2(304.0), py2(198.0), px2(378.0), py2(132.0)), color=fut_furn_edge, fill=fut_furn_fill, width=0.7, dashes="[3 2]")
+        page.draw_circle(pymupdf.Point(px2(335.0), py2(214.0)), 11.0, color=fut_furn_edge, fill=fut_furn_fill, width=0.6)
+        # 6) FUT-BAL Sit-out Table & Chairs (East) + Relocated [FUT] INV-BAT-1F Bay on F-T1 West (outdoors!)
+        page.draw_circle(pymupdf.Point(px2(315.0), py2(60.0)), 13.0, color=fut_furn_edge, fill=fut_furn_fill, width=0.6)
+        page.draw_rect(pymupdf.Rect(px2(18.0), py2(46.0), px2(78.0), py2(20.0)), color=fut_door_col, fill=fut_door_cream, width=0.8, dashes="[3 2]")
 
+        # Faded Phase-2 Doors (Swing Arcs) & Windows (Drawn BEFORE Active Phase-1 Overlay!)
+        _draw_swing_door(page, pymupdf.Rect(px2(81.5), py2(672.0), px2(90.5), py2(642.0)), px2(81.5), py2(672.0), py2(642.0) - py2(672.0), 180.0, 90.0, cutout_fill=fut_door_cream, stroke_col=fut_door_col, leaf_width=1.1)
+        _draw_swing_door(page, pymupdf.Rect(px2(158.0), py2(516.0), px2(167.0), py2(480.0)), px2(158.0), py2(516.0), py2(480.0) - py2(516.0), 180.0, 90.0, cutout_fill=fut_door_cream, stroke_col=fut_door_col, leaf_width=1.1)
+        _draw_swing_door(page, pymupdf.Rect(px2(232.0), py2(204.0), px2(241.0), py2(170.0)), px2(232.0), py2(204.0), py2(170.0) - py2(204.0), 180.0, 90.0, cutout_fill=fut_door_cream, stroke_col=fut_door_col, leaf_width=1.1)
+        _draw_swing_door(page, pymupdf.Rect(px2(252.0), py2(115.0), px2(288.0), py2(106.0)), px2(252.0), py2(106.0), px2(288.0) - px2(252.0), 90.0, 0.0, cutout_fill=fut_door_cream, stroke_col=fut_door_col, leaf_width=1.1)
+        # Faded Windows & Lights (FUT-W1 -> Shaft, FUT-W5 -> N, FUT-W6 -> N, FUT-W7 -> E Garden)
+        page.draw_rect(pymupdf.Rect(px2(54.0), py2(622.0), px2(102.0), py2(613.0)), color=fut_win_col, fill=fut_win_fill, width=0.7, dashes="[2 2]")
+        page.draw_rect(pymupdf.Rect(px2(168.0), py2(115.0), px2(216.0), py2(106.0)), color=fut_win_col, fill=fut_win_fill, width=0.7, dashes="[2 2]")
+        page.draw_rect(pymupdf.Rect(px2(306.0), py2(115.0), px2(366.0), py2(106.0)), color=fut_win_col, fill=fut_win_fill, width=0.7, dashes="[2 2]")
+        page.draw_rect(pymupdf.Rect(px2(385.0), py2(223.0), px2(399.0), py2(175.0)), color=fut_win_col, fill=fut_win_fill, width=0.7, dashes="[2 2]")
+
+        # Active Phase-1 Wardrobe, Stair Shaft & Outdoor Mechanical Units (Crisp Solid ON TOP!)
         page.draw_rect(pymupdf.Rect(px2(183.5), py2(458.0), px2(205.5), py2(380.0)), color=TEAK_FILL, fill=TEAK_LIGHT, width=0.8)
         st_x0, st_xw, st_x1 = px2(14.0), px2(44.0), px2(98.0)
         st_yn, st_ym, st_ys = py2(324.0), py2(290.0), py2(256.0)
@@ -541,7 +604,8 @@ def _fix_page2(page: pymupdf.Page) -> None:
             page.draw_line(pymupdf.Point(xk, st_yn), pymupdf.Point(xk, st_ym), color=DARK_SLATE, width=0.45)
             page.draw_line(pymupdf.Point(xk, st_ym), pymupdf.Point(xk, st_ys), color=DARK_SLATE, width=0.45)
         page.draw_rect(pymupdf.Rect(px2(18.0), st_y_in, px2(54.0), st_y_out), color=(194 / 255, 65 / 255, 12 / 255), fill=(254 / 255, 215 / 255, 170 / 255), width=0.8)
-        page.draw_rect(pymupdf.Rect(px2(137.0), py2(186.0), px2(161.0), py2(120.0)), color=RED_DARK, fill=(1.0, 237 / 255, 213 / 255), width=1.0)
+        # INV-BAT-1F mounted outdoors on F-IW4 (North-shaded 9" wall of [F-R8], directly below East Chhat PV array for shortest DC run!)
+        page.draw_rect(pymupdf.Rect(px2(186.0), py2(283.0), px2(252.0), py2(259.0)), color=RED_DARK, fill=(1.0, 237 / 255, 213 / 255), width=1.0)
 
         # --- LAYER 4: ALL DOORS (WITH 90-DEG DASHED ARCS), SLIDERS & WINDOWS ON TOP ---
         _draw_swing_door(page, pymupdf.Rect(px2(325.0), ba_yn_div, px2(355.0), wr_yn), px2(325.0), ba_yn_div, px2(355.0) - px2(325.0), -90.0, 0.0)
@@ -550,7 +614,8 @@ def _fix_page2(page: pymupdf.Page) -> None:
         _draw_swing_door(page, pymupdf.Rect(px2(128.0), py2(426.0), px2(137.0), py2(390.0)), px2(128.0), py2(426.0), py2(390.0) - py2(426.0), 180.0, 90.0)
         _draw_swing_door(page, pymupdf.Rect(px2(179.0), py2(360.0), px2(183.5), py2(324.0)), px2(183.5), py2(324.0), py2(324.0) - py2(360.0), 0.0, -90.0)
         _draw_swing_door(page, pymupdf.Rect(px2(82.0), fl_y_s, px2(112.0), fl_y_so), px2(112.0), fl_y_so, px2(112.0) - px2(82.0), 90.0, 180.0)
-        _draw_sliding_door(page, pymupdf.Rect(px2(245.0), mb_ys_in, px2(317.0), mb_ys))
+        # Shifted F-D7 6'-0" Slider East to X=258..330" to leave 5'-10" unobstructed exterior F-IW4 wall for INV-BAT-1F!
+        _draw_sliding_door(page, pymupdf.Rect(px2(258.0), mb_ys_in, px2(330.0), mb_ys))
 
         page.draw_rect(pymupdf.Rect(px2(260.0), py2(622.0), px2(296.0), ba_yn_mid), color=WINDOW_BLUE, fill=WHITE, width=0.8)
         page.draw_rect(pymupdf.Rect(px2(385.0), py2(676.0), px2(399.0), py2(652.0)), color=WINDOW_BLUE, fill=WHITE, width=0.8)
@@ -560,10 +625,34 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.draw_rect(pymupdf.Rect(fl_x1, py2(226.0), st_ex, py2(204.0)), color=WINDOW_BLUE, fill=WINDOW_FILL, width=0.8)
         page.draw_rect(pymupdf.Rect(px2(68.0), st_y_in, px2(102.0), st_y_out), color=WINDOW_BLUE, fill=WINDOW_FILL, width=0.8)
 
-        # --- LAYER 5: ALL LABELS, PILLS & DIMENSION CALLOUTS ON TOP ---
-        for wx, wy, wtag in ((px2(1.0), py2(390.0), "OW4"), (px2(190.0), py2(716.0), "OW1 (Rear Boundary)"), (px2(386.0), py2(390.0), "OW2")):
-            page.insert_text(pymupdf.Point(wx, wy), wtag, fontname="hebo", fontsize=4.8, color=WHITE)
-        page.insert_text(pymupdf.Point(px2(190.0), iw2_y1 - 2.2), "F-IW2 (Over G0 IW2)", fontname="hebo", fontsize=4.5, color=WHITE)
+        # --- LAYER 5: ALL WALL ID LABELS, PILLS & DIMENSION CALLOUTS ON TOP ---
+        for wx, wy, wtag in (
+            (px2(185.0), py2(716.0), "OW1 (Rear Boundary)"),
+            (px2(236.0), py2(616.0), "F-IW1"),
+            (px2(272.0), py2(536.0), "F-IW9"),
+            (px2(215.0), iw2_y1 - 2.2, "F-IW2 (Over G0 IW2)"),
+            (px2(345.0), mb_ys - 2.2, "F-IW4"),
+            (px2(192.0), mb_ys - 2.2, "F-IW4 (INV-BAT Wall)"),
+            (px2(24.0), py2(328.0), "F-IW7"),
+            (px2(30.0), fl_y_so - 2.2, "F-IW12"),
+            (px2(103.5), st_y_out - 2.2, "F-C4C5"),
+        ):
+            page.insert_text(pymupdf.Point(wx, wy), wtag, fontname="hebo", fontsize=4.4, color=WHITE)
+        # Vertical 9"/14" walls use crisp rotated vertical labels so text stays 100% inside wall thickness!
+        for wx, wy, wtag in (
+            (px2(9.0), py2(385.0), "OW4"),
+            (px2(394.0), py2(385.0), "OW2"),
+            (px2(134.0), py2(358.0), "F-IW10"),
+            (px2(238.5), py2(568.0), "F-IW11"),
+            (px2(315.0), py2(656.0), "F-IW13"),
+        ):
+            page.insert_text(pymupdf.Point(wx, wy), wtag, fontname="hebo", fontsize=4.5, color=WHITE, rotate=90)
+        # Thin 4.5" Wall & Faded Phase-2 Wall ID Tags
+        _draw_pill(page, pymupdf.Rect(px2(148.0), py2(442.0), px2(177.0), py2(433.0)), "F-IW6", DARK_SLATE, WHITE, fill_col=DARK_SLATE, fontsize=4.2)
+        page.insert_text(pymupdf.Point(px2(114.0), py2(616.0)), "F-IW1 (Fut)", fontname="hebo", fontsize=4.2, color=fut_text)
+        page.insert_text(pymupdf.Point(px2(142.0), py2(552.0)), "F-IW8", fontname="hebo", fontsize=4.2, color=fut_text)
+        page.insert_text(pymupdf.Point(px2(238.5), py2(150.0)), "F-IW11", fontname="hebo", fontsize=4.2, color=fut_text, rotate=90)
+        page.insert_text(pymupdf.Point(px2(218.0), py2(109.0)), "F-IW5 (Fut)", fontname="hebo", fontsize=4.2, color=fut_text)
 
         _draw_pill(page, pymupdf.Rect(px2(316.0), wr_yn + 3.5, px2(360.0), wr_yn + 13.5), "F-D9 (2'-6\")", DOOR_AMBER, DOOR_AMBER, fontsize=5.0)
         _draw_pill(page, pymupdf.Rect(px2(256.0), py2(622.0) - 13.0, px2(300.0), py2(622.0) - 2.0), "F-V2 (3'-0\")", WINDOW_BLUE, WINDOW_BLUE, fontsize=5.2)
@@ -573,7 +662,7 @@ def _fix_page2(page: pymupdf.Page) -> None:
         _draw_pill(page, pymupdf.Rect(px2(139.0), py2(414.0), px2(178.0), py2(404.0)), "F-D4 (3')", DOOR_AMBER, DOOR_AMBER, fontsize=5.0)
         _draw_pill(page, pymupdf.Rect(px2(52.0), py2(352.0), px2(104.0), py2(342.0)), "F-W3 (4'-0\" Int)", WINDOW_BLUE, WINDOW_BLUE, fontsize=5.2)
         _draw_pill(page, pymupdf.Rect(px2(188.0), py2(322.0), px2(228.0), py2(312.0)), "F-D5 (3')", DOOR_AMBER, DOOR_AMBER, fontsize=5.0)
-        _draw_pill(page, pymupdf.Rect(px2(236.0), mb_ys + 3.0, px2(326.0), mb_ys + 14.0), "F-D7: 6'-0\" Slider <-> F-T1", WINDOW_BLUE, WINDOW_BLUE, fontsize=5.4)
+        _draw_pill(page, pymupdf.Rect(px2(256.0), mb_ys + 3.0, px2(346.0), mb_ys + 14.0), "F-D7: 6'-0\" Slider <-> F-T1", WINDOW_BLUE, WINDOW_BLUE, fontsize=5.3)
         _draw_pill(page, pymupdf.Rect(px2(342.0), py2(381.0), px2(383.0), py2(371.0)), "F-W4 (4')", WINDOW_BLUE, WINDOW_BLUE, fontsize=5.0)
         _draw_pill(page, pymupdf.Rect(px2(74.0), fl_y_s - 12.0, px2(116.0), fl_y_s - 2.0), "F-D10 (2'-6\")", DOOR_AMBER, DOOR_AMBER, fontsize=4.8)
         _draw_pill(page, pymupdf.Rect(st_ex + 2.0, py2(221.0), st_ex + 44.0, py2(209.0)), "F-W1B (3')", WINDOW_BLUE, WINDOW_BLUE, fontsize=4.8)
@@ -586,61 +675,76 @@ def _fix_page2(page: pymupdf.Page) -> None:
         page.insert_text(pymupdf.Point(wr_x1 - 32.0, ba_yn_r3 + 10.0), "13'-10\" Total", fontname="hebo", fontsize=4.6, color=RED_DARK)
         page.insert_textbox(pymupdf.Rect(wr_x0 + 4.0, ba_yn_mid + 12.0, px2(322.0), ba_yn_div - 14.0), "[F-R6] BIG MASTER WASHROOM (~112 sf)\nLower Bay: 12'-0\"×6'-1\" (73 sf) | OW2 Outer\nDouble Vanity + Shower | Aligns R6 Walls", fontname="hebo", fontsize=5.2, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(r3_x0 + 2.0, ba_yn_r3 + 14.0, wr_x1 - 2.0, ba_yn_mid - 2.0), "WC WET CORE\n5'-7½\" × 7'-0\"\n(39.4 sf)\n100% SYNCED\nOVER G0 R3\n-> OW2 Stack", fontname="hebo", fontsize=5.1, color=BLUE_HDR, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(wr_x0 + 6.0, wr_yn + 14.0, wr_x1 - 6.0, wr_ys - 4.0), "[F-DR] WALK-IN WARDROBE\n<-- 12'-0\" W  x  5'-6\" D --> (66.0 sq. ft.)\nBuffer Between Master Bedroom & Washroom", fontname="hebo", fontsize=5.8, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(wr_x0 + 6.0, wr_yn + 14.0, wr_x1 - 6.0, wr_ys - 4.0), "[F-R6D] WALK-IN WARDROBE\n<-- 12'-0\" W  x  5'-6\" D --> (66.0 sq. ft.)\nBuffer Between [F-R8] Master & [F-R6] Bath", fontname="hebo", fontsize=5.8, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(px2(16.0), py2(420.0), px2(106.0), py2(365.0)), "[F-R7] 1F Kitchen\n9'-6\" × 9'-9\"\n(92.6 sq. ft.)", fontname="hebo", fontsize=6.6, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_text(pymupdf.Point(px2(16.0), py2(354.0)), "Greywater -> Ext. Grease Trap (OW4)", fontname="hebo", fontsize=4.6, color=(154 / 255, 52 / 255, 18 / 255))
         page.insert_text(pymupdf.Point(px2(18.0), py2(365.0)), "6\" Chimney Duct -> Roof Cowl", fontname="hebo", fontsize=4.8, color=RED_DARK)
         page.insert_textbox(pymupdf.Rect(px2(138.0), py2(322.0), px2(178.0), py2(290.0)), "3'-6\"×14'-9\"\nGallery\n-> Rear", fontname="hebo", fontsize=4.6, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(px2(215.0), py2(412.0), px2(375.0), py2(335.0)), "[F-H1] MASTER BEDROOM SUITE\n16'-10\" × 14'-9\" (~248 sq. ft.)\nFlush Almirah + F-D6 to 12'×5'-6\" Wardrobe", fontname="hebo", fontsize=7.0, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(215.0), py2(412.0), px2(375.0), py2(335.0)), "[F-R8] MASTER BEDROOM SUITE\n16'-10\" × 14'-9\" (~248 sq. ft.)\nFlush Almirah + F-D6 to 12'×5'-6\" Wardrobe", fontname="hebo", fontsize=7.0, color=SLATE_TEXT, align=pymupdf.TEXT_ALIGN_CENTER)
         page.insert_textbox(pymupdf.Rect(st_x0 + 2.0, st_yn + 14.0, st_x1 - 2.0, st_ys - 4.0), "STACKED STAIR SHAFT\nR9 Up + MS-STAIR\nTo +26' Shed Roof", fontname="hebo", fontsize=5.2, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(px2(30.0), py2(252.0), px2(182.0), py2(204.0)), "[F-L1] Stair Lobby\n(Over R9, Open Exit Landing)", fontname="hebo", fontsize=5.4, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(fl_x0 + 3.0, fl_y_so + 34.0, fl_x1 - 3.0, st_y_in - 2.0), "[F-ST] STORE ROOM\n9'-6\" W × 6'-6\" D (61.8 sf)\n4.5\" AAC on TB-C4C5 (0\" Slab-Flush)", fontname="hebo", fontsize=5.2, color=(91 / 255, 33 / 255, 182 / 255), align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(px2(137.5), py2(184.0), px2(160.5), py2(122.0)), "INV\n+BAT\n(Out)\n5.5'×\n2.0'", fontname="hebo", fontsize=4.6, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(px2(163.0), py2(170.0), px2(236.0), py2(138.0)), "<- INV-BAT-1F (Ext.)\n5'-6\"×2'-0\"×6'-6\"H\nVentilated Outdoor Hood", fontname="hebo", fontsize=4.6, color=RED_DARK, align=pymupdf.TEXT_ALIGN_LEFT)
-        page.insert_textbox(pymupdf.Rect(216.0, 835.0, 326.0, 862.0), "(F-T1 West: 9'-6\"×8'-6\" / Ext. Inv Site)", fontname="helv", fontsize=5.5, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(380.0, 692.0, 476.0, 742.0), "FUTURE Study\n(FUT-R10: 7'-11\"×14'\nRelocates INV-BAT Fwd)", fontname="helv", fontsize=5.6, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(450.0, 705.0, 598.0, 745.0), "FUTURE Master Front\n(FUT-R11: 12'×14')", fontname="helv", fontsize=6.2, color=ASPHALT, align=pymupdf.TEXT_ALIGN_CENTER)
-        page.insert_textbox(pymupdf.Rect(365.0, 780.0, 480.0, 795.0), "Terrace Slope 1:80 -> RWH", fontname="hebo", fontsize=6.0, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(30.0), py2(252.0), px2(182.0), py2(204.0)), "[F-R9] Stair Lobby\n(Over R9, Open Exit Landing)", fontname="hebo", fontsize=5.4, color=GREEN_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(fl_x0 + 3.0, fl_y_so + 34.0, fl_x1 - 3.0, st_y_in - 2.0), "[F-R9S] STORE ROOM\n9'-6\" W × 6'-6\" D (61.8 sf)\n4.5\" AAC on TB-C4C5 (0\" Flush)", fontname="hebo", fontsize=5.2, color=(91 / 255, 33 / 255, 182 / 255), align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(187.0), py2(281.0), px2(251.0), py2(261.0)), "INV-BAT-1F\n5'-6\"×2' (Out)", fontname="hebo", fontsize=4.6, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(182.0), py2(257.0), px2(256.0), py2(232.0)), "^ INV-BAT-1F on F-IW4\nCool N-Shade | Shortest PV Wire", fontname="hebo", fontsize=4.4, color=RED_DARK, align=pymupdf.TEXT_ALIGN_CENTER)
+        # Faded Phase-2 Pill Callouts & Room Labels (Drawn below Phase-1 bold labels so Phase-1 stays prominent!)
+        _draw_pill(page, pymupdf.Rect(px2(92.0), py2(666.0), px2(132.0), py2(656.0)), "FUT-D2 (2'-6\")", fut_door_col, fut_text, fill_col=WHITE, fontsize=4.6)
+        _draw_pill(page, pymupdf.Rect(px2(54.0), py2(635.0), px2(102.0), py2(625.0)), "FUT-W1 (4')", fut_win_col, fut_text, fill_col=WHITE, fontsize=4.7)
+        _draw_pill(page, pymupdf.Rect(px2(114.0), py2(506.0), px2(156.0), py2(496.0)), "FUT-D1 (3')", fut_door_col, fut_text, fill_col=WHITE, fontsize=4.7)
+        _draw_pill(page, pymupdf.Rect(px2(190.0), py2(196.0), px2(230.0), py2(186.0)), "FUT-D11", fut_door_col, fut_text, fill_col=WHITE, fontsize=4.6)
+        _draw_pill(page, pymupdf.Rect(px2(168.0), py2(104.0), px2(216.0), py2(94.0)), "FUT-W5 (4')", fut_win_col, fut_text, fill_col=WHITE, fontsize=4.7)
+        _draw_pill(page, pymupdf.Rect(px2(250.0), py2(104.0), px2(292.0), py2(94.0)), "FUT-D14 (3')", fut_door_col, fut_text, fill_col=WHITE, fontsize=4.6)
+        _draw_pill(page, pymupdf.Rect(px2(310.0), py2(104.0), px2(362.0), py2(94.0)), "FUT-W6 (5')", fut_win_col, fut_text, fill_col=WHITE, fontsize=4.7)
+        _draw_pill(page, pymupdf.Rect(px2(342.0), py2(204.0), px2(383.0), py2(194.0)), "FUT-W7 (4')", fut_win_col, fut_text, fill_col=WHITE, fontsize=4.7)
+
+        page.insert_textbox(pymupdf.Rect(px2(18.0), py2(669.0), px2(80.0), py2(640.0)), "[FUT-R1] Wash L\n5'-7½\"×7'-0\"\n(Roof Duct)", fontname="hebo", fontsize=4.8, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(138.0), py2(697.0), px2(196.0), py2(675.0)), "FUT-LT Skylight\n(0 OW1 Win)", fontname="helv", fontsize=4.6, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(115.0), py2(670.0), px2(250.0), py2(644.0)), "[FUT-R2] FUTURE REAR LOBBY\n18'-2\"×7'-0\" (Over R2) | Open Now", fontname="hebo", fontsize=5.4, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(24.0), py2(610.0), px2(138.0), py2(582.0)), "[FUT-R4] FUTURE BEDROOM\n12'-0\"×12'-0\" (144 sf)\nOpen Terrace Today", fontname="hebo", fontsize=5.4, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(168.0), py2(575.0), px2(231.0), py2(510.0)), "[FUT-R5]\nAlcove\n5'-5\"×12'-0\"\n(65 sf)", fontname="hebo", fontsize=5.2, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(142.0), py2(156.0), px2(204.0), py2(122.0)), "[FUT-R10]\nSTUDY DESK\n7'-11\"×14'\n(110.8 sf)", fontname="hebo", fontsize=4.8, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(258.0), py2(256.0), px2(378.0), py2(214.0)), "[FUT-R11] FUTURE FRONT SUITE\n12'-0\"×14'-0\" (168.0 sf)\nVia F-D7 6'-0\" Slider", fontname="hebo", fontsize=5.5, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(18.0), py2(45.0), px2(78.0), py2(21.0)), "[FUT] INV-BAT\nReloc. Zone", fontname="hebo", fontsize=4.6, color=fut_door_col, align=pymupdf.TEXT_ALIGN_CENTER)
+        page.insert_textbox(pymupdf.Rect(px2(92.0), py2(82.0), px2(288.0), py2(28.0)), "F-T1 OPEN TERRACE TODAY  ->  [FUT-BAL] FUTURE BALCONY\n30'-11\" × 7'-8\" (237.0 sf Over R12 + F-T1 West)  |  Terrace Slope 1:80 -> RWH", fontname="hebo", fontsize=5.5, color=fut_text, align=pymupdf.TEXT_ALIGN_CENTER)
 
         # 5) Update Legend Rows (exact color-matched 34.44pt row pitch!) & Notes on Page 2
         _redact_text_rect(page, pymupdf.Rect(76.0, 1052.0, 428.0, 1284.0))
-        page.insert_text(pymupdf.Point(78.6, 1066.0), "F-R6  Synced Big Master Washroom", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
-        page.insert_text(pymupdf.Point(322.0, 1066.0), "~112 sf (Over G0 R3)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
-        page.insert_text(pymupdf.Point(78.6, 1100.5), "F-H1  Master Bedroom Suite (to OW2)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(78.6, 1066.0), "F-R6   Synced Big Master Washroom", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(322.0, 1066.0), "~112 sf (Over G0 R3/R6)", fontname="hebo", fontsize=6.9, color=DARK_SLATE)
+        page.insert_text(pymupdf.Point(78.6, 1100.5), "F-R8   Master Bedroom Suite (to OW2)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1100.5), "16'-10\"×14'-9\" (248 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         page.draw_rect(pymupdf.Rect(43.0, 1123.9, 64.6, 1140.4), color=(91 / 255, 33 / 255, 182 / 255), fill=(237 / 255, 233 / 255, 254 / 255), width=0.8)
-        page.insert_text(pymupdf.Point(78.6, 1135.0), "F-ST  Store Room (Front of Stairs)", fontname="hebo", fontsize=7.0, color=(91 / 255, 33 / 255, 182 / 255))
+        page.insert_text(pymupdf.Point(78.6, 1135.0), "F-R9S  Store Room (Front of Stairs)", fontname="hebo", fontsize=7.0, color=(91 / 255, 33 / 255, 182 / 255))
         page.insert_text(pymupdf.Point(330.0, 1135.0), "9'-6\"×6'-6\" (61.8 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
-        page.insert_text(pymupdf.Point(78.6, 1169.5), "F-R7  First Floor Kitchen (Stacked)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(78.6, 1169.5), "F-R7   First Floor Kitchen (Stacked)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1169.5), "9'-6\"×9'-9\" (92.6 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
-        page.insert_text(pymupdf.Point(78.6, 1204.0), "F-DR  Walk-in Wardrobe Buffer (R6)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(78.6, 1204.0), "F-R6D  Walk-in Wardrobe Buffer (R6)", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1204.0), "12'-0\"×5'-6\" (66.0 sf)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
-        page.insert_text(pymupdf.Point(78.6, 1238.5), "F-L1  Stair Hub + 3'-6\" Entry Gallery", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(78.6, 1238.5), "F-R9   Stair Hub + 3'-6\" Entry Gallery", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1238.5), "9'-6\"×10'-3\" (+Gallery)", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
         page.insert_text(pymupdf.Point(78.6, 1273.0), "Master Built-in Flush Almirah", fontname="hebo", fontsize=7.0, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(330.0, 1273.0), "6'-6\"×1'-10\"×10'-0\" H", fontname="hebo", fontsize=7.0, color=DARK_SLATE)
-        # Sync Right Legend Future Expansion rows (Rows 3..6 at y=1135, 1169.5, 1204, 1238.5) with active F-ST & F-R6 WC deductions!
+        # Sync Right Legend Future Expansion rows (Rows 3..6 at y=1135, 1169.5, 1204, 1238.5) with unified F-R* names!
         _redact_text_rect(page, pymupdf.Rect(464.0, 1120.0, 810.0, 1250.0))
         page.insert_text(pymupdf.Point(465.8, 1135.0), "FUT-R4/R5  Future Rear Bedroom + Alcove", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(718.0, 1135.0), "209.0 sf (Faded)", fontname="hebo", fontsize=7.1, color=DARK_SLATE)
         page.insert_text(pymupdf.Point(465.8, 1169.5), "FUT-R11  Future Front Suite (via F-D7 Slider)", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(718.0, 1169.5), "168.0 sf (Faded)", fontname="hebo", fontsize=7.1, color=DARK_SLATE)
-        page.insert_text(pymupdf.Point(465.8, 1204.0), "FUT-R10  Future Study (Over R10; INV-BAT Moves)", fontname="hebo", fontsize=7.2, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(465.8, 1204.0), "FUT-R10  Future Study (INV-BAT -> F-T1 W)", fontname="hebo", fontsize=7.2, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(718.0, 1204.0), "110.8 sf (Faded)", fontname="hebo", fontsize=7.1, color=DARK_SLATE)
         page.insert_text(pymupdf.Point(465.8, 1238.5), "FUT-R1/R2  Future Wash L + Rear Lobby (No R3)", fontname="hebo", fontsize=7.2, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(718.0, 1238.5), "166.6 sf (Faded)", fontname="hebo", fontsize=7.1, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(464.0, 1265.0, 810.0, 1288.0))
-        page.insert_text(pymupdf.Point(465.8, 1280.0), "MS-STAIR Stacked in [F-L1] Shed", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
-        page.insert_text(pymupdf.Point(672.0, 1280.0), "Over R9 (Ext. INV-BAT-1F Cab)", fontname="hebo", fontsize=6.8, color=DARK_SLATE)
+        page.insert_text(pymupdf.Point(465.8, 1280.0), "MS-STAIR Stacked in [F-R9] Shed", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
+        page.insert_text(pymupdf.Point(672.0, 1280.0), "Over R9 (INV-BAT @ F-IW4)", fontname="hebo", fontsize=6.8, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(464.0, 1295.0, 810.0, 1315.0))
         page.insert_text(pymupdf.Point(465.8, 1307.0), "F-D7 Wide Glass Slider (Demountable Frame)", fontname="hebo", fontsize=7.4, color=SLATE_TEXT)
         page.insert_text(pymupdf.Point(710.0, 1307.0), "6'-0\" W × 7'-0\" H", fontname="hebo", fontsize=7.2, color=DARK_SLATE)
         _redact_text_rect(page, pymupdf.Rect(40.0, 1446.0, 780.0, 1468.0))
         page.insert_text(
             pymupdf.Point(44.5, 1460.0),
-            "3. Slab-Flush Support (0\" Drop Soffit): F-ST (G-2: C4-C5) & F-L1 use 4.5\" AAC on 18\"×6\" slab-flush bands; F-R6 WC core stacks over G0 R3.",
+            "3. Zero-Drop & Faded Phase-2 Blueprint: [F-R9S]/[F-R9] on 18\"×6\" flush bands (0\" drop); faded FUT-* walls stack on G0; INV-BAT-1F on shaded F-IW4.",
             fontname="helv",
-            fontsize=6.8,
+            fontsize=6.6,
             color=GREEN_DARK,
         )
 
@@ -660,9 +764,12 @@ def _fix_page3(page: pymupdf.Page) -> None:
     def py3(iny: float) -> float:
         return 927.96 - iny * 1.0828
 
-    # Clear plot canvas & table spec cells before strict Z-order redraw (zero legacy ghost elements!)
+    # Clear plot canvas & table spec cells (all 3 text columns for Rows 1, 3, 5, 6) before redraw!
     _redact_text_rect(page, pymupdf.Rect(195.0, 148.0, 628.0, 929.0))
+    _redact_text_rect(page, pymupdf.Rect(75.0, 1058.0, 800.0, 1088.0))
+    _redact_text_rect(page, pymupdf.Rect(240.0, 1168.0, 800.0, 1196.0))
     _redact_text_rect(page, pymupdf.Rect(350.0, 1058.0, 800.0, 1365.0))
+    _redact_text_rect(page, pymupdf.Rect(75.0, 1278.0, 800.0, 1365.0))
     _redact_text_rect(page, pymupdf.Rect(40.0, 1438.0, 760.0, 1465.0))
     # Clear Front/F-ST old Chhat labels & optional strip note cleanly
     page.draw_rect(pymupdf.Rect(px3(16.0), py3(226.0), px3(135.0), py3(110.0)), color=None, fill=WHITE)
@@ -700,7 +807,7 @@ def _fix_page3(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(px3(154.0), py3(114.0), px3(372.0), py3(50.0)),
-        "F-T1 / [F-ST] PANEL-FREE UTILITY ZONE\nAll Solar Clustered on East Chhat (Zero Spread!)\nOptional +2 Panels (+1.17 kW) on [F-ST] Only If Needed",
+        "F-T1 / [F-R9S] PANEL-FREE UTILITY ZONE\nAll Solar Clustered on East Chhat (Zero Spread!)\nOptional +2 Panels (+1.17 kW) on [F-R9S] Only If Needed",
         fontname="hebo",
         fontsize=6.2,
         color=BLUE_HDR,
@@ -828,7 +935,7 @@ def _fix_page3(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(px3(16.0), py3(220.0), px3(134.0), py3(114.0)),
-        "[F-ST] ROOF CLEAR\n(10'-3\"×10'-2\", 104 sf)\nKept Free of Scattered PV\n(Optional +2 Panels)",
+        "[F-R9S] ROOF CLEAR\n(10'-3\"×10'-2\", 104 sf)\nKept Free of Scattered PV\n(Optional +2 Panels)",
         fontname="hebo",
         fontsize=5.6,
         color=GREEN_DARK,
@@ -861,7 +968,7 @@ def _fix_page3(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(px3(16.0), py3(322.0), px3(96.0), py3(260.0)),
-        "MS-STAIR\nLow Roof\nHatch\n(In [F-L1])",
+        "MS-STAIR\nLow Roof\nHatch\n(In [F-R9])",
         fontname="hebo",
         fontsize=5.0,
         color=SLATE_TEXT,
@@ -876,10 +983,21 @@ def _fix_page3(page: pymupdf.Page) -> None:
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
 
-    # Legend Table Specs (Rows 1..6) + Bottom Sync Check
+    # Legend Table Left/Mid Columns (Synced Rows 1, 3, 5, 6) + Right Specs (Rows 1..6) + Bottom Sync Check
+    page.insert_text(pymupdf.Point(78.6, 1074.5), "7.15/7.61 kWp Solar PV", fontname="hebo", fontsize=7.8, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1070.5), "13 × (7'-6\"×3'-9\")", fontname="hebo", fontsize=7.3, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1078.5), "~385 sf (19'×25'-10\")", fontname="helv", fontsize=7.1, color=DARK_SLATE)
+    page.insert_text(pymupdf.Point(242.7, 1181.5), "8'-0\" × 5'-4\" × 4'-6\" H", fontname="hebo", fontsize=7.3, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1189.5), "(300 LPD, 30 tubes)", fontname="helv", fontsize=7.1, color=DARK_SLATE)
+    page.insert_text(pymupdf.Point(78.6, 1296.0), "Open Terraces (Unbuilt)", fontname="hebo", fontsize=7.8, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1292.0), "F-T1 (~960) + Rear (375)", fontname="hebo", fontsize=7.1, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1300.0), "+ [F-R9S] (104 sq. ft.)", fontname="helv", fontsize=7.1, color=DARK_SLATE)
+    page.insert_text(pymupdf.Point(78.6, 1351.5), "Optional [F-R9S] PV", fontname="hebo", fontsize=7.8, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1347.5), "10'-3\" × 10'-2\" Bay", fontname="hebo", fontsize=7.3, color=SLATE_TEXT)
+    page.insert_text(pymupdf.Point(242.7, 1355.5), "(+2 panels / +1.17 kW)", fontname="helv", fontsize=7.1, color=DARK_SLATE)
     page.insert_textbox(
         pymupdf.Rect(388.0, 1061.0, 785.0, 1085.0),
-        "13 Panels (7'-6\"×3'-9\" / 2278×1134mm) = 7.15 kWp (@550W) or 7.61 kWp (@585W TOPCon); packed 12°S in ONE ~385 sf East Chhat block (19'-0\"×25'-10\").",
+        "13 Panels (7'-6\"×3'-9\" / 2278×1134mm) = 7.15 kWp (@550W) or 7.61 kWp (@585W TOPCon); packed 12°S in ONE ~385 sf [F-R8]+[F-R6D] block (19'-0\"×25'-10\").",
         fontname="helv",
         fontsize=6.7,
         color=SLATE_TEXT,
@@ -900,28 +1018,28 @@ def _fix_page3(page: pymupdf.Page) -> None:
     )
     page.insert_textbox(
         pymupdf.Rect(388.0, 1226.0, 785.0, 1251.0),
-        "Stacked inside [F-L1] over R9 stair shaft exiting via low waterproof hatch (<=18\" tall, zero PV shade); outdoor INV-BAT-1F sits on [F-ST] East wall.",
+        "Stacked inside [F-R9] over R9 stair shaft (low hatch <=18\" tall); outdoor INV-BAT-1F mounts on cool shaded F-IW4 ([F-R8] front) right under PV!",
         fontname="helv",
         fontsize=7.0,
         color=SLATE_TEXT,
     )
     page.insert_textbox(
         pymupdf.Rect(388.0, 1281.0, 785.0, 1306.0),
-        "Front F-T1 (~960 sf), [F-ST] (104 sf) & Rear FUT-R1/2/4/5 remain 100% open & unshaded; zero scattered PV frames across minor roof bays.",
+        "Front F-T1 (~960 sf), [F-R9S] (104 sf) & Rear FUT-R1/2/4/5 remain 100% open & unshaded; zero scattered PV frames across minor roof bays.",
         fontname="helv",
         fontsize=7.0,
         color=SLATE_TEXT,
     )
     page.insert_textbox(
         pymupdf.Rect(388.0, 1336.0, 785.0, 1361.0),
-        "Strictly 12-panel (6.60/7.02 kWp) avoids any AM OHT-1 shade on P13; or add +2 panels (+1.17 kW) on [F-ST] if max 8.25-8.78 kWp needed.",
+        "Strictly 12-panel (6.60/7.02 kWp) avoids any AM OHT-1 shade on P13; or add +2 panels (+1.17 kW) on [F-R9S] if max 8.25-8.78 kWp needed.",
         fontname="helv",
         fontsize=6.9,
         color=SLATE_TEXT,
     )
     page.insert_text(
         pymupdf.Point(44.5, 1455.0),
-        "SYNC CHECK: Single ~385 sf East Chhat cluster (13×550/585W = 7.15/7.61 kWp; 7'-6\"×3'-9\" each), OHT-1 SE [F-R6], SWH-1 NW [F-R7], [F-ST] panel-free!",
+        "SYNC CHECK: Single ~385 sf [F-R8]+[F-R6D] PV cluster (13×550/585W = 7.15/7.61 kWp), OHT-1 SE [F-R6], SWH-1 NW [F-R7], INV-BAT-1F @ F-IW4!",
         fontname="hebo",
         fontsize=6.8,
         color=(120 / 255, 53 / 255, 15 / 255),
@@ -1004,12 +1122,12 @@ def _fix_page6(page: pymupdf.Page) -> None:
             1255.0,
             ROW_ALT,
             [
-                (43.0, "R9 Drive + [F-ST] Ext.", "hebo", 6.9, (76 / 255, 29 / 255, 149 / 255)),
+                (43.0, "R9 Drive + [F-R8] F-IW4", "hebo", 6.8, (76 / 255, 29 / 255, 149 / 255)),
                 (169.2, "MDB+EV | Ext. 8kW INV-BAT-1F", "helv", 6.7, (15 / 255, 23 / 255, 42 / 255)),
-                (335.7, "IW10 / F-ST E", "helv", 6.6, (30 / 255, 41 / 255, 59 / 255)),
-                (397.6, "10.5' / 12.4'", "hebo", 6.8, (15 / 255, 23 / 255, 42 / 255)),
-                (471.2, "20.8' / 12.0'", "hebo", 6.4, (15 / 255, 23 / 255, 42 / 255)),
-                (548.6, "MDB 5'-6\" | INV-BAT 1F Ext.", "hebo", 6.0, (3 / 255, 105 / 255, 161 / 255)),
+                (335.7, "IW10 / F-IW4", "helv", 6.6, (30 / 255, 41 / 255, 59 / 255)),
+                (397.6, "10.5' / 18.2'", "hebo", 6.8, (15 / 255, 23 / 255, 42 / 255)),
+                (471.2, "20.8' / 22.8'", "hebo", 6.4, (15 / 255, 23 / 255, 42 / 255)),
+                (548.6, "MDB 5'-6\" | INV-BAT F-IW4 Ext.", "hebo", 6.0, (3 / 255, 105 / 255, 161 / 255)),
                 (708.9, "3-Ph 63A / 16A", "hebo", 6.2, (185 / 255, 28 / 255, 28 / 255)),
             ],
         ),
@@ -1080,15 +1198,15 @@ def _fix_page7(page: pymupdf.Page) -> None:
     )
 
     purple = (91 / 255, 33 / 255, 182 / 255)
-    # 1) TB-C4C5: [F-ST] South Wall (G-2: C4 <-> C5 @ y=712.1) -> 18"x6" Slab-Flush Band (0" Drop)
+    # 1) TB-C4C5: [F-R9S] South Wall (G-2: C4 <-> C5 @ y=712.1) -> 18"x6" Slab-Flush Band (0" Drop)
     page.draw_line(pymupdf.Point(235.2, 712.1), pymupdf.Point(348.3, 712.1), color=purple, width=2.5)
-    page.insert_text(pymupdf.Point(242.0, 725.5), "TB-C4C5: 18\"×6\" Flush (F-ST, 0\" Drop)", fontname="hebo", fontsize=5.1, color=purple)
+    page.insert_text(pymupdf.Point(242.0, 725.5), "TB-C4C5: 18\"×6\" Flush (F-R9S, 0\" Drop)", fontname="hebo", fontsize=5.1, color=purple)
 
-    # 2) TB-L1: [F-L1]/[F-ST] Divider Wall (G-A <-> G-B @ y=629.3) -> 18"x6" Slab-Flush Band (0" Drop)
+    # 2) TB-L1: [F-R9]/[F-R9S] Divider Wall (G-A <-> G-B @ y=629.3) -> 18"x6" Slab-Flush Band (0" Drop)
     page.draw_line(pymupdf.Point(235.2, 629.3), pymupdf.Point(348.3, 629.3), color=purple, width=2.4)
-    page.insert_text(pymupdf.Point(242.0, 624.5), "TB-L1: 18\"×6\" Flush (F-L1/ST)", fontname="hebo", fontsize=5.1, color=purple)
+    page.insert_text(pymupdf.Point(242.0, 624.5), "TB-L1: 18\"×6\" Flush (F-R9/R9S)", fontname="hebo", fontsize=5.1, color=purple)
 
-    # 3) TB-POCK: [F-L1] East Entry Pocket (G-B 348.3 -> 396.4 @ y=600.2 -> G-3 543.6) -> 18"x6" Slab-Flush Band
+    # 3) TB-POCK: [F-R9] East Entry Pocket (G-B 348.3 -> 396.4 @ y=600.2 -> G-3 543.6) -> 18"x6" Slab-Flush Band
     page.draw_polyline(
         [pymupdf.Point(348.3, 600.2), pymupdf.Point(396.4, 600.2), pymupdf.Point(396.4, 543.6)],
         color=purple,
@@ -1096,7 +1214,7 @@ def _fix_page7(page: pymupdf.Page) -> None:
     )
     page.insert_text(pymupdf.Point(354.0, 595.0), "TB-POCK (Flush)", fontname="hebo", fontsize=4.8, color=purple)
 
-    # 4) TB-GAL: [F-H1] West Gallery Wall (x=396.4 from G-3 HB3 y=543.6 to G-4 HB2 y=379.6, 14'-0" span!)
+    # 4) TB-GAL: [F-R8] West Gallery Wall (x=396.4 from G-3 HB3 y=543.6 to G-4 HB2 y=379.6, 14'-0" span!)
     page.draw_line(pymupdf.Point(396.4, 543.6), pymupdf.Point(396.4, 379.6), color=RED_DARK, width=2.5)
     page.draw_rect(pymupdf.Rect(353.0, 444.0, 394.5, 474.0), color=None, fill=WHITE)
     page.insert_textbox(
@@ -1108,10 +1226,10 @@ def _fix_page7(page: pymupdf.Page) -> None:
         align=pymupdf.TEXT_ALIGN_RIGHT,
     )
 
-    # 5) TB-DR: [F-DR]/[F-R6] Bath Divider (G-C 450.9 <-> G-D 595.2 @ y=309.7 over R6) -> 18"x6" Flush Band (0" Drop)
+    # 5) TB-DR: [F-R6D]/[F-R6] Bath Divider (G-C 450.9 <-> G-D 595.2 @ y=309.7 over R6) -> 18"x6" Flush Band (0" Drop)
     page.draw_line(pymupdf.Point(450.9, 309.7), pymupdf.Point(595.2, 309.7), color=purple, width=2.5)
     page.draw_rect(pymupdf.Rect(458.0, 297.5, 588.0, 307.5), color=None, fill=WHITE)
-    page.insert_text(pymupdf.Point(460.0, 305.5), "TB-DR: 18\"×6\" Flush (F-DR/R6, 0\" Drop)", fontname="hebo", fontsize=5.0, color=purple)
+    page.insert_text(pymupdf.Point(460.0, 305.5), "TB-DR: 18\"×6\" Flush (F-R6D/R6, 0\" Drop)", fontname="hebo", fontsize=5.0, color=purple)
 
     # Restore solid RCC Column Caps (9"x15") over restored grid beams so Z-order junctions are crisp!
     col_stroke = (0.498, 0.114, 0.114)
@@ -1154,14 +1272,14 @@ def _fix_page7(page: pymupdf.Page) -> None:
     )
     page.insert_text(
         pymupdf.Point(79.0, 1465.5),
-        "1. [F-ST]/[F-L1]/[F-POCK]/[F-DR] (4.5\" AAC) -> TB-C4C5, TB-L1, TB-POCK, TB-DR (18\"×6\" slab-flush, 0\" drop).",
+        "1. [F-R9S]/[F-R9]/[F-POCK]/[F-R6D] (4.5\" AAC) -> TB-C4C5, TB-L1, TB-POCK, TB-DR (18\"×6\" flush, 0\" drop).",
         fontname="helv",
         fontsize=6.0,
         color=SLATE_TEXT,
     )
     page.insert_text(
         pymupdf.Point(79.0, 1475.5),
-        "2. [F-H1] West wall (14' HB2->HB3) -> TB-GAL (12\"×10\" shallow/4.5\" AAC); [F-R6] WC & [F-R7] stack on G-5/OW2/OW4.",
+        "2. [F-R8] West wall (14' HB2->HB3) -> TB-GAL (12\"×10\" shallow/4.5\" AAC); [F-R6] WC & [F-R7] stack on G-5/OW2/OW4.",
         fontname="helv",
         fontsize=6.0,
         color=SLATE_TEXT,
@@ -1282,28 +1400,28 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
     box(1.4, 13.6, 4.3, 16.5, SWH_AMBER, stroke=DOOR_AMBER, lw=0.8)
     page.insert_textbox(
         pymupdf.Rect(px(0.5), py(24.0), px(11.0), py(19.0)),
-        "[F-ST] Store\n+ [F-L1] / [F-R7]\n(LPG-1F + F-V3)",
+        "[F-R9S] Store\n+ [F-R9] / [F-R7]\n(LPG-1F + F-V3)",
         fontname="hebo",
         fontsize=5.5,
         color=SLATE_TEXT,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
-    box(11.42, 13.5, 13.42, 20.0, SWH_AMBER, stroke=RED_DARK, lw=0.9)
+    box(15.3, 13.5, 33.25, 26.0, TEAK_LIGHT, stroke=TEAK_FILL, lw=0.7)
+    box(15.5, 13.5, 21.0, 20.0, SWH_AMBER, stroke=RED_DARK, lw=0.9)
     page.insert_textbox(
-        pymupdf.Rect(px(11.5), py(23.5), px(15.2), py(20.2)),
-        "INV-BAT-1F\n(Ext. East)",
+        pymupdf.Rect(px(15.2), py(23.6), px(21.3), py(20.2)),
+        "INV-BAT-1F\n(@ F-IW4)",
         fontname="hebo",
-        fontsize=4.9,
+        fontsize=4.7,
         color=RED_DARK,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
-    box(15.3, 13.5, 33.25, 26.0, TEAK_LIGHT, stroke=TEAK_FILL, lw=0.7)
-    box(20.4, 13.5, 26.4, 20.5, OHT_BLUE, stroke=BLUE_HDR, lw=1.0)
+    box(21.5, 13.5, 27.5, 20.5, OHT_BLUE, stroke=BLUE_HDR, lw=1.0)
     page.insert_textbox(
-        pymupdf.Rect(px(15.6), py(24.5), px(33.0), py(21.2)),
-        "[F-H1] Master Suite (to OW2)\nF-D7 6'-0\" Slider <-> F-T1",
+        pymupdf.Rect(px(21.2), py(24.5), px(33.2), py(21.2)),
+        "[F-R8] Master Suite (to OW2)\nF-D7 6'-0\" Slider <-> F-T1",
         fontname="hebo",
-        fontsize=6.0,
+        fontsize=5.8,
         color=SLATE_TEXT,
         align=pymupdf.TEXT_ALIGN_CENTER,
     )
@@ -1434,10 +1552,10 @@ def _rebuild_page11_elevation(page: pymupdf.Page) -> None:
     rows = [
         ("Street Crown -> Driveway -> Flat GF", "+0'-0\" -> +1'-0\" (0 Steps)", "Barrier-free flat +1'-0\" GF/Porch/D8/Garden; R9 3-turn stair @ W4 + D9 only; Bullnose ramps G1 & G2."),
         ("Ground Floor (12'-6\" F2F)", "+1'-0\" to +13'-6\" (10'-0\" POP)", "12'-1\" soffit (25\" HVAC/services plenum); R5 open alcoves to R8 -> wide 4'-0\" D5; R6 D7 (3'-0\") + 6'-6\" Alm_R6."),
-        ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-L1 + F-ST (9'-6\"×6'-6\"); F-H1 w/ F-D7 6'-0\" slider; F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing."),
+        ("First Floor (G+1, 12'-6\" F2F)", "+13'-6\" to +26'-0\" (10'-0\" POP)", "F-R9 + F-R9S (9'-6\"×6'-6\"); F-R8 w/ F-D7 6'-0\" slider; F-T1 terrace w/ 3'-6\" Teak/WPC & MS railing."),
         ("OHT-1 (Right SE) & SWH-1 (Left)", "+26'-0\" to +33'-10\" Top", "OHT-1 (2,500 L) + LA (-> E1) stacked over [F-R6] WC/G0 R3/OW2; SWH-1 (300L, 32°S) over [F-R7]."),
-        ("7.15/7.61 kWp Solar + Screen", "+26'-0\" to +30'-10\" Parapet", "13×(7'-6\"×3'-9\" / 550-585W) packed in 1 ~385 sf East Chhat cluster (12°S); screened behind 4'-10\" parapet."),
-        ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-ST)", "MS-STAIR stacked over R9 shaft in [F-L1]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) outside [F-ST] East wall (ventilated outdoor hood)."),
+        ("7.15/7.61 kWp Solar + Screen", "+26'-0\" to +30'-10\" Parapet", "13×(7'-6\"×3'-9\" / 550-585W) packed in 1 ~385 sf [F-R8]+[F-R6D] cluster (12°S); screened behind 4'-10\" parapet."),
+        ("MS-STAIR & Ext Inv/Bat Cab", "+13'-6\" to +26'-0\" (R9 + F-IW4)", "MS-STAIR stacked over R9 shaft in [F-R9]; 8 kW Inv + 8(+4) Bat Cab (INV-BAT-1F) on shaded exterior F-IW4 right below PV!"),
     ]
     for idx, (c1, c2, c3) in enumerate(rows):
         ry0 = tbl_y + hdr_h + idx * row_h
